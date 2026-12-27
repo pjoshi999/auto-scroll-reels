@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reelax</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <span id="logo"></span>
+      <h1>Reelax</h1>
+      <input class="switch" type="checkbox" id="enabled" aria-label="Reelax on or off" />
+    </header>
+    <p id="status" role="status"></p>
+    <main>
+      <label class="row">
+        <span><b>Eyes</b>Look down for next, up for previous</span>
+        <input class="switch" type="checkbox" id="eyes" />
+      </label>
+      <label class="row">
+        <span><b>Head</b>Nod down for next, up for previous</span>
+        <input class="switch" type="checkbox" id="head" />
+      </label>
+      <label class="row">
+        <span><b>Voice</b>Say “next”, “back”, “pause” or “mute”</span>
+        <input class="switch" type="checkbox" id="voice" />
+      </label>
+      <label class="slider">
+        <b>Sensitivity</b>
+        <input type="range" id="sensitivity" min="0" max="1" step="0.05" />
+        <span aria-hidden="true"><i>Big movements</i><i>Small movements</i></span>
+      </label>
+    </main>
+    <button class="btn btn--main" type="button" id="setup"></button>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

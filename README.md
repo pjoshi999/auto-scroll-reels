@@ -1,0 +1,110 @@
+<div align="center">
+  <img src="docs/logo.svg" width="84" alt="">
+  <h1>Reelax</h1>
+  <p><b>Scroll Instagram Reels on your computer with your eyes, your head or your voice.</b></p>
+  <p>
+    <a href="https://github.com/pjoshi999/reelax/actions/workflows/ci.yml"><img src="https://github.com/pjoshi999/reelax/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/pjoshi999/reelax/releases/latest"><img src="https://img.shields.io/github/v/release/pjoshi999/reelax?color=ffc933&labelColor=17171c" alt="Latest release"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-ffc933?labelColor=17171c" alt="MIT licence"></a>
+  </p>
+  <p>
+    <a href="https://reelax.vercel.app"><b>Try it in your browser</b></a> ·
+    <a href="#install">Install</a> ·
+    <a href="docs/how-it-works.md">How it works</a> ·
+    <a href="CONTRIBUTING.md">Contribute</a>
+  </p>
+  <img src="docs/demo.gif" width="720" alt="A pair of drawn eyes looks down and the reel below them moves to the next one">
+</div>
+
+Reelax is a Chrome extension. It watches your eyes and head through the webcam, listens for a few
+words if you let it, and moves the Reels feed for you. The camera picture never leaves your computer.
+
+## Controls
+
+|                    | Eyes                      | Head     | Voice              |
+| ------------------ | ------------------------- | -------- | ------------------ |
+| **Next reel**      | Look down at the keyboard | Nod down | "next", "skip"     |
+| **Previous reel**  | Look above the screen     | Nod up   | "back", "previous" |
+| **Stop and start** |                           |          | "pause", "play"    |
+| **Sound**          |                           |          | "mute", "unmute"   |
+
+Eyes, head and voice each have their own switch. `Alt+Shift+R` turns everything on or off.
+
+## Install
+
+Reelax is not in the Chrome Web Store yet. You need Chrome 135 or newer on a computer.
+
+1. Download [`reelax-chrome.zip`](https://github.com/pjoshi999/reelax/releases/latest/download/reelax-chrome.zip) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**, top right.
+3. Press **Load unpacked** and pick the unzipped folder.
+4. Allow the camera on the page that opens, and tune it to your eyes. It takes ten seconds.
+5. Open [Instagram Reels](https://www.instagram.com/reels/).
+
+## Privacy
+
+- **Camera frames stay on your computer.** The face model ships inside the extension. The extension's
+  [security policy](apps/extension/wxt.config.ts) only lets its pages connect to themselves, and
+  [a test](e2e/extension.spec.ts) checks that nothing else is contacted.
+- **Voice is off until you turn it on.** Chrome does the speech recognition and may send the sound to
+  Google. If your Chrome can recognise speech on the computer, the setup page offers that instead.
+- **Both run only while Reels is on screen.** A label on the page shows it and can turn it off.
+- **No account, no analytics.**
+
+The full text is on the [privacy page](https://reelax.vercel.app/privacy).
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph Hidden page
+    cam[Webcam] --> face[MediaPipe face model] --> gestures[Gesture detector]
+    mic[Microphone] --> speech[Chrome speech recognition] --> commands[Command parser]
+  end
+  gestures -- next / previous --> worker[Service worker]
+  commands -- next / pause / mute --> worker
+  worker --> page[Instagram tab]
+```
+
+A face model turns each frame into three numbers: where the eyes point, how the head is tilted and how
+closed the eyes are. The detector compares them with your resting position, so it works at any camera
+angle, and ignores blinks, glances and slow changes of posture. [How it works](docs/how-it-works.md)
+explains the parts that were not obvious.
+
+## Limits
+
+- It needs light on your face, and glare on glasses can hide your eyes. Nods and voice still work.
+- Voice commands are in English.
+- Instagram changes its page now and then. Reelax avoids class names and labels where it can, but an
+  update may still be needed.
+
+## Development
+
+You need Node 22 or newer and pnpm 10.
+
+```bash
+pnpm install
+pnpm dev        # opens Chrome with the extension and reloads it as you edit
+pnpm dev:web    # the website and its demo
+```
+
+| Folder                             | What is in it                                                        |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| [`packages/core`](packages/core)   | Face tracking, gesture detection, voice commands. No extension code. |
+| [`packages/ui`](packages/ui)       | Colours, type and the eyes                                           |
+| [`apps/extension`](apps/extension) | The Chrome extension, built with [WXT](https://wxt.dev)              |
+| [`apps/web`](apps/web)             | [reelax.vercel.app](https://reelax.vercel.app)                       |
+| [`e2e`](e2e)                       | Browser tests that use a drawn face as the webcam                    |
+
+```bash
+pnpm lint && pnpm typecheck && pnpm test   # fast checks
+pnpm build && pnpm test:e2e                # the real extension in a real browser
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the rest. Ideas and bug reports are welcome in
+[issues](https://github.com/pjoshi999/reelax/issues).
+
+## Licence
+
+[MIT](LICENSE). Bundled third-party work is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Reelax is an independent project. It is not made by, or connected to, Instagram or Meta.

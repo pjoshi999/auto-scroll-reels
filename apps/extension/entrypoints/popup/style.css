@@ -1,0 +1,95 @@
+@import "@reelax/ui/tokens.css";
+
+body {
+  width: 320px;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header h1 {
+  margin-right: auto;
+  font-size: 22px;
+}
+
+#logo {
+  width: 46px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  background: var(--sun);
+}
+
+#status {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+#status[data-tone="on"] {
+  color: var(--good);
+}
+
+#status[data-tone="problem"] {
+  color: var(--bad);
+}
+
+main {
+  margin: 12px 0 18px;
+}
+
+main[inert] {
+  opacity: 0.45;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.row span {
+  color: var(--ink-2);
+}
+
+b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.slider {
+  display: block;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.slider input {
+  width: 100%;
+  margin: 8px 0 2px;
+  accent-color: var(--ink);
+}
+
+.slider span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.slider i {
+  font-style: normal;
+}
+
+.btn {
+  width: 100%;
+}

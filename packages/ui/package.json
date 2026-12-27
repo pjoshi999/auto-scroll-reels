@@ -1,0 +1,21 @@
+{
+  "name": "@reelax/ui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./eyes": "./src/eyes.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

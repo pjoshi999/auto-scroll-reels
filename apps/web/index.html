@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reelax: hands-free Instagram Reels for Chrome</title>
+    <meta name="description" content="A free, open source Chrome extension that scrolls Instagram Reels when you look down, nod or say “next”. Face tracking runs on your own computer." />
+    <meta property="og:title" content="Reelax: hands-free Instagram Reels for Chrome" />
+    <meta property="og:description" content="Look down, nod or say “next”, and the next reel plays. Free and open source." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://reelax.vercel.app/" />
+    <meta property="og:image" content="https://reelax.vercel.app/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://reelax.vercel.app/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffc933" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="name" href="/">Reelax</a>
+        <nav aria-label="Main">
+          <a href="#controls">Controls</a>
+          <a href="#install">Install</a>
+          <a href="#privacy">Privacy</a>
+          <a href="https://github.com/pjoshi999/reelax">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <div class="pitch">
+            <h1>Scroll Instagram Reels without your hands</h1>
+            <p>
+              Reelax is a free Chrome extension. Look down, nod or say “next”, and the next reel
+              plays. All it needs is the webcam in your laptop.
+            </p>
+            <div class="buttons">
+              <a class="btn btn--main" href="#install">Install Reelax</a>
+              <button class="btn" type="button" id="try">Try it with my camera</button>
+            </div>
+            <p id="demo-status" class="status" role="status"></p>
+            <button class="btn btn--small" type="button" id="demo-voice" hidden>Add my voice</button>
+          </div>
+
+          <div class="demo">
+            <div id="demo-eyes"></div>
+            <div class="phone">
+              <section id="feed" aria-label="Sample reels"></section>
+              <button type="button" id="demo-pause" class="pause">Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="controls">
+        <div class="wrap">
+          <h2>Three ways to say “next”</h2>
+          <p class="lead">Use one or all of them. Each has its own switch in the extension.</p>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col"><span data-eyes="eyes"></span>Eyes</th>
+                  <th scope="col"><span data-eyes="head"></span>Head</th>
+                  <th scope="col"><span data-eyes="voice" class="say">next</span>Voice</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Next reel</th><td>Look down at the keyboard</td><td>Nod down</td><td>“next” or “skip”</td></tr>
+                <tr><th scope="row">Previous reel</th><td>Look above the screen</td><td>Nod up</td><td>“back” or “previous”</td></tr>
+                <tr><th scope="row">Stop and start</th><td></td><td></td><td>“pause” and “play”</td></tr>
+                <tr><th scope="row">Sound</th><td></td><td></td><td>“mute” and “unmute”</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Blinks, glances at the caption and slowly sinking into the sofa are ignored. So is a
+            reel that says “you won’t believe what happened next”, because only a command said on
+            its own counts.
+          </p>
+        </div>
+      </section>
+
+      <section id="install" class="soft">
+        <div class="wrap split">
+          <div>
+            <h2>Install it in about a minute</h2>
+            <p class="lead">
+              Reelax is not in the Chrome Web Store yet, so Chrome needs to be told to accept it.
+              You need Chrome 135 or newer on a computer.
+            </p>
+            <a class="btn btn--main" href="https://github.com/pjoshi999/reelax/releases/latest/download/reelax-chrome.zip">Download the zip</a>
+          </div>
+          <ol>
+            <li><b>Unzip the download.</b> Keep the folder somewhere it can stay.</li>
+            <li><b>Open <code>chrome://extensions</code></b> and turn on Developer mode, top right.</li>
+            <li><b>Press “Load unpacked”</b> and pick the folder you unzipped.</li>
+            <li><b>Allow the camera</b> on the page that opens, and tune it to your eyes.</li>
+            <li><b>Open Instagram Reels</b> and lean back.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="privacy" class="dark">
+        <div class="wrap">
+          <h2>Where your camera picture goes: nowhere</h2>
+          <dl>
+            <div>
+              <dt>Camera</dt>
+              <dd>
+                Every frame is checked on your computer and then dropped. The extension is not
+                allowed to connect to any server, and Chrome enforces that.
+              </dd>
+            </div>
+            <div>
+              <dt>Voice</dt>
+              <dd>
+                Off until you turn it on. Chrome does the listening and may send the sound to
+                Google. If your Chrome can do it on the computer, setup offers that.
+              </dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>
+                Both run only while Instagram Reels is on screen. A label on the page shows it, with
+                a button to turn it off.
+              </dd>
+            </div>
+            <div>
+              <dt>You</dt>
+              <dd>
+                There is no account and no tracking, on this site either. Read the
+                <a href="/privacy">privacy page</a> or the
+                <a href="https://github.com/pjoshi999/reelax">code</a>.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="wrap split">
+          <h2>What it can’t do</h2>
+          <ul>
+            <li>It needs light on your face. In a dark room, use your voice.</li>
+            <li>Thick frames or glare on glasses can hide your eyes. Nods still work.</li>
+            <li>Voice commands are in English for now.</li>
+            <li>It works in Chrome on a computer. Phones don’t run Chrome extensions.</li>
+            <li>When Instagram changes its page, scrolling can break until Reelax is updated.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="wrap">
+        <p>
+          Open source under the MIT licence. Reelax is not made by, or connected to, Instagram or
+          Meta.
+        </p>
+        <nav aria-label="Footer">
+          <a href="https://github.com/pjoshi999/reelax">Code on GitHub</a>
+          <a href="https://github.com/pjoshi999/reelax/issues/new/choose">Report a problem</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

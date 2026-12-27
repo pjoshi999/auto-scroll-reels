@@ -1,0 +1,23 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-28
+
+First release.
+
+### Added
+
+- Scroll Instagram Reels by looking down or up, or by nodding.
+- Voice commands: next, back, pause, play, mute and unmute.
+- A setup page with a live view of what Reelax sees, tuning to your own eyes, and on-device speech when
+  Chrome has it.
+- A label on Instagram that shows when the camera or microphone is on, with a button to turn it off.
+- Switches for each input, a sensitivity setting, and `Alt+Shift+R` to turn Reelax on or off.
+- A website where you can try it before installing.
+
+[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/pjoshi999/reelax/releases/tag/v0.1.0

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Set up Reelax</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="stage" aria-label="Camera preview">
+        <div id="eyes"></div>
+        <p id="live" role="status">Your eyes show up here once the camera is on.</p>
+        <video id="camera" muted playsinline hidden></video>
+      </section>
+
+      <div class="steps">
+        <h1>Set up Reelax</h1>
+
+        <section id="camera-step">
+          <h2>1. Turn on the camera</h2>
+          <p>
+            Reelax reads your eyes and head from the camera. The picture is checked on this computer
+            and is never saved or sent anywhere.
+          </p>
+          <button class="btn btn--main" type="button" id="allow-camera">Turn on the camera</button>
+        </section>
+
+        <section id="tune-step" inert>
+          <h2>2. Tune it to your eyes</h2>
+          <p id="tune-text">
+            Three short looks, two seconds each. Without this Reelax uses average values, which can
+            miss your looks or react to small ones.
+          </p>
+          <button class="btn" type="button" id="tune">Start tuning</button>
+        </section>
+
+        <section id="voice">
+          <h2>3. Add your voice, if you like</h2>
+          <p id="voice-text"></p>
+          <div class="buttons">
+            <button class="btn" type="button" id="allow-voice">Turn on voice</button>
+            <button class="btn" type="button" id="local-voice" hidden>Keep speech on this computer</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>4. Open Reels</h2>
+          <p>
+            The camera runs only while Instagram Reels is on screen. A small label in the corner of
+            the page tells you when it is on.
+          </p>
+          <a class="btn btn--main" href="https://www.instagram.com/reels/" target="_blank" rel="noopener">Open Instagram Reels</a>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

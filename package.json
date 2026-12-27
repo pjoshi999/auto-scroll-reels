@@ -1,0 +1,38 @@
+{
+  "name": "reelax",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scroll Instagram Reels on desktop with your eyes, your head or your voice.",
+  "license": "MIT",
+  "author": "Priyanshu Joshi (https://github.com/pjoshi999)",
+  "homepage": "https://reelax.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pjoshi999/reelax.git"
+  },
+  "bugs": "https://github.com/pjoshi999/reelax/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @reelax/extension dev",
+    "dev:web": "pnpm --filter @reelax/web dev",
+    "build": "pnpm --filter @reelax/extension build",
+    "build:web": "pnpm --filter @reelax/web build",
+    "zip": "pnpm --filter @reelax/extension zip",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

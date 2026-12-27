@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reels fixture</title>
+    <!-- The same scrolling structure as instagram.com/reels: one snapping column,
+         one screen per reel, a 16px inset, no class names worth relying on. -->
+    <style>
+      body { margin: 0; background: #0c1014; }
+      .outer { height: 100vh; overflow: visible; scroll-snap-align: start; }
+      .feed { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; }
+      .reel { height: 100vh; padding: 16px 0; box-sizing: border-box; scroll-snap-align: start; }
+      video { display: block; height: 100%; aspect-ratio: 9 / 16; margin: auto; background: #345; }
+    </style>
+  </head>
+  <body>
+    <div class="outer"><div class="feed"></div></div>
+    <script>
+      const feed = document.querySelector('.feed');
+      for (let i = 0; i < 12; i++) {
+        const reel = document.createElement('div');
+        reel.className = 'reel';
+        reel.append(document.createElement('video'));
+        feed.append(reel);
+      }
+      window.position = () => Math.round(feed.scrollTop / innerHeight);
+      window.trail = [];
+      feed.addEventListener('scrollend', () => trail.push(position()));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+name: Something is wrong
+description: It scrolls at the wrong moment, does not scroll, or shows an error
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? Please leave out pictures of your face.
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Which input?
+      options: [Eyes, Head, Voice, Not sure, None of them]
+    validations:
+      required: true
+  - type: dropdown
+    id: tuned
+    attributes:
+      label: Did you tune Reelax to your eyes?
+      options: ["Yes", "No", "It said it could not see my eyes move"]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Reelax (on chrome://extensions), Chrome (on chrome://version) and your system
+      placeholder: Reelax 0.1.0, Chrome 159, macOS 27
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Glasses, lighting, a second screen, where the camera sits

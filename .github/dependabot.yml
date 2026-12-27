@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      development: { dependency-type: development }
+    ignore:
+      # 1.x sends usage counts to Google. See docs/how-it-works.md.
+      - dependency-name: "@mediapipe/tasks-vision"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

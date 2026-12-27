@@ -1,0 +1,85 @@
+@import "@reelax/ui/tokens.css";
+
+main {
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) 7fr;
+  min-height: 100vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px;
+  background: var(--sun);
+  text-align: center;
+}
+
+#eyes {
+  width: min(300px, 80%);
+}
+
+#live {
+  min-height: 2.4em;
+  max-width: 18em;
+  font: 600 22px / 1.2 var(--display);
+  text-wrap: balance;
+}
+
+#camera {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 132px;
+  border-radius: var(--radius-sm);
+  transform: scaleX(-1);
+}
+
+.steps {
+  max-width: 660px;
+  padding: 64px clamp(24px, 6vw, 88px) 80px;
+}
+
+h1 {
+  font-size: 44px;
+}
+
+.steps section {
+  margin-top: 40px;
+}
+
+.steps section[inert] {
+  opacity: 0.45;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.steps p {
+  margin: 8px 0 16px;
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    position: relative;
+    height: 340px;
+  }
+}

@@ -1,0 +1,166 @@
+import type { Engine, EngineStatus } from '@reelax/core';
+import { createEyes } from '@reelax/ui/eyes';
+import { Feed } from './feed';
+
+const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+const feedElement = byId('feed');
+const feed = new Feed(feedElement);
+const eyes = createEyes();
+byId('demo-eyes').append(eyes.element);
+eyes.set({ gaze: 0, closed: 0 });
+
+const statusLine = byId('demo-status');
+const tryButton = byId<HTMLButtonElement>('try');
+const voiceButton = byId<HTMLButtonElement>('demo-voice');
+const pauseButton = byId<HTMLButtonElement>('demo-pause');
+
+// The eyes in the table head show the gesture they stand for.
+for (const slot of document.querySelectorAll<HTMLElement>('[data-eyes]:not([data-eyes="voice"])')) {
+  const small = createEyes('var(--ground)');
+  small.set({ gaze: slot.dataset.eyes === 'eyes' ? 1 : 0.1, closed: 0 });
+  slot.append(small.element);
+}
+
+/* The show that runs by itself until someone turns on their camera. */
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing = !calm;
+let engine: Engine | null = null;
+
+async function show(): Promise<void> {
+  const script = [1, 1, -1, 1] as const;
+  for (let i = 0; !engine; i++) {
+    await wait(1900);
+    if (!playing || document.hidden || engine) continue;
+    eyes.set({ gaze: 0, closed: 1 });
+    await wait(130);
+    eyes.set({ gaze: 0, closed: 0 });
+    await wait(700);
+    if (!playing || engine) continue;
+    const direction = script[i % script.length]!;
+    eyes.set({ gaze: direction, closed: 0 });
+    await wait(300);
+    if (!engine) feed.step(direction);
+    await wait(450);
+    if (!engine) eyes.set({ gaze: 0, closed: 0 });
+  }
+}
+
+function renderPause(): void {
+  pauseButton.textContent = playing ? 'Pause' : 'Play';
+  feedElement.toggleAttribute('data-paused', !playing);
+}
+
+pauseButton.addEventListener('click', () => {
+  playing = !playing;
+  renderPause();
+});
+renderPause();
+void show();
+
+/* The real thing, with the same engine as the extension. */
+
+let voice = false;
+let status: EngineStatus = { camera: 'off', face: false, voice: 'off' };
+let messageUntil = 0;
+
+function say(text: string, ms = 0): void {
+  statusLine.textContent = text;
+  if (ms) {
+    messageUntil = performance.now() + ms;
+    setTimeout(render, ms + 20);
+  }
+}
+
+function render(): void {
+  const on = status.camera === 'on';
+  tryButton.disabled = status.camera === 'starting';
+  tryButton.textContent = on ? 'Turn my camera off' : 'Try it with my camera';
+  voiceButton.hidden = !on;
+  voiceButton.textContent = voice ? 'Turn my voice off' : 'Add my voice';
+  if (performance.now() < messageUntil) return;
+  if (status.camera === 'starting') say('Loading the face model. This takes a few seconds.');
+  else if (status.camera === 'blocked')
+    say('Your browser blocked the camera. Allow it in the address bar and try again.');
+  else if (status.camera === 'missing') say('No camera found, or another app is using it.');
+  else if (status.camera === 'failed')
+    say('Face tracking could not start in this browser. Desktop Chrome works best.');
+  else if (!on) say('');
+  else if (!status.face) say('I can’t see your face yet.');
+  else if (voice && status.voice === 'mic-blocked') say('Your browser blocked the microphone.');
+  else if (voice && status.voice === 'unsupported')
+    say('This browser has no speech recognition. Chrome does.');
+  else if (voice && status.voice === 'offline')
+    say('Speech recognition can’t be reached right now.');
+  else if (voice)
+    say('Look down, nod, or say “next”. Chrome may send your voice to Google to understand it.');
+  else
+    say(
+      'Look at the phone, then down at your keyboard. Or nod. The picture stays on your computer.',
+    );
+}
+
+const inputs = () => ({
+  eyes: true,
+  head: true,
+  voice,
+  sensitivity: 0.5,
+  calibration: null,
+});
+
+tryButton.addEventListener('click', async () => {
+  if (engine) {
+    const running = engine;
+    voice = false;
+    await running.stop();
+    engine = null;
+    eyes.set({ gaze: 0, closed: 0 });
+    void show();
+    return;
+  }
+  playing = true;
+  renderPause();
+  const { Engine } = await import('@reelax/core');
+  const video = document.createElement('video');
+  video.playsInline = true;
+  engine = new Engine({
+    video,
+    assets: {
+      wasmLoaderPath: '/mediapipe/vision_wasm_internal.js',
+      wasmBinaryPath: '/mediapipe/vision_wasm_internal.wasm',
+      modelPath: '/mediapipe/face_landmarker.task',
+    },
+    onStatus(next) {
+      status = next;
+      render();
+    },
+    onAction(action, source) {
+      if (action === 'next' || action === 'previous') {
+        feed.step(action === 'next' ? 1 : -1);
+        const how = { eyes: 'your eyes', head: 'your nod', voice: 'your voice' }[source];
+        say(`${action === 'next' ? 'Next' : 'Back'}, from ${how}.`, 1400);
+      } else if (action === 'pause' || action === 'play') {
+        playing = action === 'play';
+        renderPause();
+      }
+    },
+    onFrame(sample, state) {
+      if (!sample) return eyes.set({ gaze: 0, closed: 1 });
+      const tilt = Math.abs(state.pitch) > Math.abs(state.gaze) ? state.pitch : state.gaze;
+      eyes.set({ gaze: tilt, closed: sample.closed > 0.6 ? 1 : 0 });
+    },
+  });
+  await engine.update(inputs());
+  if (status.camera !== 'on') {
+    engine = null;
+    void show();
+  }
+});
+
+voiceButton.addEventListener('click', () => {
+  voice = !voice;
+  void engine?.update(inputs());
+  render();
+});

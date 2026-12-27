@@ -1,0 +1,151 @@
+@import "@fontsource-variable/gabarito/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+:root {
+  --ink: #17171c;
+  --ink-2: #55555e;
+  --ground: #ffffff;
+  --ground-2: #f3f3f0;
+  --line: #dcdcd6;
+  --sun: #ffc933;
+  --sun-deep: #f0b400;
+  --good: #0f7a4f;
+  --bad: #b3261e;
+  --display: "Gabarito Variable", system-ui, sans-serif;
+  --body: "Instrument Sans Variable", system-ui, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px / 1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 550 16px / 1 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    transform 120ms;
+}
+
+.btn:hover {
+  background: var(--ground-2);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn--main {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn--main:hover {
+  background: #34343d;
+}
+
+.switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: #8a8a92;
+  cursor: pointer;
+  transition: background-color 140ms;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 140ms;
+}
+
+.switch:checked {
+  background: var(--ink);
+}
+
+.switch:checked::after {
+  background: var(--sun);
+  transform: translateX(18px);
+}
+
+.eyes {
+  display: block;
+  overflow: visible;
+}
+
+.eyes [data-part="pupil"],
+.eyes [data-part="lid"] {
+  transition: transform 90ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

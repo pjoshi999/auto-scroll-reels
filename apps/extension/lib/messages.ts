@@ -1,0 +1,24 @@
+import type { Action, EngineStatus, Settings, Source } from '@reelax/core';
+
+/** Everything the parts of the extension say to each other. */
+export type Message =
+  /** Offscreen page → background. */
+  | { type: 'engine-ready' }
+  | { type: 'engine-action'; action: Action; source: Source }
+  | { type: 'engine-status'; status: EngineStatus }
+  /** Background → offscreen page. */
+  | { type: 'engine-settings'; settings: Settings }
+  /** Instagram tab → background. */
+  | { type: 'page-hello' }
+  | { type: 'page-off' }
+  | { type: 'page-setup' }
+  /** Background → Instagram tab. */
+  | { type: 'page-action'; action: Action; source: Source }
+  | { type: 'page-state'; state: PageState };
+
+export interface PageState {
+  settings: Settings;
+  status: EngineStatus;
+}
+
+export const IDLE: EngineStatus = { camera: 'off', face: false, voice: 'off' };
