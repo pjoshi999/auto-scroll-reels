@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-28
+
+### Fixed
+
+- Looking down or up during the first second no longer becomes the resting position, which made
+  Reelax read every look back at the screen as "back".
+- A font file that the security policy refused.
+
 ## [0.1.1] - 2026-12-28
 
 ### Changed
@@ -26,6 +34,7 @@ First release.
 - Switches for each input, a sensitivity setting, and `Alt+Shift+R` to turn Reelax on or off.
 - A website where you can try it before installing.
 
-[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/pjoshi999/reelax/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pjoshi999/reelax/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pjoshi999/reelax/releases/tag/v0.1.0

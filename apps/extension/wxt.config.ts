@@ -30,6 +30,8 @@ export default defineConfig({
         "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'",
     },
   },
+  // The policy above refuses files written into the page as data: addresses.
+  vite: () => ({ build: { assetsInlineLimit: 0 } }),
   zip: { artifactTemplate: 'reelax-{{browser}}.zip' },
   hooks: {
     'build:publicAssets': (_, files) => {

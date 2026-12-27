@@ -125,6 +125,15 @@ describe('GestureDetector', () => {
     expect(p.fired).toEqual([]);
   });
 
+  it.each([
+    ['down', EYES_DOWN, 'eyes:next'],
+    ['up', EYES_UP, 'eyes:next'],
+  ])('recovers when someone started out looking %s', (_, start, expected) => {
+    const p = new Player().hold(1300, start).hold(2500);
+    expect(p.fired).toEqual([]);
+    expect(p.hold(600, EYES_DOWN).hold(1500).fired).toEqual([expected]);
+  });
+
   it('respects the switches', () => {
     const p = new Player({ eyes: false }).hold(2000).hold(600, EYES_DOWN).hold(1500);
     expect(p.fired).toEqual([]);

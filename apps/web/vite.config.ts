@@ -20,6 +20,8 @@ cpSync(join(core, 'models/face_landmarker.task'), join(target, 'face_landmarker.
 export default defineConfig({
   build: {
     target: 'es2023',
+    // The site's security policy refuses files written into the page as data: addresses.
+    assetsInlineLimit: 0,
     rollupOptions: {
       input: { index: join(here, 'index.html'), privacy: join(here, 'privacy.html') },
     },

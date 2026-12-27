@@ -4,6 +4,10 @@ import type { Calibration, FaceSample, Settings, Source } from './types';
 export const TUNING = {
   /** Frames collected before the first resting position is known. */
   warmupMs: 900,
+  /** Time spent there before that position is trusted and gestures can fire. */
+  confirmMs: 800,
+  /** An untrusted position is replaced this soon, for someone who started out looking away. */
+  unconfirmedRelearnMs: 1200,
   /** Gaze change that counts as looking away, before sensitivity. */
   gazeThreshold: 0.22,
   /** With a calibration, the share of the person's own range that counts. */
@@ -117,6 +121,8 @@ export class GestureDetector {
   private restSince: number | null = null;
   private awaySince: number | null = null;
   private lastRestT = 0;
+  /** Time spent at the resting position, up to confirmMs. */
+  private restedMs = 0;
   private armed = true;
   private quietUntil = 0;
 
@@ -169,6 +175,7 @@ export class GestureDetector {
         this.warmup = [];
         this.smooth = { ...this.rest };
         this.lastRestT = t;
+        this.restedMs = 0;
       }
       return null;
     }
@@ -185,6 +192,7 @@ export class GestureDetector {
     const dGaze = smooth.gaze - rest.gaze;
     const dPitch = smooth.pitch - rest.pitch;
 
+    const confirmed = this.restedMs >= TUNING.confirmMs;
     const share = TUNING.releaseShare;
     const nearRest = (r: Rest) => {
       const g = smooth.gaze - r.gaze;
@@ -199,6 +207,7 @@ export class GestureDetector {
       this.restSince ??= t;
       this.awaySince = null;
       this.lastRestT = t;
+      this.restedMs += dt;
       const drift = 1 - Math.exp(-dt / TUNING.driftMs);
       if (eyesOpen) rest.gaze += dGaze * drift;
       rest.pitch += dPitch * drift;
@@ -216,8 +225,9 @@ export class GestureDetector {
         this.armed = false;
         return null;
       }
-      if (t - this.awaySince >= TUNING.relearnMs) {
-        this.previousRest = { ...rest };
+      const patience = confirmed ? TUNING.relearnMs : TUNING.unconfirmedRelearnMs;
+      if (t - this.awaySince >= patience) {
+        this.previousRest = confirmed ? { ...rest } : null;
         this.rest = { gaze: smooth.gaze, pitch: smooth.pitch };
         this.awaySince = null;
         this.gazeSide = 0;
@@ -247,7 +257,7 @@ export class GestureDetector {
     }
     const look = gazeSide !== 0 && t - this.gazeSince >= TUNING.gazeHoldMs;
 
-    if (!this.armed || t < this.quietUntil) return null;
+    if (!confirmed || !this.armed || t < this.quietUntil) return null;
 
     let gesture: Gesture | null = null;
     if (this.settings.head && nod) {

@@ -40,7 +40,7 @@ These are readings from the drawn test face:
 Two things in that table shape the [detector](../packages/core/src/gestures.ts):
 
 1. **Rest is not zero.** It depends on the face and on where the camera sits. The detector learns a
-   resting position in the first second, follows it slowly, and measures everything from there.
+   resting position in the first two seconds, follows it slowly, and measures everything from there.
 2. **A nod down reads as eyes up.** While the head tips down, the eyes roll up to stay on the screen.
    A simple version would scroll the wrong way on every nod. The detector ignores gaze that moves
    against the head.
