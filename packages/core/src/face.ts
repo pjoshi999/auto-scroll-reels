@@ -10,23 +10,21 @@ export interface FaceAssets {
 
 const FRAME_MS = 50;
 
-export async function loadFaceLandmarker(assets: FaceAssets): Promise<FaceLandmarker> {
-  const create = (delegate: 'GPU' | 'CPU') =>
-    FaceLandmarker.createFromOptions(
-      { wasmLoaderPath: assets.wasmLoaderPath, wasmBinaryPath: assets.wasmBinaryPath },
-      {
-        baseOptions: { modelAssetPath: assets.modelPath, delegate },
-        runningMode: 'VIDEO',
-        numFaces: 1,
-        outputFaceBlendshapes: true,
-        outputFacialTransformationMatrixes: true,
-      },
-    );
-  try {
-    return await create('GPU');
-  } catch {
-    return create('CPU');
-  }
+/**
+ * Runs on the processor on purpose. It is as fast as the GPU version for one small
+ * face, and twice as fast on computers where Chrome has to emulate a graphics chip.
+ */
+export function loadFaceLandmarker(assets: FaceAssets): Promise<FaceLandmarker> {
+  return FaceLandmarker.createFromOptions(
+    { wasmLoaderPath: assets.wasmLoaderPath, wasmBinaryPath: assets.wasmBinaryPath },
+    {
+      baseOptions: { modelAssetPath: assets.modelPath, delegate: 'CPU' },
+      runningMode: 'VIDEO',
+      numFaces: 1,
+      outputFaceBlendshapes: true,
+      outputFacialTransformationMatrixes: true,
+    },
+  );
 }
 
 /** Reduces a MediaPipe result to the numbers the detector needs, or null with no face. */
