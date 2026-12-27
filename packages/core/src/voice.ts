@@ -67,7 +67,7 @@ export async function installLocalSpeech(): Promise<boolean> {
  * Listens for commands until stopped.
  *
  * The microphone track is opened with echo cancellation and handed to the
- * recogniser, so the reel's own sound is mostly removed before it is heard.
+ * recogniser, which is meant to remove the reel's own sound before it is heard.
  */
 export class VoiceControl {
   private recognition: Recognition | null = null;

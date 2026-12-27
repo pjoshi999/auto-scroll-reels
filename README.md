@@ -37,14 +37,14 @@ Reelax is not in the Chrome Web Store yet. You need Chrome 135 or newer on a com
 1. Download [`reelax-chrome.zip`](https://github.com/pjoshi999/reelax/releases/latest/download/reelax-chrome.zip) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**, top right.
 3. Press **Load unpacked** and pick the unzipped folder.
-4. Allow the camera on the page that opens, and tune it to your eyes. It takes ten seconds.
+4. On the page that opens, allow the camera on every visit (not just this time) and tune it to your eyes.
 5. Open [Instagram Reels](https://www.instagram.com/reels/).
 
 ## Privacy
 
 - **Camera frames stay on your computer.** The face model ships inside the extension. The extension's
-  [security policy](apps/extension/wxt.config.ts) only lets its pages connect to themselves, and
-  [a test](e2e/extension.spec.ts) checks that nothing else is contacted.
+  [security policy](apps/extension/wxt.config.ts) only lets its pages connect to themselves. Chrome
+  enforces that, and [a test](e2e/extension.spec.ts) checks that it does.
 - **Voice is off until you turn it on.** Chrome does the speech recognition and may send the sound to
   Google. If your Chrome can recognise speech on the computer, the setup page offers that instead.
 - **Both run only while Reels is on screen.** A label on the page shows it and can turn it off.

@@ -22,12 +22,17 @@ describe('calibrate', () => {
     expect(result).toEqual({ ok: false, reason: 'too-small' });
   });
 
-  it('says so when it saw no open eyes', () => {
+  it('says so when the face was missing for most of a look', () => {
+    const result = calibrate({ centre: record(0.3), down: record(0.7), up: record(-0.1, 2) });
+    expect(result).toEqual({ ok: false, reason: 'no-face' });
+  });
+
+  it('keeps someone whose lids drop far when they look down', () => {
     const result = calibrate({
       centre: record(0.3),
-      down: record(0.7, 30, 0.9),
-      up: record(-0.1, 2),
+      down: record(0.7, 30, 0.78),
+      up: record(-0.1),
     });
-    expect(result).toEqual({ ok: false, reason: 'no-face' });
+    expect(result.ok && result.calibration.lids).toBeCloseTo(0.78);
   });
 });

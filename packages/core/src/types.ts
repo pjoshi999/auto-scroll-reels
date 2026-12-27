@@ -20,6 +20,8 @@ export interface FaceSample {
 export interface Calibration {
   down: number;
   up: number;
+  /** The blink score while looking down. Lids drop with the gaze, some more than others. */
+  lids: number;
 }
 
 export interface Settings {

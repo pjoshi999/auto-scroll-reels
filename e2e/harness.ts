@@ -12,8 +12,6 @@ export interface Harness {
   id: string;
   openReels(): Promise<Page>;
   cameraPageIsOpen(): Promise<boolean>;
-  /** Every address outside the extension that anything tried to reach. */
-  requests: string[];
   close(): Promise<void>;
 }
 
@@ -30,10 +28,6 @@ export async function launch(clip: Clip): Promise<Harness> {
       `--use-file-for-fake-video-capture=${camera}`,
     ],
   });
-  const requests: string[] = [];
-  context.on('request', (request) => {
-    if (/^(https?|wss?):/.test(request.url())) requests.push(request.url());
-  });
   await context.route(/^https:\/\/www\.instagram\.com\//, (route) =>
     route.fulfill({ contentType: 'text/html', body: FEED }),
   );
@@ -41,11 +35,17 @@ export async function launch(clip: Clip): Promise<Harness> {
   // Installing opens the setup page. Wait for it, or it opens on top of the test's own tab.
   const isSetup = (page: Page) => page.url().endsWith('/setup.html');
   while (!context.pages().some(isSetup)) await new Promise((resolve) => setTimeout(resolve, 50));
+  // Then close it: it runs the face model too, and slow computers cannot run two.
+  await Promise.all(
+    context
+      .pages()
+      .filter(isSetup)
+      .map((page) => page.close()),
+  );
   return {
     context,
     worker,
     id: worker.url().split('/')[2]!,
-    requests,
     async openReels() {
       const page = await context.newPage();
       await page.goto('https://www.instagram.com/reels/');

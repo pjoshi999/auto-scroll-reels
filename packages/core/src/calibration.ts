@@ -14,17 +14,18 @@ export function calibrate(recordings: {
   down: FaceSample[];
   up: FaceSample[];
 }): CalibrationResult {
-  const gaze = (samples: FaceSample[]) => {
-    const open = samples.filter((s) => s.closed < TUNING.closedLimit);
-    return open.length < MIN_SAMPLES ? null : median(open.map((s) => s.gaze));
-  };
-  const centre = gaze(recordings.centre);
-  const lookDown = gaze(recordings.down);
-  const lookUp = gaze(recordings.up);
-  if (centre === null || lookDown === null || lookUp === null) {
+  // The median drops blinks. Lids are not filtered out here, because someone whose
+  // lids fall far when they look down would lose the whole recording.
+  const middle = (samples: FaceSample[], read: (sample: FaceSample) => number) =>
+    samples.length < MIN_SAMPLES ? null : median(samples.map(read));
+  const centre = middle(recordings.centre, (s) => s.gaze);
+  const lookDown = middle(recordings.down, (s) => s.gaze);
+  const lookUp = middle(recordings.up, (s) => s.gaze);
+  const lids = middle(recordings.down, (s) => s.closed);
+  if (centre === null || lookDown === null || lookUp === null || lids === null) {
     return { ok: false, reason: 'no-face' };
   }
-  const calibration = { down: lookDown - centre, up: centre - lookUp };
+  const calibration = { down: lookDown - centre, up: centre - lookUp, lids };
   if (calibration.down < MIN_RANGE || calibration.up < MIN_RANGE) {
     return { ok: false, reason: 'too-small' };
   }

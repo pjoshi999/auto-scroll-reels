@@ -92,6 +92,14 @@ describe('GestureDetector', () => {
     expect(p.fired).toEqual([]);
   });
 
+  it('sees a look down through heavy lids once they were measured', () => {
+    const heavy = { gaze: 0.68, closed: 0.78 };
+    const calibration = { down: 0.39, up: 0.5, lids: 0.78 };
+    const p = new Player({ calibration }).hold(2000).hold(600, heavy).hold(1000);
+    expect(p.fired).toEqual(['eyes:next']);
+    expect(p.hold(3000, { gaze: 0.7, closed: 0.97 }).hold(500).fired).toHaveLength(1);
+  });
+
   it('ignores a glance at the caption', () => {
     expect(new Player().hold(2000).hold(2500, { gaze: 0.41 }).hold(1000).fired).toEqual([]);
   });
@@ -132,9 +140,9 @@ describe('thresholdsFor', () => {
   });
 
   it('uses the measured range, but never goes down into camera noise', () => {
-    const measured = thresholdsFor(0.5, { down: 0.5, up: 0.3 });
+    const measured = thresholdsFor(0.5, { down: 0.5, up: 0.3, lids: 0.1 });
     expect(measured.gazeDown).toBeCloseTo(0.3);
     expect(measured.gazeUp).toBeCloseTo(0.18);
-    expect(thresholdsFor(1, { down: 0.05, up: 0.05 }).gazeDown).toBe(0.09);
+    expect(thresholdsFor(1, { down: 0.05, up: 0.05, lids: 0.1 }).gazeDown).toBe(0.09);
   });
 });

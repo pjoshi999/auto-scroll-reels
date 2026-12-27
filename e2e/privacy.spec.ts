@@ -18,7 +18,7 @@ test('the build holds no code that reports usage', () => {
   }
 });
 
-test('extension pages may only connect to themselves', () => {
+test('the policy lets extension pages connect only to themselves', () => {
   const manifest = JSON.parse(readFileSync(join(OUTPUT, 'manifest.json'), 'utf8'));
   expect(manifest.content_security_policy.extension_pages).toContain("connect-src 'self';");
   expect(manifest.host_permissions).toEqual(['https://www.instagram.com/*']);

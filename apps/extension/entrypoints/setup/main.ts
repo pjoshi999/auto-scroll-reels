@@ -107,8 +107,8 @@ tuneButton.addEventListener('click', async () => {
     return samples;
   };
   const centre = await look('Look at these eyes');
-  const down = await look('Now look down at your keyboard');
-  const up = await look('Now look up, above the screen');
+  const down = await look('Head still. Only your eyes: down at the keyboard');
+  const up = await look('Head still. Only your eyes: above the screen');
   const result = calibrate({ centre, down, up });
   tuning = false;
   tuneButton.disabled = false;

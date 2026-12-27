@@ -47,12 +47,13 @@ Two things in that table shape the [detector](../packages/core/src/gestures.ts):
 
 A gesture has to leave rest, hold, and come back before the next one counts.
 
-| It ignores                | Because                                                             |
-| ------------------------- | ------------------------------------------------------------------- |
-| Blinks                    | A look has to hold for 380 ms. A blink takes 100 to 300 ms.         |
-| Reading the caption       | The look has to pass a threshold, set by tuning                     |
-| Sinking into the sofa     | A nod has to happen within 600 ms                                   |
-| Ten seconds on your phone | Coming back to the old resting position does not count as a gesture |
+| It ignores                | Because                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| Blinks                    | A look has to hold for 380 ms. A blink takes 100 to 300 ms.                            |
+| Shut eyes                 | Gaze means nothing then. Tuning learns how far your lids drop when you only look down. |
+| Reading the caption       | The look has to pass a threshold, set by tuning                                        |
+| Sinking into the sofa     | A nod has to happen within 600 ms                                                      |
+| Ten seconds on your phone | Coming back to the old resting position does not count as a gesture                    |
 
 All the numbers are in `TUNING`, and [the tests](../packages/core/test/gestures.test.ts) play each of
 these situations.
@@ -60,7 +61,7 @@ these situations.
 ## From speech to "next"
 
 Voice uses Chrome's `SpeechRecognition`. The microphone is opened with echo cancellation and its track
-is handed to the recogniser, so most of the reel's own sound is gone before it is heard.
+is handed to the recogniser, which is meant to remove the reel's own sound before it is heard.
 
 - **Only a command said on its own counts.** "What happened next will surprise you" does nothing.
 - **It acts before Chrome is sure.** A final result takes about 1.7 seconds. An unfinished guess that

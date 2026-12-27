@@ -19,6 +19,9 @@ export const TUNING = {
   nodRiseMs: 600,
   /** Above this the eyes are shut and gaze means nothing. */
   closedLimit: 0.7,
+  /** Room above someone's own lowered lids before the eyes count as shut. */
+  lidMargin: 0.12,
+  maxClosedLimit: 0.95,
   /** The head turning this far the other way means the eyes are only compensating. */
   counterPitch: 3.5,
   /** Fraction of the threshold that counts as back at rest. */
@@ -38,6 +41,7 @@ export interface Thresholds {
   gazeDown: number;
   gazeUp: number;
   pitch: number;
+  closed: number;
 }
 
 /** 0 → 1.5x the movement, 0.5 → 1x, 1 → 0.6x. */
@@ -57,6 +61,10 @@ export function thresholdsFor(sensitivity: number, calibration: Calibration | nu
     gazeDown: gaze(calibration?.down),
     gazeUp: gaze(calibration?.up),
     pitch: TUNING.pitchThreshold * scale,
+    closed: Math.min(
+      TUNING.maxClosedLimit,
+      Math.max(TUNING.closedLimit, (calibration?.lids ?? 0) + TUNING.lidMargin),
+    ),
   };
 }
 
@@ -151,7 +159,7 @@ export class GestureDetector {
     this.lastT = t;
 
     if (!this.rest) {
-      if (sample.closed < TUNING.closedLimit) this.warmup.push(sample);
+      if (sample.closed < this.thresholds.closed) this.warmup.push(sample);
       const first = this.warmup[0];
       if (first && t - first.t >= TUNING.warmupMs && this.warmup.length >= 5) {
         this.rest = {
@@ -167,7 +175,7 @@ export class GestureDetector {
 
     const smooth = this.smooth ?? { gaze: sample.gaze, pitch: sample.pitch };
     const k = 1 - Math.exp(-dt / TUNING.smoothingMs);
-    const eyesOpen = sample.closed < TUNING.closedLimit;
+    const eyesOpen = sample.closed < this.thresholds.closed;
     if (eyesOpen) smooth.gaze += (sample.gaze - smooth.gaze) * k;
     smooth.pitch += (sample.pitch - smooth.pitch) * k;
     this.smooth = smooth;

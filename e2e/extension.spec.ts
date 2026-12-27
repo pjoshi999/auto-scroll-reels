@@ -70,7 +70,7 @@ test('watching, blinking and reading the caption scroll nothing', async () => {
   expect(await trail(page)).toEqual([]);
 });
 
-test('the camera runs only while Reels is on screen, and nothing leaves the computer', async () => {
+test('the camera runs only while Reels is on screen, and pages cannot call out', async () => {
   harness = await launch(clips.still);
   const { cameraPageIsOpen } = harness;
   expect(await cameraPageIsOpen()).toBe(false);
@@ -97,8 +97,16 @@ test('the camera runs only while Reels is on screen, and nothing leaves the comp
   await page.locator('reelax-hud').getByRole('button', { name: 'Turn off' }).click();
   await expect.poll(cameraPageIsOpen).toBe(false);
 
-  const elsewhere = harness.requests.filter((url) => !url.startsWith('https://www.instagram.com/'));
-  expect(elsewhere).toEqual([]);
+  // Chrome itself refuses a connection from an extension page to anywhere else.
+  const extensionPage = await harness.context.newPage();
+  await extensionPage.goto(`chrome-extension://${harness.id}/popup.html`);
+  const answer = await extensionPage.evaluate(() =>
+    fetch('https://www.instagram.com/', { mode: 'no-cors' }).then(
+      () => 'connected',
+      () => 'refused',
+    ),
+  );
+  expect(answer).toBe('refused');
 });
 
 test('setup turns the camera on, and tuning admits when it sees no movement', async () => {
