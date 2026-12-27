@@ -14,18 +14,18 @@ const clips = {
     name: 'eyes',
     seconds: 8,
     moves: [
-      { at: 2, for: 0.9, gaze: 1 },
-      { at: 4, for: 0.9, gaze: 1 },
-      { at: 6, for: 0.9, gaze: -1 },
+      { at: 2, for: 0.9, gaze: -1 },
+      { at: 4, for: 0.9, gaze: -1 },
+      { at: 6, for: 0.9, gaze: 1 },
     ],
   },
   nods: {
     name: 'nods',
     seconds: 8,
     moves: [
-      { at: 2, for: 0.5, pitch: 1 },
-      { at: 4, for: 0.5, pitch: 1 },
-      { at: 6, for: 0.5, pitch: -1 },
+      { at: 2, for: 0.5, pitch: -1 },
+      { at: 4, for: 0.5, pitch: -1 },
+      { at: 6, for: 0.5, pitch: 1 },
     ],
   },
   still: {
@@ -45,8 +45,8 @@ const moves = (positions: number[]) =>
   positions.map((position, i) => (position > (positions[i - 1] ?? 0) ? 'next' : 'previous'));
 
 for (const [name, clip, source] of [
-  ['looking down and up', clips.eyes, 'eyes'],
-  ['nodding down and up', clips.nods, 'nod'],
+  ['looking up and down', clips.eyes, 'eyes'],
+  ['tipping the head up and down', clips.nods, 'head'],
 ] as const) {
   test(`${name} scrolls the reels`, async () => {
     harness = await launch(clip);
@@ -70,32 +70,61 @@ test('watching, blinking and reading the caption scroll nothing', async () => {
   expect(await trail(page)).toEqual([]);
 });
 
+test('goes on by itself when a reel ends, but not while someone is busy', async () => {
+  harness = await launch(clips.still);
+  const page = await harness.openReels();
+  await expect(page.locator('reelax-hud .pill')).toBeVisible();
+  const end = (reel: number) =>
+    page.evaluate((reel) => {
+      document.querySelectorAll('video')[reel]!.dispatchEvent(new Event('ended'));
+    }, reel);
+  // Another reel that ends out of sight does not count.
+  await end(3);
+  await page.waitForTimeout(1600);
+  expect(await trail(page)).toEqual([]);
+  await end(0);
+  await end(0);
+  await expect.poll(() => trail(page)).toEqual([1]);
+  await expect(page.locator('reelax-hud .pill')).toContainText('this one ended');
+
+  await page.waitForTimeout(1600);
+  await page.locator('svg[aria-label="Comment"]').nth(1).click();
+  await end(1);
+  await page.waitForTimeout(1600);
+  await page.getByRole('dialog').locator('svg[aria-label="Close"]').click();
+  await harness.worker.evaluate(() => chrome.storage.local.set({ settings: { autoNext: false } }));
+  await page.waitForTimeout(300);
+  await end(1);
+  await page.waitForTimeout(700);
+  expect(await trail(page)).toEqual([1]);
+});
+
 test('the camera runs only while Reels is on screen, and pages cannot call out', async () => {
   harness = await launch(clips.still);
-  const { cameraPageIsOpen } = harness;
-  expect(await cameraPageIsOpen()).toBe(false);
+  const { cameraIsOn } = harness;
+  expect(await cameraIsOn()).toBe(false);
 
   const page = await harness.openReels();
-  await expect.poll(cameraPageIsOpen).toBe(true);
+  await expect.poll(cameraIsOn).toBe(true);
   await expect(page.locator('reelax-hud .pill')).toHaveText(/Watching/, { timeout: 20_000 });
 
   // Another tab in front.
   const other = await harness.context.newPage();
   await other.bringToFront();
-  await expect.poll(cameraPageIsOpen).toBe(false);
+  await expect.poll(cameraIsOn).toBe(false);
   await page.bringToFront();
-  await expect.poll(cameraPageIsOpen).toBe(true);
+  await expect.poll(cameraIsOn).toBe(true);
 
   // Instagram changes pages without loading them.
   await page.evaluate(() => history.pushState({}, '', '/direct/inbox/'));
-  await expect.poll(cameraPageIsOpen).toBe(false);
+  await expect.poll(cameraIsOn).toBe(false);
   await expect(page.locator('reelax-hud .pill')).toBeHidden();
   await page.evaluate(() => history.pushState({}, '', '/reels/abc/'));
-  await expect.poll(cameraPageIsOpen).toBe(true);
+  await expect.poll(cameraIsOn).toBe(true);
 
   // The off button on the page.
   await page.locator('reelax-hud').getByRole('button', { name: 'Turn off' }).click();
-  await expect.poll(cameraPageIsOpen).toBe(false);
+  await expect.poll(cameraIsOn).toBe(false);
 
   // Chrome itself refuses a connection from an extension page to anywhere else.
   const extensionPage = await harness.context.newPage();

@@ -62,14 +62,24 @@ describe('GestureDetector', () => {
     expect(new Player().hold(60_000).fired).toEqual([]);
   });
 
-  it('eyes down is next, eyes up is previous', () => {
+  it('eyes up is next, eyes down is previous', () => {
     const p = new Player().hold(2000).hold(600, EYES_DOWN).hold(1500).hold(600, EYES_UP).hold(1000);
-    expect(p.fired).toEqual(['eyes:next', 'eyes:previous']);
+    expect(p.fired).toEqual(['eyes:previous', 'eyes:next']);
   });
 
-  it('a nod down is next, a nod up is previous, although the eyes roll the other way', () => {
+  it('a nod up is next, a nod down is previous, although the eyes roll the other way', () => {
     const p = new Player().hold(2000).hold(350, NOD_DOWN).hold(1500).hold(350, NOD_UP).hold(1000);
-    expect(p.fired).toEqual(['head:next', 'head:previous']);
+    expect(p.fired).toEqual(['head:previous', 'head:next']);
+  });
+
+  it('a sweep from the bottom to the top is one "next"', () => {
+    const p = new Player().hold(2000).hold(250, EYES_DOWN).hold(500, EYES_UP).hold(1500);
+    expect(p.fired).toEqual(['eyes:next']);
+  });
+
+  it('a head that goes down to a phone is not a nod, and the eyes going along are no look', () => {
+    const phone = { pitch: 14, gaze: 0.7 };
+    expect(new Player().hold(2000).hold(4000, phone).hold(2000).fired).toEqual([]);
   });
 
   it('a nod does not fire the eyes when the head is switched off', () => {
@@ -82,7 +92,7 @@ describe('GestureDetector', () => {
   });
 
   it('one long look scrolls once', () => {
-    expect(new Player().hold(2000).hold(4000, EYES_DOWN).hold(1000).fired).toEqual(['eyes:next']);
+    expect(new Player().hold(2000).hold(4000, EYES_UP).hold(1000).fired).toEqual(['eyes:next']);
   });
 
   it('ignores blinks, and gaze while the eyes are shut', () => {
@@ -96,7 +106,7 @@ describe('GestureDetector', () => {
     const heavy = { gaze: 0.68, closed: 0.78 };
     const calibration = { down: 0.39, up: 0.5, lids: 0.78 };
     const p = new Player({ calibration }).hold(2000).hold(600, heavy).hold(1000);
-    expect(p.fired).toEqual(['eyes:next']);
+    expect(p.fired).toEqual(['eyes:previous']);
     expect(p.hold(3000, { gaze: 0.7, closed: 0.97 }).hold(500).fired).toHaveLength(1);
   });
 
@@ -109,13 +119,13 @@ describe('GestureDetector', () => {
     expect(p.fired).toEqual([]);
     // and the new posture is now the resting one
     p.hold(350, { pitch: 27, gaze: -0.2 }).hold(1000, { pitch: 8 });
-    expect(p.fired).toEqual(['head:next']);
+    expect(p.fired).toEqual(['head:previous']);
   });
 
-  it('coming back from a long look at the phone is not "previous"', () => {
+  it('coming back from a long look away is no gesture', () => {
     const p = new Player().hold(2000).hold(10_000, EYES_DOWN).hold(2000);
-    expect(p.fired).toEqual(['eyes:next']);
-    expect(p.hold(600, EYES_DOWN).hold(500).fired).toEqual(['eyes:next', 'eyes:next']);
+    expect(p.fired).toEqual(['eyes:previous']);
+    expect(p.hold(600, EYES_UP).hold(500).fired).toEqual(['eyes:previous', 'eyes:next']);
   });
 
   it('learns the resting position again after the face was gone', () => {
@@ -126,18 +136,18 @@ describe('GestureDetector', () => {
   });
 
   it.each([
-    ['down', EYES_DOWN, 'eyes:next'],
-    ['up', EYES_UP, 'eyes:next'],
-  ])('recovers when someone started out looking %s', (_, start, expected) => {
+    ['down', EYES_DOWN],
+    ['up', EYES_UP],
+  ])('recovers when someone started out looking %s', (_, start) => {
     const p = new Player().hold(1300, start).hold(2500);
     expect(p.fired).toEqual([]);
-    expect(p.hold(600, EYES_DOWN).hold(1500).fired).toEqual([expected]);
+    expect(p.hold(600, EYES_UP).hold(1500).fired).toEqual(['eyes:next']);
   });
 
   it('respects the switches', () => {
     const p = new Player({ eyes: false }).hold(2000).hold(600, EYES_DOWN).hold(1500);
     expect(p.fired).toEqual([]);
-    expect(p.hold(350, NOD_DOWN).hold(500).fired).toEqual(['head:next']);
+    expect(p.hold(350, NOD_UP).hold(500).fired).toEqual(['head:next']);
   });
 });
 

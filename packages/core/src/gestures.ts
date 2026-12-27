@@ -9,25 +9,30 @@ export const TUNING = {
   /** An untrusted position is replaced this soon, for someone who started out looking away. */
   unconfirmedRelearnMs: 1200,
   /** Gaze change that counts as looking away, before sensitivity. */
-  gazeThreshold: 0.22,
+  gazeUpThreshold: 0.18,
+  gazeDownThreshold: 0.24,
   /** With a calibration, the share of the person's own range that counts. */
   calibratedShare: 0.6,
   /** A gaze threshold below this would fire on camera noise. */
   minGazeThreshold: 0.09,
   /** Longer than a blink (100 to 300 ms), shorter than feels slow. */
-  gazeHoldMs: 380,
+  gazeUpHoldMs: 320,
+  /** People glance down much more often than up, so down has to be meant. */
+  gazeDownHoldMs: 480,
   /** Head pitch change that counts as a nod, before sensitivity. */
   pitchThreshold: 9,
   pitchHoldMs: 100,
   /** A nod is quick. Slower than this is someone changing posture. */
   nodRiseMs: 600,
+  /** A nod comes back this soon. A head that stays down is looking at a phone. */
+  nodReturnMs: 900,
   /** Above this the eyes are shut and gaze means nothing. */
   closedLimit: 0.7,
   /** Room above someone's own lowered lids before the eyes count as shut. */
   lidMargin: 0.12,
   maxClosedLimit: 0.95,
-  /** The head turning this far the other way means the eyes are only compensating. */
-  counterPitch: 3.5,
+  /** The head tipping this far means the eyes are only following or balancing it. */
+  stillPitch: 3.5,
   /** Fraction of the threshold that counts as back at rest. */
   releaseShare: 0.5,
   releaseHoldMs: 140,
@@ -56,14 +61,14 @@ function sensitivityScale(sensitivity: number): number {
 
 export function thresholdsFor(sensitivity: number, calibration: Calibration | null): Thresholds {
   const scale = sensitivityScale(sensitivity);
-  const gaze = (range: number | undefined) =>
+  const gaze = (range: number | undefined, average: number) =>
     Math.max(
       TUNING.minGazeThreshold,
-      (range === undefined ? TUNING.gazeThreshold : range * TUNING.calibratedShare) * scale,
+      (range === undefined ? average : range * TUNING.calibratedShare) * scale,
     );
   return {
-    gazeDown: gaze(calibration?.down),
-    gazeUp: gaze(calibration?.up),
+    gazeDown: gaze(calibration?.down, TUNING.gazeDownThreshold),
+    gazeUp: gaze(calibration?.up, TUNING.gazeUpThreshold),
     pitch: TUNING.pitchThreshold * scale,
     closed: Math.min(
       TUNING.maxClosedLimit,
@@ -100,6 +105,9 @@ interface Rest {
 /**
  * Turns face samples into "next" and "previous".
  *
+ * Up is next and down is previous, for eyes and head alike, the way a finger
+ * swipes the feed.
+ *
  * Everything is measured against a resting position that is learned and slowly
  * followed, so it works at any camera angle. A gesture has to leave rest, hold,
  * and come back before another one counts, which is what stops one long look
@@ -118,6 +126,8 @@ export class GestureDetector {
   private gazeSide = 0;
   private pitchSince = 0;
   private pitchSide = 0;
+  /** A tip of the head that is a nod if it comes back in time. */
+  private nod: { side: number; since: number } | null = null;
   private restSince: number | null = null;
   private awaySince: number | null = null;
   private lastRestT = 0;
@@ -143,6 +153,7 @@ export class GestureDetector {
     this.smooth = null;
     this.gazeSide = 0;
     this.pitchSide = 0;
+    this.nod = null;
     this.restSince = null;
     this.awaySince = null;
     this.armed = true;
@@ -237,33 +248,42 @@ export class GestureDetector {
       }
     }
 
-    // The head: a quick tip past the threshold.
+    // The head: a quick tip past the threshold and back.
     const pitchSide = dPitch > pitchLimit ? 1 : dPitch < -pitchLimit ? -1 : 0;
     if (pitchSide !== this.pitchSide) {
       this.pitchSide = pitchSide;
       this.pitchSince = t;
     }
     const quick = this.pitchSince - this.lastRestT <= TUNING.nodRiseMs;
-    const nod = pitchSide !== 0 && quick && t - this.pitchSince >= TUNING.pitchHoldMs;
+    if (pitchSide !== 0 && quick && t - this.pitchSince >= TUNING.pitchHoldMs) {
+      this.nod ??= { side: pitchSide, since: this.pitchSince };
+    }
+    let nodded = 0;
+    if (this.nod) {
+      const inTime = t - this.nod.since <= TUNING.nodReturnMs;
+      const back = Math.abs(dPitch) < pitchLimit * share;
+      if (back && inTime) nodded = this.nod.side;
+      if (back || !inTime) this.nod = null;
+    }
 
-    // The eyes: a longer look. When the head tips one way the eyes roll the
-    // other way to stay on the screen, so that opposite movement is ignored.
+    // The eyes: a longer look with the head still. When the head tips, the eyes
+    // roll the other way to stay on the screen, or go along to look at a phone.
     let gazeSide = dGaze > gazeDown ? 1 : dGaze < -gazeUp ? -1 : 0;
-    const compensating = gazeSide !== 0 && dPitch * gazeSide < -TUNING.counterPitch;
-    if (!eyesOpen || compensating) gazeSide = 0;
+    if (!eyesOpen || Math.abs(dPitch) > TUNING.stillPitch) gazeSide = 0;
     if (gazeSide !== this.gazeSide) {
       this.gazeSide = gazeSide;
       this.gazeSince = t;
     }
-    const look = gazeSide !== 0 && t - this.gazeSince >= TUNING.gazeHoldMs;
+    const holdMs = gazeSide > 0 ? TUNING.gazeDownHoldMs : TUNING.gazeUpHoldMs;
+    const looked = gazeSide !== 0 && t - this.gazeSince >= holdMs ? gazeSide : 0;
 
     if (!confirmed || !this.armed || t < this.quietUntil) return null;
 
     let gesture: Gesture | null = null;
-    if (this.settings.head && nod) {
-      gesture = { action: pitchSide > 0 ? 'next' : 'previous', source: 'head' };
-    } else if (this.settings.eyes && look) {
-      gesture = { action: gazeSide > 0 ? 'next' : 'previous', source: 'eyes' };
+    if (this.settings.head && nodded) {
+      gesture = { action: nodded > 0 ? 'previous' : 'next', source: 'head' };
+    } else if (this.settings.eyes && looked) {
+      gesture = { action: looked > 0 ? 'previous' : 'next', source: 'eyes' };
     }
     if (gesture) {
       this.armed = false;

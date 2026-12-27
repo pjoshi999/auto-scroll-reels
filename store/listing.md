@@ -9,12 +9,14 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 
 > Scroll Instagram Reels on your computer without touching anything.
 >
-> Look down at the keyboard and the next reel plays. Look above the screen to go back. Or nod. Or say "next".
+> Look up and the next reel plays. Look down to go back. Or tip your head. Or say "next". When a reel ends, the next one comes by itself.
 >
 > CONTROLS
-> • Eyes: look down for the next reel, up for the previous one
-> • Head: nod down for next, up for previous
+> • Auto-scroll: the next reel when one ends
+> • Eyes: look up for the next reel, down for the previous one
+> • Head: tip it up for next, down for previous
 > • Voice: "next", "back", "pause", "play", "mute", "unmute"
+> • Like and share by voice (off at first): "like", "repost", "comment", "share". Reelax asks before it reposts, comments or sends
 > Each has its own switch. Alt+Shift+R turns everything on or off.
 >
 > YOUR CAMERA STAYS YOURS
@@ -45,16 +47,16 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 
 **Single purpose**
 
-> Lets people scroll and control Instagram Reels hands-free, with eye movement, head movement or voice commands.
+> Lets people scroll, control and react to Instagram Reels hands-free, with eye movement, head movement or voice commands.
 
 **Permission reasons**
 
-| Permission                          | Reason                                                                                                                                                     |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `offscreen`                         | The camera and microphone are read in an offscreen document, because a service worker cannot use them. It is open only while Instagram Reels is on screen. |
-| `storage`                           | Saves the user's switches, sensitivity and eye tuning on their computer.                                                                                   |
-| `scripting`                         | Adds the extension's own content script to Instagram tabs that were already open when it was installed, so they work without a reload.                     |
-| Host: `https://www.instagram.com/*` | Scrolls, pauses and mutes the reel on screen, and shows a label that says when the camera is on. It runs on no other site.                                 |
+| Permission                          | Reason                                                                                                                                                                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `offscreen`                         | The camera and microphone are read in an offscreen document, because a service worker cannot use them. It is open only while Instagram Reels is on screen.                                                         |
+| `storage`                           | Saves the user's switches, sensitivity and eye tuning on their computer.                                                                                                                                           |
+| `scripting`                         | Adds the extension's own content script to Instagram tabs that were already open when it was installed, so they work without a reload.                                                                             |
+| Host: `https://www.instagram.com/*` | Scrolls, pauses and mutes the reel on screen, presses its like, comment, repost and share buttons when the user says so and confirms, and shows a label that says when the camera is on. It runs on no other site. |
 
 **Remote code:** No. All JavaScript, WebAssembly and the face model are in the package.
 
@@ -63,6 +65,8 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 - Camera frames are processed in memory on the device. They are not collected or transmitted.
 - Voice is optional and off at first. It uses Chrome's built-in speech recognition, which may send sound to
   Google. The extension discloses this before the user turns it on, and offers on-device recognition.
+- Comments the user dictates and names in Instagram's share window are used on the page only. They are not
+  stored or sent anywhere but Instagram.
 - Certify all three statements: no sale of data, no use outside the single purpose, no use for credit decisions.
 
 **Privacy policy:** https://reelax-beta.vercel.app/privacy
@@ -70,5 +74,5 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 ## Test instructions
 
 > No account is needed for setup: open the extension's setup page and allow the camera. The drawn eyes copy
-> yours, and looking down or nodding shows "Next reel". To test on Instagram, sign in to any Instagram account
+> yours, and looking up or tipping your head up shows "Next reel". To test on Instagram, sign in to any Instagram account
 > and open https://www.instagram.com/reels/.

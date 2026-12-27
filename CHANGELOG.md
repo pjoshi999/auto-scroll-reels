@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
+### Added
+
+- Auto-scroll: the next reel comes when one has ended.
+- Like, repost, comment and send by voice. Off at first. Everything others can see needs "confirm".
+- Setup shows what the microphone heard, so you can tell that it works.
+
+### Changed
+
+- Up is next and down is back, for eyes and head, like a swipe.
+- A tip of the head only counts when it comes back up, so looking at a phone scrolls nothing.
+- The face model stays ready for five minutes when you look at another tab. The camera still turns off.
+
+### Fixed
+
+- Voice stopped after the first command in any room that was not silent.
+- "Pause" was often heard as "pose" and ignored.
+
 ## [0.1.2] - 2026-12-28
 
 ### Fixed
@@ -34,7 +53,8 @@ First release.
 - Switches for each input, a sensitivity setting, and `Alt+Shift+R` to turn Reelax on or off.
 - A website where you can try it before installing.
 
-[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/pjoshi999/reelax/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/pjoshi999/reelax/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pjoshi999/reelax/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pjoshi999/reelax/releases/tag/v0.1.0

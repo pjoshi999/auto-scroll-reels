@@ -29,6 +29,10 @@ export interface Settings {
   eyes: boolean;
   head: boolean;
   voice: boolean;
+  /** Whether voice may also like, repost, comment and send. */
+  social: boolean;
+  /** Goes to the next reel when one has played to its end. */
+  autoNext: boolean;
   /** 0 needs big movements, 1 reacts to small ones. */
   sensitivity: number;
   calibration: Calibration | null;
@@ -39,6 +43,8 @@ export const DEFAULT_SETTINGS: Settings = {
   eyes: true,
   head: true,
   voice: false,
+  social: false,
+  autoNext: true,
   sensitivity: 0.5,
   calibration: null,
 };

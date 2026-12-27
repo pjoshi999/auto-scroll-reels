@@ -16,13 +16,15 @@ class FakeRecognition extends EventTarget {
     FakeRecognition.count += 1;
   }
 
-  /** Reports all results so far, the way Chrome does. A trailing "." marks a final one. */
+  /** Reports all results so far, the way Chrome does. A trailing "." marks a final one, "/" splits guesses. */
   hear(...transcripts: string[]) {
-    const results = transcripts.map((text) => ({
-      0: { transcript: text.replace('.', '') },
-      isFinal: text.endsWith('.'),
-      length: 1,
-    }));
+    const results = transcripts.map((text) => {
+      const guesses = text.replace('.', '').split('/');
+      return Object.assign(
+        guesses.map((transcript) => ({ transcript })),
+        { isFinal: text.endsWith('.') },
+      );
+    });
     this.dispatchEvent(Object.assign(new Event('result'), { results }));
   }
 
@@ -61,13 +63,43 @@ describe('VoiceControl', () => {
   });
 
   it('acts on a settled guess, once per utterance', () => {
-    FakeRecognition.last.hear('next');
+    const session = FakeRecognition.last;
+    session.hear('next');
     expect(onAction).not.toHaveBeenCalled();
     vi.advanceTimersByTime(300);
-    FakeRecognition.last.hear('next.');
+    session.hear('next.');
     expect(onAction.mock.calls).toEqual([['next']]);
-    FakeRecognition.last.hear('next.', ' next.');
-    expect(onAction).toHaveBeenCalledTimes(2);
+  });
+
+  // In a room with any sound Chrome never ends the utterance, so the second and
+  // third command used to arrive as "next previous go back" and do nothing.
+  it('listens afresh after every command', () => {
+    for (const said of ['next', 'next', 'previous', 'go back']) {
+      FakeRecognition.last.hear(said);
+      vi.advanceTimersByTime(300);
+      expect(FakeRecognition.last.abort).toHaveBeenCalled();
+      vi.advanceTimersByTime(100);
+    }
+    expect(onAction.mock.calls).toEqual([['next'], ['next'], ['previous'], ['previous']]);
+    expect(FakeRecognition.count).toBe(5);
+  });
+
+  it('ends an utterance itself, and hears a command after a silence', () => {
+    FakeRecognition.last.hear('so today I want to show');
+    vi.advanceTimersByTime(800);
+    FakeRecognition.last.hear('so today I want to show next');
+    vi.advanceTimersByTime(300);
+    expect(onAction.mock.calls).toEqual([['next']]);
+    vi.advanceTimersByTime(100);
+    FakeRecognition.last.hear('what happened next');
+    vi.advanceTimersByTime(1400);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(FakeRecognition.count).toBe(3);
+  });
+
+  it('looks at the other guesses of a finished utterance', () => {
+    FakeRecognition.last.hear('necks/next.');
+    expect(onAction.mock.calls).toEqual([['next']]);
   });
 
   // The exact sequence Chrome 159 sent for one spoken "go back".
@@ -78,8 +110,9 @@ describe('VoiceControl', () => {
       [671, ['go', ' back']],
       [1500, ['go back.']],
     ];
+    const session = FakeRecognition.last;
     for (const [ms, results] of steps) {
-      FakeRecognition.last.hear(...results);
+      session.hear(...results);
       vi.advanceTimersByTime(ms);
     }
     expect(onAction.mock.calls).toEqual([['previous']]);
@@ -93,6 +126,30 @@ describe('VoiceControl', () => {
     FakeRecognition.last.hear('next week we fly to Rome.');
     vi.advanceTimersByTime(1000);
     expect(onAction).not.toHaveBeenCalled();
+  });
+
+  it('gives finished speech away first, and guesses at nothing while busy', async () => {
+    let busy = false;
+    const onSaid = vi.fn((said: string) => {
+      busy ||= said === 'comment';
+      return busy;
+    });
+    voice.stop();
+    voice = new VoiceControl({ onAction, onStart, onProblem, onSaid, isBusy: () => busy });
+    await voice.start(track);
+    // "Next" acts as a guess, so nobody else is asked about it.
+    FakeRecognition.last.hear('next');
+    vi.advanceTimersByTime(400);
+    expect(onSaid).not.toHaveBeenCalled();
+    FakeRecognition.last.hear('comment.');
+    vi.advanceTimersByTime(100);
+    // From here on it is dictation: no command, and a short silence does not end it.
+    FakeRecognition.last.hear('next');
+    vi.advanceTimersByTime(1000);
+    FakeRecognition.last.hear('next week');
+    vi.advanceTimersByTime(1700);
+    expect(onSaid.mock.calls).toEqual([['comment'], ['next week']]);
+    expect(onAction).toHaveBeenCalledTimes(1);
   });
 
   it('starts again when Chrome ends the session, and stays stopped when told to', () => {

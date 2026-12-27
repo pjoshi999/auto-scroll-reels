@@ -42,7 +42,7 @@ export default defineBackground(() => {
     }
   }
 
-  /** Opens the camera page when it is needed and closes it when it is not. */
+  /** Runs the camera page while Reels is on screen and lets it rest when it is not. */
   async function sync(): Promise<void> {
     const settings = await loadSettings();
     const anyInput = settings.eyes || settings.head || settings.voice;
@@ -55,9 +55,11 @@ export default defineBackground(() => {
         reasons: [chrome.offscreen.Reason.USER_MEDIA],
         justification: 'Reads head, eye and voice commands while Instagram Reels is on screen.',
       });
-    } else if (!wanted && open) {
+    } else if (!wanted && open && !settings.enabled) {
       await chrome.offscreen.closeDocument();
       await setStatus(IDLE);
+    } else if (!wanted && open) {
+      await chrome.runtime.sendMessage({ type: 'engine-rest' } satisfies Message).catch(() => {});
     } else if (wanted) {
       const message: Message = { type: 'engine-settings', settings };
       await chrome.runtime.sendMessage(message).catch(() => {});
@@ -89,6 +91,13 @@ export default defineBackground(() => {
         const { action, source } = message;
         const command: Message = { type: 'page-action', action, source };
         await chrome.tabs.sendMessage(tab.id, command).catch(() => {});
+        break;
+      }
+      case 'engine-step': {
+        const tab = await reelsTab();
+        if (tab?.id === undefined) break;
+        const step: Message = { type: 'page-step', step: message.step };
+        await chrome.tabs.sendMessage(tab.id, step).catch(() => {});
         break;
       }
       case 'page-off':

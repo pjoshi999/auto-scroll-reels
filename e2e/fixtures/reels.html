@@ -3,24 +3,125 @@
   <head>
     <meta charset="utf-8" />
     <title>Reels fixture</title>
-    <!-- The same scrolling structure as instagram.com/reels: one snapping column,
-         one screen per reel, a 16px inset, no class names worth relying on. -->
+    <!-- The same structure as instagram.com/reels: one snapping column, one screen per
+         reel, a 16px inset, buttons that are only named by their icon, a comment panel
+         whose field turns into an editor on focus and keeps drafts, and a share window. -->
     <style>
-      body { margin: 0; background: #0c1014; }
+      body { margin: 0; background: #0c1014; color: #fff; font: 14px system-ui; }
       .outer { height: 100vh; overflow: visible; scroll-snap-align: start; }
       .feed { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; }
-      .reel { height: 100vh; padding: 16px 0; box-sizing: border-box; scroll-snap-align: start; }
-      video { display: block; height: 100%; aspect-ratio: 9 / 16; margin: auto; background: #345; }
+      .reel { height: 100vh; padding: 16px 0; box-sizing: border-box; scroll-snap-align: start; display: flex; justify-content: center; }
+      video { display: block; height: 100%; aspect-ratio: 9 / 16; background: #345; }
+      .row { align-self: end; padding: 12px; display: grid; gap: 14px; }
+      svg { width: 24px; height: 24px; background: #fff3; display: block; }
+      [role=dialog] { position: fixed; background: #23272d; border-radius: 16px; padding: 14px; }
+      .comments { right: 12px; bottom: 12px; width: 260px; height: 300px; }
+      .share { inset: 60px 30%; }
+      .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: 230px; overflow: hidden; }
+      .people [role=button] { height: 96px; text-align: center; }
+      .people img { width: 60px; height: 60px; border-radius: 50%; background: #678; display: block; margin: auto; }
+      .bar { position: absolute; inset: auto 0 0; height: 60px; background: #111; }
     </style>
   </head>
   <body>
     <div class="outer"><div class="feed"></div></div>
     <script>
       const feed = document.querySelector('.feed');
+      /** Everything that would have reached Instagram. */
+      window.done = [];
+      const make = (html) => {
+        const holder = document.createElement('div');
+        holder.innerHTML = html;
+        return holder.firstElementChild;
+      };
+      const icon = (name, onClick) => {
+        const button = make(`<div role="button"><svg aria-label="${name}"><title>${name}</title></svg></div>`);
+        button.onclick = () => onClick(button.firstElementChild);
+        return button;
+      };
+      const drafts = {};
+
+      function openComments(reel) {
+        if (document.querySelector('.comments')) return;
+        const panel = make('<div role="dialog" class="comments"><p>Great reel</p></div>');
+        panel.prepend(icon('Close', () => panel.remove()));
+        // Someone else's comment has a heart as well.
+        panel.append(icon('Like', () => done.push('liked a comment')));
+        const field = make('<input placeholder="Add a comment…" />');
+        panel.append(field);
+        const post = make('<div role="button">Post</div>');
+        const editor = make('<div role="textbox" contenteditable="true" aria-label="Add a comment…" style="min-height:1.4em"></div>');
+        const refresh = () => {
+          drafts[reel] = editor.textContent;
+          if (editor.textContent) panel.append(post);
+          else post.remove();
+        };
+        const swap = () => {
+          field.replaceWith(editor);
+          editor.textContent = drafts[reel] ?? '';
+          editor.focus();
+          getSelection().selectAllChildren(editor);
+          getSelection().collapseToEnd();
+          refresh();
+        };
+        field.onfocus = () => setTimeout(swap, 30);
+        editor.oninput = refresh;
+        editor.onkeydown = (event) => {
+          if (event.key !== 'Backspace' || getSelection().isCollapsed) return;
+          editor.textContent = '';
+          refresh();
+        };
+        post.onclick = () => {
+          done.push(`reel ${reel}: ${editor.textContent}`);
+          editor.textContent = '';
+          refresh();
+        };
+        document.body.append(panel);
+        if (drafts[reel]) swap();
+      }
+
+      function openShare(reel) {
+        const dialog = make('<div role="dialog" class="share" aria-label="Share"><input placeholder="Search" /><div class="people"></div></div>');
+        dialog.prepend(icon('Close', () => dialog.remove()));
+        const chosen = new Set();
+        const bar = make('<div class="bar"></div>');
+        const send = make('<div role="button">Send</div>');
+        send.onclick = () => {
+          done.push(`reel ${reel} to ${[...chosen].join(' and ')}`);
+          dialog.remove();
+        };
+        const names = ['Ada Example', 'Ben Example', 'Cleo Example', 'Dev Example', 'Ada Example', 'Finn Example', 'Gus Example', 'Hana Example', 'Out Of Sight', 'Also Hidden'];
+        setTimeout(() => {
+          for (const name of names) {
+            const tile = make(`<div role="button"><img alt="" /><span>${name}</span></div>`);
+            tile.onclick = () => {
+              chosen.add(name);
+              bar.replaceChildren(send);
+            };
+            dialog.querySelector('.people').append(tile);
+          }
+        }, 200);
+        bar.append(icon('Copy link', () => done.push('copied')));
+        dialog.append(bar);
+        document.body.append(dialog);
+      }
+
       for (let i = 0; i < 12; i++) {
-        const reel = document.createElement('div');
-        reel.className = 'reel';
-        reel.append(document.createElement('video'));
+        const reel = make('<div class="reel"><div><video></video></div><div class="row"></div></div>');
+        reel.querySelector('div').style.height = '100%';
+        const toggle = (on, off, what) => (svg) => {
+          const next = svg.getAttribute('aria-label') === on ? off : on;
+          svg.setAttribute('aria-label', next);
+          done.push(`reel ${i}: ${next === off ? what : `un${what}`}`);
+        };
+        const row = [
+          icon('Like', toggle('Like', 'Unlike', 'liked')),
+          icon('Comment', () => openComments(i)),
+          icon('Repost', toggle('Repost', 'Undo repost', 'reposted')),
+          icon('Share', () => openShare(i)),
+        ];
+        // One reel does not allow reposts.
+        reel.querySelector('.row').append(...row.filter((_, at) => i !== 11 || at !== 2));
         feed.append(reel);
       }
       window.position = () => Math.round(feed.scrollTop / innerHeight);

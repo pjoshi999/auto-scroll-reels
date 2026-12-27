@@ -47,13 +47,13 @@ Two things in that table shape the [detector](../packages/core/src/gestures.ts):
 
 A gesture has to leave rest, hold, and come back before the next one counts.
 
-| It ignores                | Because                                                                                |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| Blinks                    | A look has to hold for 380 ms. A blink takes 100 to 300 ms.                            |
-| Shut eyes                 | Gaze means nothing then. Tuning learns how far your lids drop when you only look down. |
-| Reading the caption       | The look has to pass a threshold, set by tuning                                        |
-| Sinking into the sofa     | A nod has to happen within 600 ms                                                      |
-| Ten seconds on your phone | Coming back to the old resting position does not count as a gesture                    |
+| It ignores            | Because                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Blinks                | A look has to hold for 320 ms, and 480 ms when it goes down. A blink takes 100 to 300 ms. |
+| Shut eyes             | Gaze means nothing then. Tuning learns how far your lids drop when you only look down.    |
+| Reading the caption   | The look has to pass a threshold, set by tuning                                           |
+| Sinking into the sofa | A nod has to happen within 600 ms, and come back within 900 ms                            |
+| Looking at your phone | The head stays down, and eyes that go along with the head do not count                    |
 
 All the numbers are in `TUNING`, and [the tests](../packages/core/test/gestures.test.ts) play each of
 these situations.
@@ -64,6 +64,9 @@ Voice uses Chrome's `SpeechRecognition`. The microphone is opened with echo canc
 is handed to the recogniser, which is meant to remove the reel's own sound before it is heard.
 
 - **Only a command said on its own counts.** "What happened next will surprise you" does nothing.
+- **It decides itself when someone has finished.** With any sound in the room Chrome never does, and
+  "next", "previous" and "go back" arrive as one long sentence. So after every command, and after 1.3
+  seconds without a new word, Reelax ends the session and starts a new one.
 - **It acts before Chrome is sure.** A final result takes about 1.7 seconds. An unfinished guess that
   stays the same for 300 ms is good enough, and roughly halves the wait.
 - **Chrome splits unfinished speech.** "Go back" can arrive as "go" and " back". Everything unfinished
@@ -74,6 +77,22 @@ is handed to the recogniser, which is meant to remove the reel's own sound befor
 The feed is a column with scroll snapping where each reel is one screen high. Reelax finds the video in
 the middle of the window, walks up to the element that scrolls, and scrolls it by one screen. That needs
 no class names, which change often, and no labels, which are translated.
+
+## Liking, reposting, commenting and sending
+
+Others can see these, so a misheard word must not be enough.
+
+- **They ask first.** A repost, a comment and a message each need "confirm". Only like does not, and
+  "like" never takes a like back.
+- **Nothing else happens meanwhile.** The reel is paused so it cannot answer, eyes and head are ignored,
+  and moving to another reel or waiting 25 seconds cancels.
+- **Only this reel's own buttons.** Reelax looks beside the video on screen for a button with the exact
+  English name, and gives up unless there is exactly one.
+- **It says what it saw.** "Comment posted" means the box emptied. If Instagram does not react, Reelax
+  says so and never presses twice.
+
+The conversation is in [social.ts](../packages/core/src/social.ts), the page side in
+[lib/social.ts](../apps/extension/lib/social.ts).
 
 ## Why MediaPipe is pinned to 0.10.35
 

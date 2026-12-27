@@ -14,6 +14,7 @@ export const PHRASES: Record<Action, readonly string[]> = {
     'scroll down',
     'down',
   ],
+  // "Pose" and "paws" below are what speech recognition writes for "pause".
   previous: [
     'back',
     'go back',
@@ -25,7 +26,7 @@ export const PHRASES: Record<Action, readonly string[]> = {
     'scroll up',
     'up',
   ],
-  pause: ['pause', 'pause it', 'stop', 'hold on'],
+  pause: ['pause', 'pause it', 'stop', 'stop it', 'hold on', 'pose', 'paws', 'pause this'],
   play: ['play', 'play it', 'resume', 'continue'],
   mute: ['mute', 'mute it', 'sound off'],
   unmute: ['unmute', 'unmute it', 'un mute', 'sound on'],
@@ -39,6 +40,17 @@ const LOOKUP = new Map<string, Action>(
 
 const POLITE = /^(?:ok|okay|hey|please)\s+|\s+please$/g;
 
+/** Lower case, no punctuation, no "please". Digits stay. */
+export function normalise(transcript: string): string {
+  return transcript
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(POLITE, '')
+    .trim();
+}
+
 /**
  * Finds the command in something that was said.
  *
@@ -46,13 +58,7 @@ const POLITE = /^(?:ok|okay|hey|please)\s+|\s+please$/g;
  * will surprise you" must not skip itself.
  */
 export function parseCommand(transcript: string): Action | null {
-  const text = transcript
-    .toLowerCase()
-    .replace(/[^\p{L}\s]/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(POLITE, '')
-    .trim();
+  const text = normalise(transcript);
   // "next next next" is one impatient "next".
   const words = text.split(' ');
   const said = words.every((word) => word === words[0]) ? words[0]! : text;

@@ -23,6 +23,7 @@ const tuneText = byId('tune-text');
 const tuneButton = byId<HTMLButtonElement>('tune');
 const voiceText = byId('voice-text');
 const voiceButton = byId<HTMLButtonElement>('allow-voice');
+const socialSwitch = byId<HTMLInputElement>('social');
 const localButton = byId<HTMLButtonElement>('local-voice');
 
 const eyes = createEyes();
@@ -48,6 +49,12 @@ const engine = new Engine({
     flashUntil = performance.now() + 1200;
     setTimeout(render, 1250);
   },
+  onHeard(transcript) {
+    if (tuning) return;
+    live.textContent = `Heard “${transcript.slice(-60)}”. That is no command.`;
+    flashUntil = performance.now() + 1800;
+    setTimeout(render, 1850);
+  },
   onFrame(sample: FaceSample | null, state: DetectorState) {
     if (!sample) return eyes.set({ gaze: 0, closed: 1 });
     recording?.push(sample);
@@ -63,6 +70,8 @@ function render(): void {
   cameraButton.disabled = cameraOn || status.camera === 'starting';
   cameraButton.textContent = cameraOn ? 'The camera is on' : 'Turn on the camera';
   voiceButton.textContent = settings.voice ? 'Turn off voice' : 'Turn on voice';
+  socialSwitch.disabled = !settings.voice;
+  socialSwitch.checked = settings.voice && settings.social;
   if (tuning || performance.now() < flashUntil) return;
   const line = describeStatus({ ...settings, enabled: true }, status);
   if (status.camera === 'off' && status.voice === 'off') {
@@ -71,8 +80,8 @@ function render(): void {
     live.textContent = 'The camera is blocked. Click the icon left of the address bar to allow it.';
   } else if (line.tone === 'on') {
     live.textContent = settings.voice
-      ? 'Try it: look down, nod, or say “next”.'
-      : 'Try it: look down, or nod.';
+      ? 'Try it: look up, tip your head up, or say “next”.'
+      : 'Try it: look up, or tip your head up.';
   } else {
     live.textContent = line.text;
   }
@@ -121,7 +130,7 @@ tuneButton.addEventListener('click', async () => {
       'Reelax lost sight of your eyes. Face the camera, add some light and try again.';
   } else {
     tuneText.textContent =
-      'The camera could not see your eyes move enough. Sit closer or raise the screen, or use nods, which need no tuning.';
+      'The camera could not see your eyes move enough. Sit closer or raise the screen, or use your head, which needs no tuning.';
   }
   engine.recenter();
   await run();
@@ -137,6 +146,10 @@ voiceButton.addEventListener('click', async () => {
   });
   if (status.voice === 'mic-blocked') settings = await saveSettings({ voice: false });
   await renderVoice();
+});
+
+socialSwitch.addEventListener('change', async () => {
+  settings = await saveSettings({ social: socialSwitch.checked });
 });
 
 localButton.addEventListener('click', async () => {

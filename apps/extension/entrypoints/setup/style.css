@@ -83,3 +83,22 @@ h2 {
     height: 340px;
   }
 }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.check b {
+  display: block;
+  color: var(--ink);
+}
+.check .switch {
+  flex: none;
+}
+.check:has(:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
