@@ -38,7 +38,7 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 | Store icon       | `apps/extension/public/icon/128.png`                                                  |
 | Screenshots      | `store/1-controls.png`, `store/2-label.png`, `store/3-setup.png`, `store/4-popup.png` |
 | Small promo tile | `store/promo-440x280.png`                                                             |
-| Homepage         | https://reelax.vercel.app                                                             |
+| Homepage         | https://reelax-beta.vercel.app                                                        |
 | Support          | https://github.com/pjoshi999/reelax/issues                                            |
 
 ## Privacy practices
@@ -65,7 +65,7 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
   Google. The extension discloses this before the user turns it on, and offers on-device recognition.
 - Certify all three statements: no sale of data, no use outside the single purpose, no use for credit decisions.
 
-**Privacy policy:** https://reelax.vercel.app/privacy
+**Privacy policy:** https://reelax-beta.vercel.app/privacy
 
 ## Test instructions
 

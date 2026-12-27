@@ -10,7 +10,7 @@ person in spare time, so there is no fixed response time, but these reports come
 
 ## What counts
 
-- Camera frames or sound leaving the computer in a way the [privacy page](https://reelax.vercel.app/privacy) does not describe
+- Camera frames or sound leaving the computer in a way the [privacy page](https://reelax-beta.vercel.app/privacy) does not describe
 - The camera or microphone running when Reels is not on screen, or while Reelax is off
 - A website getting Reelax to do something, or reading anything from it
 

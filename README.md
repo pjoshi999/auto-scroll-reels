@@ -8,7 +8,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-ffc933?labelColor=17171c" alt="MIT licence"></a>
   </p>
   <p>
-    <a href="https://reelax.vercel.app"><b>Try it in your browser</b></a> ·
+    <a href="https://reelax-beta.vercel.app"><b>Try it in your browser</b></a> ·
     <a href="#install">Install</a> ·
     <a href="docs/how-it-works.md">How it works</a> ·
     <a href="CONTRIBUTING.md">Contribute</a>
@@ -50,7 +50,7 @@ Reelax is not in the Chrome Web Store yet. You need Chrome 135 or newer on a com
 - **Both run only while Reels is on screen.** A label on the page shows it and can turn it off.
 - **No account, no analytics.**
 
-The full text is on the [privacy page](https://reelax.vercel.app/privacy).
+The full text is on the [privacy page](https://reelax-beta.vercel.app/privacy).
 
 ## How it works
 
@@ -92,7 +92,7 @@ pnpm dev:web    # the website and its demo
 | [`packages/core`](packages/core)   | Face tracking, gesture detection, voice commands. No extension code. |
 | [`packages/ui`](packages/ui)       | Colours, type and the eyes                                           |
 | [`apps/extension`](apps/extension) | The Chrome extension, built with [WXT](https://wxt.dev)              |
-| [`apps/web`](apps/web)             | [reelax.vercel.app](https://reelax.vercel.app)                       |
+| [`apps/web`](apps/web)             | [reelax-beta.vercel.app](https://reelax-beta.vercel.app)             |
 | [`e2e`](e2e)                       | Browser tests that use a drawn face as the webcam                    |
 
 ```bash
