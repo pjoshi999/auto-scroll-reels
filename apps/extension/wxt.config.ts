@@ -10,9 +10,10 @@ const mediapipe = dirname(
 
 export default defineConfig({
   manifest: {
-    name: 'Reelax: hands-free Reels',
+    name: 'Reelax: hands-free scroller',
     short_name: 'Reelax',
-    description: 'Scroll Instagram Reels with your eyes, your head or your voice.',
+    description:
+      'Look down, nod or say “next” to scroll Instagram Reels. The camera picture never leaves your computer.',
     minimum_chrome_version: '135',
     permissions: ['offscreen', 'storage', 'scripting'],
     host_permissions: ['https://www.instagram.com/*'],

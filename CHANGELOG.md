@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
+### Changed
+
+- New name for the Chrome Web Store, "Reelax: hands-free scroller", and an icon with the margin the
+  store asks for.
+
 ## [0.1.0] - 2026-12-28
 
 First release.
@@ -19,5 +26,6 @@ First release.
 - Switches for each input, a sensitivity setting, and `Alt+Shift+R` to turn Reelax on or off.
 - A website where you can try it before installing.
 
-[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/pjoshi999/reelax/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/pjoshi999/reelax/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pjoshi999/reelax/releases/tag/v0.1.0
