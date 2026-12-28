@@ -72,10 +72,10 @@ export function startLook(section: HTMLElement, eyes: Eyes, reels: Reels): void 
     const gap = clamp(height * 0.018, 8, 18);
     if (wide) {
       const both = bottom - bar - edge;
-      // LOOK is never too low to reach both edges.
+      // The text stays above the dock, and LOOK is never too low to reach both edges.
       const lower = Math.min(
         both - gap - look.reach(width - edge * 2, WIDE),
-        Math.max(both * 0.47, Math.min(340, both * 0.62)),
+        Math.max(both * 0.47, pitches[0]!.offsetHeight + 72),
       );
       const used = fill(
         [look],

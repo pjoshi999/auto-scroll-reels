@@ -1381,7 +1381,7 @@ dd::after {
   }
 }
 
-@media (width < 900px) or (height < 700px) {
+@media (width < 1000px) or (height < 700px) {
   .dock #auto span {
     position: absolute;
     clip-path: inset(50%);
