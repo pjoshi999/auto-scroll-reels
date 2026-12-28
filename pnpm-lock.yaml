@@ -54,6 +54,9 @@ importers:
       '@auto-scroll-reels/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@fontsource-variable/anybody':
+        specifier: ^6.0.1
+        version: 6.0.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -194,6 +197,9 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/anybody@6.0.1':
+    resolution: {integrity: sha512-scdRls8XY/6aOLPvilX/T//qBEEU3ZE/jdxefJkBSgpzLv2TuZCRKiy2q+iGlTyxRmr5IzpcGTqCkT/eQX/BrQ==}
 
   '@fontsource-variable/gabarito@6.0.0':
     resolution: {integrity: sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA==}
@@ -1266,6 +1272,8 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.12':
     optional: true
+
+  '@fontsource-variable/anybody@6.0.1': {}
 
   '@fontsource-variable/gabarito@6.0.0': {}
 
