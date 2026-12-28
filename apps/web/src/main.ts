@@ -1,33 +1,38 @@
 import type { Engine, EngineStatus } from '@auto-scroll-reels/core';
-import { createEyes } from '@auto-scroll-reels/ui/eyes';
+import { createBackdrop } from './backdrop';
 import { Feed } from './feed';
+import { calm } from './gl';
+import { createOrbs } from './orbs';
+import { startCards, startEnd, startNav, startStory } from './page';
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 const feedElement = byId('feed');
-const feed = new Feed(feedElement);
-const eyes = createEyes();
-byId('demo-eyes').append(eyes.element);
-eyes.set({ gaze: 0, closed: 0 });
+const backdrop = createBackdrop(
+  document.querySelector<HTMLElement>('.hero')!,
+  document.querySelector<HTMLElement>('.arch')!,
+);
+const feed = new Feed(feedElement, (scene) => backdrop.tint(scene.tint));
+const eyes = createOrbs(byId('demo-eyes'));
 
 const statusLine = byId('demo-status');
 const tryButton = byId<HTMLButtonElement>('try');
 const voiceButton = byId<HTMLButtonElement>('demo-voice');
 const pauseButton = byId<HTMLButtonElement>('demo-pause');
-
-// The eyes in the table head show the gesture they stand for.
-for (const slot of document.querySelectorAll<HTMLElement>('[data-eyes]:not([data-eyes="voice"])')) {
-  const small = createEyes('var(--ground)');
-  small.set({ gaze: slot.dataset.eyes === 'eyes' ? -1 : 0.1, closed: 0 });
-  slot.append(small.element);
-}
+const previewsButton = byId<HTMLButtonElement>('previews-pause');
 
 /* The show that runs by itself until someone turns on their camera. */
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let playing = !calm;
+let playing = !calm.matches;
 let engine: Engine | null = null;
+/** Set from the first press, while the camera is still starting. */
+let live = false;
+
+startNav();
+startCards(() => playing);
+startStory();
+const endEyes = startEnd();
 
 async function show(): Promise<void> {
   const script = [1, 1, -1, 1] as const;
@@ -51,13 +56,19 @@ async function show(): Promise<void> {
 
 function renderPause(): void {
   pauseButton.textContent = playing ? 'Pause' : 'Play';
+  previewsButton.textContent = playing ? 'Pause previews' : 'Play previews';
   feedElement.toggleAttribute('data-paused', !playing);
+  // While the camera is on, face tracking gets the whole computer.
+  backdrop.hold(live || !playing);
+  eyes.hold(!playing);
+  endEyes.hold(live || !playing);
 }
 
-pauseButton.addEventListener('click', () => {
-  playing = !playing;
-  renderPause();
-});
+for (const button of [pauseButton, previewsButton])
+  button.addEventListener('click', () => {
+    playing = !playing;
+    renderPause();
+  });
 renderPause();
 void show();
 
@@ -101,7 +112,7 @@ function render(): void {
     );
   else
     say(
-      'Look at the phone, then up above your screen. Or tip your head up. The picture stays on your computer.',
+      'Look at the reel, then up above your screen. Or tip your head up. The picture stays on your computer.',
     );
 }
 
@@ -119,11 +130,14 @@ tryButton.addEventListener('click', async () => {
     voice = false;
     await running.stop();
     engine = null;
+    live = false;
+    renderPause();
     eyes.set({ gaze: 0, closed: 0 });
     void show();
     return;
   }
   playing = true;
+  live = true;
   renderPause();
   const { Engine } = await import('@auto-scroll-reels/core');
   const video = document.createElement('video');
@@ -158,6 +172,8 @@ tryButton.addEventListener('click', async () => {
   await engine.update(inputs());
   if (status.camera !== 'on') {
     engine = null;
+    live = false;
+    renderPause();
     void show();
   }
 });
