@@ -1,4 +1,4 @@
-import type { Action, EngineStatus, Settings, SocialStep, Source } from '@instascroller/core';
+import type { Action, EngineStatus, Settings, SocialStep, Source } from '@auto-scroll-reels/core';
 
 /** Everything the parts of the extension say to each other. */
 export type Message =

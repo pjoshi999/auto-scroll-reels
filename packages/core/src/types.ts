@@ -1,4 +1,4 @@
-/** Something Instascroller can do to the reel on screen. */
+/** Something Auto Scroll Reels can do to the reel on screen. */
 export type Action = 'next' | 'previous' | 'play' | 'pause' | 'mute' | 'unmute';
 
 /** Which input asked for it. */

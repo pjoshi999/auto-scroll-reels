@@ -1,4 +1,4 @@
-## What changes for someone using Instascroller?
+## What changes for someone using Auto Scroll Reels?
 
 ## How did you check it?
 

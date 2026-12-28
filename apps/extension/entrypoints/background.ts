@@ -1,4 +1,4 @@
-import type { EngineStatus, Settings } from '@instascroller/core';
+import type { EngineStatus, Settings } from '@auto-scroll-reels/core';
 import { IDLE, type Message } from '../lib/messages';
 import { isReelsUrl } from '../lib/reels';
 import { loadSettings, onSettings, saveSettings } from '../lib/settings';
@@ -69,7 +69,9 @@ export default defineBackground(() => {
   }
 
   const requestSync = () => {
-    queue = queue.then(sync).catch((error) => console.error('Instascroller sync failed', error));
+    queue = queue
+      .then(sync)
+      .catch((error) => console.error('Auto Scroll Reels sync failed', error));
     return queue;
   };
 

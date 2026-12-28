@@ -26,10 +26,10 @@ importers:
 
   apps/extension:
     dependencies:
-      '@instascroller/core':
+      '@auto-scroll-reels/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@instascroller/ui':
+      '@auto-scroll-reels/ui':
         specifier: workspace:*
         version: link:../../packages/ui
     devDependencies:
@@ -48,10 +48,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@instascroller/core':
+      '@auto-scroll-reels/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@instascroller/ui':
+      '@auto-scroll-reels/ui':
         specifier: workspace:*
         version: link:../../packages/ui
     devDependencies:

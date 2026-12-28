@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, type Settings } from '@instascroller/core';
+import { DEFAULT_SETTINGS, type Settings } from '@auto-scroll-reels/core';
 
 const KEY = 'settings';
 

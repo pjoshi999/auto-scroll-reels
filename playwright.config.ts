@@ -11,7 +11,7 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:4173' },
   webServer: {
     command:
-      'pnpm --filter @instascroller/web build && pnpm --filter @instascroller/web preview --port 4173',
+      'pnpm --filter @auto-scroll-reels/web build && pnpm --filter @auto-scroll-reels/web preview --port 4173',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
   },

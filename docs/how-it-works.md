@@ -1,4 +1,4 @@
-# How Instascroller works
+# How Auto Scroll Reels works
 
 ## The parts
 
@@ -19,7 +19,7 @@ Closing the page is what releases the camera.
 ## From a face to "next"
 
 [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker)
-gives 52 expression scores and a head position for each frame. Instascroller keeps three numbers:
+gives 52 expression scores and a head position for each frame. Auto Scroll Reels keeps three numbers:
 
 | Number   | Made from                                                 |
 | -------- | --------------------------------------------------------- |
@@ -66,7 +66,7 @@ is handed to the recogniser, which is meant to remove the reel's own sound befor
 - **Only a command said on its own counts.** "What happened next will surprise you" does nothing.
 - **It decides itself when someone has finished.** With any sound in the room Chrome never does, and
   "next", "previous" and "go back" arrive as one long sentence. So after every command, and after 1.3
-  seconds without a new word, Instascroller ends the session and starts a new one.
+  seconds without a new word, Auto Scroll Reels ends the session and starts a new one.
 - **It acts before Chrome is sure.** A final result takes about 1.7 seconds. An unfinished guess that
   stays the same for 300 ms is good enough, and roughly halves the wait.
 - **Chrome splits unfinished speech.** "Go back" can arrive as "go" and " back". Everything unfinished
@@ -74,7 +74,7 @@ is handed to the recogniser, which is meant to remove the reel's own sound befor
 
 ## Scrolling Instagram
 
-The feed is a column with scroll snapping where each reel is one screen high. Instascroller finds the video in
+The feed is a column with scroll snapping where each reel is one screen high. Auto Scroll Reels finds the video in
 the middle of the window, walks up to the element that scrolls, and scrolls it by one screen. That needs
 no class names, which change often, and no labels, which are translated.
 
@@ -86,9 +86,9 @@ Others can see these, so a misheard word must not be enough.
   "like" never takes a like back.
 - **Nothing else happens meanwhile.** The reel is paused so it cannot answer, eyes and head are ignored,
   and moving to another reel or waiting 25 seconds cancels.
-- **Only this reel's own buttons.** Instascroller looks beside the video on screen for a button with the exact
+- **Only this reel's own buttons.** Auto Scroll Reels looks beside the video on screen for a button with the exact
   English name, and gives up unless there is exactly one.
-- **It says what it saw.** "Comment posted" means the box emptied. If Instagram does not react, Instascroller
+- **It says what it saw.** "Comment posted" means the box emptied. If Instagram does not react, Auto Scroll Reels
   says so and never presses twice.
 
 The conversation is in [social.ts](../packages/core/src/social.ts), the page side in

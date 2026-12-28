@@ -6,8 +6,8 @@ import {
   type FaceSample,
   installLocalSpeech,
   localSpeech,
-} from '@instascroller/core';
-import { createEyes } from '@instascroller/ui/eyes';
+} from '@auto-scroll-reels/core';
+import { createEyes } from '@auto-scroll-reels/ui/eyes';
 import { faceAssets } from '../../lib/assets';
 import { loadSettings, saveSettings } from '../../lib/settings';
 import { describeAction, describeStatus } from '../../lib/words';
@@ -124,10 +124,10 @@ tuneButton.addEventListener('click', async () => {
   tuneButton.textContent = 'Tune again';
   if (result.ok) {
     settings = await saveSettings({ calibration: result.calibration, eyes: true });
-    tuneText.textContent = 'Done. Instascroller now knows how far your eyes move.';
+    tuneText.textContent = 'Done. Auto Scroll Reels now knows how far your eyes move.';
   } else if (result.reason === 'no-face') {
     tuneText.textContent =
-      'Instascroller lost sight of your eyes. Face the camera, add some light and try again.';
+      'Auto Scroll Reels lost sight of your eyes. Face the camera, add some light and try again.';
   } else {
     tuneText.textContent =
       'The camera could not see your eyes move enough. Sit closer or raise the screen, or use your head, which needs no tuning.';

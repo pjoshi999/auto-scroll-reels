@@ -1,4 +1,4 @@
-import { Engine } from '@instascroller/core';
+import { Engine } from '@auto-scroll-reels/core';
 import { faceAssets } from '../../lib/assets';
 import type { Message } from '../../lib/messages';
 

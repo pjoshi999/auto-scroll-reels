@@ -1,26 +1,26 @@
 {
-  "name": "instascroller",
-  "version": "0.3.0",
+  "name": "auto-scroll-reels",
+  "version": "0.4.0",
   "private": true,
   "description": "Scroll Instagram Reels on desktop with your eyes, your head or your voice.",
   "license": "MIT",
   "author": "Priyanshu Joshi (https://github.com/pjoshi999)",
-  "homepage": "https://instascroller.vercel.app",
+  "homepage": "https://autoscrollreels.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pjoshi999/instascroller.git"
+    "url": "git+https://github.com/pjoshi999/auto-scroll-reels.git"
   },
-  "bugs": "https://github.com/pjoshi999/instascroller/issues",
+  "bugs": "https://github.com/pjoshi999/auto-scroll-reels/issues",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @instascroller/extension dev",
-    "dev:web": "pnpm --filter @instascroller/web dev",
-    "build": "pnpm --filter @instascroller/extension build",
-    "build:web": "pnpm --filter @instascroller/web build",
-    "zip": "pnpm --filter @instascroller/extension zip",
+    "dev": "pnpm --filter @auto-scroll-reels/extension dev",
+    "dev:web": "pnpm --filter @auto-scroll-reels/web dev",
+    "build": "pnpm --filter @auto-scroll-reels/extension build",
+    "build:web": "pnpm --filter @auto-scroll-reels/web build",
+    "zip": "pnpm --filter @auto-scroll-reels/extension zip",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "pnpm -r typecheck",

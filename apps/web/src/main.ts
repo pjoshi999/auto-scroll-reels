@@ -1,5 +1,5 @@
-import type { Engine, EngineStatus } from '@instascroller/core';
-import { createEyes } from '@instascroller/ui/eyes';
+import type { Engine, EngineStatus } from '@auto-scroll-reels/core';
+import { createEyes } from '@auto-scroll-reels/ui/eyes';
 import { Feed } from './feed';
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -125,7 +125,7 @@ tryButton.addEventListener('click', async () => {
   }
   playing = true;
   renderPause();
-  const { Engine } = await import('@instascroller/core');
+  const { Engine } = await import('@auto-scroll-reels/core');
   const video = document.createElement('video');
   video.playsInline = true;
   engine = new Engine({

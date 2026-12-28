@@ -1,4 +1,4 @@
-import type { FaceAssets } from '@instascroller/core';
+import type { FaceAssets } from '@auto-scroll-reels/core';
 
 const file = (name: string) =>
   chrome.runtime.getURL(`mediapipe/${name}` as Parameters<typeof chrome.runtime.getURL>[0]);
