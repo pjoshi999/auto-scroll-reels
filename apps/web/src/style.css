@@ -178,19 +178,19 @@ a {
   content: "";
 }
 
-.on-way .bar::before {
+.pill .bar::before {
   opacity: 1;
 }
 
-.on-way .bar {
+.pill .bar {
   color: #fff;
 }
 
-.on-way[data-bar="dark"] .bar::before {
+.pill[data-bar="dark"] .bar::before {
   background: #fff;
 }
 
-.on-way[data-bar="dark"] .bar {
+.pill[data-bar="dark"] .bar {
   color: var(--coal);
 }
 
@@ -795,6 +795,7 @@ td:last-child {
   font-size: clamp(16px, 1.4vw, 21px);
   font-weight: 600;
   text-align: right;
+  white-space: nowrap;
 }
 
 .facts {

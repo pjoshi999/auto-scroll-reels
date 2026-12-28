@@ -232,7 +232,10 @@ class Stage {
     if (scrollY < 40) classList.remove('away');
     else if (Math.abs(moved) > 24) classList.toggle('away', moved > 0);
     if (Math.abs(moved) > 24) this.turned = scrollY;
-    classList.toggle('on-way', scrollY > this.frame.height * 0.45);
+    const start = this.frame.height * 0.45;
+    classList.toggle('on-way', scrollY > start);
+    // On the still page the text passes under the bar from the start.
+    classList.toggle('pill', scrollY > (this.glass ? start : 8));
   }
 
   private show(scene: Scene, tones: { bar: Tone; dock: Tone }): void {

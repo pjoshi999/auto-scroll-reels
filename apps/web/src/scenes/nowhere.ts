@@ -37,10 +37,14 @@ export function startNowhere(section: HTMLElement, eyes: Eyes, mask: Mask, dust:
     const wide = width > 900 && width > height;
     const tall = height - foot;
     const free = text.offsetTop - 34;
-    const high = wide ? Math.min(tall * 0.74, width * 0.46) : Math.min(free * 0.84, width * 0.9);
+    /** The labels take this much room to the left of the numbers. */
+    const beside = labels.offsetWidth + 22;
+    const high = wide
+      ? Math.min(tall * 0.74, width * 0.46)
+      : Math.min(free * 0.84, (width - edge * 2 - beside) * 1.3);
     size = wide ? Math.min(height * 0.7, width * 0.42) : Math.min(free * 0.8, width * 0.8);
     Object.assign(box, {
-      x: width * (wide ? 0.72 : 0.56),
+      x: wide ? width * 0.72 : (width + beside) / 2,
       y: wide ? tall * 0.48 : 16 + free / 2,
       width: high / 1.3,
       height: high,

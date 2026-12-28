@@ -102,6 +102,11 @@ for (const version of ['show', 'still'] as const)
       await expect(page.locator('.lids')).toBeHidden({ timeout: 15_000 });
       await expect(page.getByRole('heading', { name: heading })).toBeInViewport({ ratio: 1 });
     }
+    // The same link works again after scrolling away.
+    await page.evaluate(() => scrollTo(0, innerHeight * 5));
+    await page.waitForTimeout(1_000);
+    await page.getByRole('link', { name: 'Install', exact: true }).click();
+    await expect(page.locator('.install h2')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('html.show')).toHaveCount(version === 'show' ? 1 : 0);
     // On a phone the steps are one below the other, longer than the screen.
     await page.setViewportSize({ width: 390, height: 844 });
