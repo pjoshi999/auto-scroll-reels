@@ -9,7 +9,7 @@
   </p>
   <p>
     <a href="https://autoscrollreels.vercel.app"><b>Try it in your browser</b></a> ·
-    <a href="#install">Install</a> ·
+    <a href="https://chromewebstore.google.com/detail/glhkcapakeficbgfifohdniakcodkpgm"><b>Add to Chrome</b></a> ·
     <a href="docs/how-it-works.md">How it works</a> ·
     <a href="CONTRIBUTING.md">Contribute</a>
   </p>
@@ -41,13 +41,17 @@ Auto-scroll, eyes, head and voice each have their own switch. `Alt+Shift+R` turn
 
 ## Install
 
-Auto Scroll Reels is not in the Chrome Web Store yet. You need Chrome 135 or newer on a computer.
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/glhkcapakeficbgfifohdniakcodkpgm). You need Chrome 135 or newer on a computer.
+
+1. Press **Add to Chrome**.
+2. On the page that opens, allow the camera on every visit (not just this time) and tune it to your eyes.
+3. Open [Instagram Reels](https://www.instagram.com/reels/).
+
+To run a release without the store:
 
 1. Download [`auto-scroll-reels-chrome.zip`](https://github.com/pjoshi999/auto-scroll-reels/releases/latest/download/auto-scroll-reels-chrome.zip) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**, top right.
 3. Press **Load unpacked** and pick the unzipped folder.
-4. On the page that opens, allow the camera on every visit (not just this time) and tune it to your eyes.
-5. Open [Instagram Reels](https://www.instagram.com/reels/).
 
 ## Privacy
 

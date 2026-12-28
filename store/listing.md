@@ -3,6 +3,8 @@
 What goes in each field of the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 Upload `auto-scroll-reels-chrome.zip` from the [latest release](https://github.com/pjoshi999/auto-scroll-reels/releases/latest).
 
+Store page: https://chromewebstore.google.com/detail/glhkcapakeficbgfifohdniakcodkpgm
+
 ## Store listing
 
 **Description**
