@@ -877,6 +877,7 @@ td:last-child {
 }
 
 .show .card {
+  height: 100%;
   transform-style: preserve-3d;
 }
 
@@ -960,6 +961,12 @@ html:not(.show) .deck li::before {
   height: auto;
 }
 
+@media (width >= 900px) {
+  .show .install:not(.row) .deck {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
 .row .deck {
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
@@ -974,7 +981,7 @@ html:not(.show) .deck li::before {
   justify-content: flex-end;
   height: var(--card-height);
   padding: 20px;
-  font-size: clamp(17px, 1.45vw, 24px);
+  font-size: clamp(17px, min(1.45vw, var(--card-height) * 0.085), 24px);
 }
 
 .row .side::before {
