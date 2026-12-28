@@ -11,7 +11,7 @@ export interface Harness {
   worker: Worker;
   id: string;
   openReels(): Promise<Page>;
-  cameraPageIsOpen(): Promise<boolean>;
+  cameraIsOn(): Promise<boolean>;
   close(): Promise<void>;
 }
 
@@ -51,12 +51,10 @@ export async function launch(clip: Clip): Promise<Harness> {
       await page.goto('https://www.instagram.com/reels/');
       return page;
     },
-    cameraPageIsOpen: () =>
+    cameraIsOn: () =>
       worker.evaluate(async () => {
-        const contexts = await chrome.runtime.getContexts({
-          contextTypes: ['OFFSCREEN_DOCUMENT' as chrome.runtime.ContextType],
-        });
-        return contexts.length > 0;
+        const { status } = await chrome.storage.session.get('status');
+        return ((status as { camera: string } | undefined)?.camera ?? 'off') !== 'off';
       }),
     close: () => context.close(),
   };

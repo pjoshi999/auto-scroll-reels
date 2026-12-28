@@ -1,6 +1,7 @@
 import type { FaceLandmarker } from '@mediapipe/tasks-vision';
 import { type FaceAssets, loadFaceLandmarker, trackFace } from './face';
 import { type DetectorState, GestureDetector } from './gestures';
+import { SocialFlow, type SocialStep } from './social';
 import type { Action, FaceSample, Settings, Source } from './types';
 import { type SpeechPlace, VoiceControl, type VoiceProblem } from './voice';
 
@@ -16,13 +17,20 @@ export interface EngineOptions {
   video: HTMLVideoElement;
   onAction(action: Action, source: Source): void;
   onStatus(status: EngineStatus): void;
+  /** Likes, reposts, comments and messages. Without this they are not listened for. */
+  onStep?(step: SocialStep): void;
+  /** Speech that was no command, to show people that the microphone works. */
+  onHeard?(transcript: string): void;
   /** Every camera frame, for live meters and calibration. */
   onFrame?(sample: FaceSample | null, state: DetectorState): void;
 }
 
-type Inputs = Pick<Settings, 'eyes' | 'head' | 'voice' | 'sensitivity' | 'calibration'>;
+type Inputs = Pick<Settings, 'eyes' | 'head' | 'voice' | 'sensitivity' | 'calibration'> &
+  Partial<Pick<Settings, 'social'>>;
 
 const NO_FACE_MS = 1200;
+/** How long an open question waits for its answer. */
+const ANSWER_MS = 25_000;
 
 function whyNoMedia(error: unknown): 'blocked' | 'missing' {
   const name = error instanceof DOMException ? error.name : '';
@@ -42,10 +50,16 @@ export class Engine {
   private status: EngineStatus = { camera: 'off', face: false, voice: 'off' };
   private queue: Promise<void> = Promise.resolve();
   private readonly voice: VoiceControl;
+  private readonly flow = new SocialFlow();
+  private social = false;
+  private answerTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(private readonly options: EngineOptions) {
     this.voice = new VoiceControl({
       onAction: (action) => options.onAction(action, 'voice'),
+      onSaid: (transcript) => this.said(transcript),
+      isBusy: () => this.flow.busy,
+      onHeard: (transcript) => options.onHeard?.(transcript),
       onStart: (place) => this.report({ voice: place }),
       onProblem: (problem) => this.report({ voice: problem }),
     });
@@ -56,6 +70,8 @@ export class Engine {
     this.queue = this.queue.then(async () => {
       if (this.detector) this.detector.update(inputs);
       else this.detector = new GestureDetector(inputs);
+      this.social = inputs.social ?? false;
+      if (!this.social) this.cancelFlow();
       await Promise.all([this.setCamera(inputs.eyes || inputs.head), this.setMic(inputs.voice)]);
     });
     return this.queue;
@@ -71,6 +87,31 @@ export class Engine {
 
   recenter(): void {
     this.detector?.recenter();
+  }
+
+  /** The page finished or gave up, so the question is over. */
+  endFlow(): void {
+    clearTimeout(this.answerTimer);
+    this.flow.reset();
+  }
+
+  private cancelFlow(): void {
+    if (!this.flow.busy) return;
+    this.endFlow();
+    this.options.onStep?.({ do: 'cancel' });
+  }
+
+  private said(transcript: string): boolean {
+    const { flow, options } = this;
+    if (!this.social || !options.onStep) return false;
+    const wasBusy = flow.busy;
+    const step = flow.hear(transcript);
+    if (step) {
+      clearTimeout(this.answerTimer);
+      if (flow.busy) this.answerTimer = setTimeout(() => this.cancelFlow(), ANSWER_MS);
+      options.onStep(step);
+    }
+    return wasBusy || step !== null;
   }
 
   private report(change: Partial<EngineStatus>): void {
@@ -131,7 +172,8 @@ export class Engine {
       this.lastFace = now;
       this.report({ face: true });
       const gesture = detector.push(sample);
-      if (gesture) options.onAction(gesture.action, gesture.source);
+      // Looking at the comment box must not scroll away from the reel.
+      if (gesture && !this.flow.busy) options.onAction(gesture.action, gesture.source);
     } else if (now - this.lastFace > NO_FACE_MS) {
       this.report({ face: false });
     }
@@ -142,6 +184,7 @@ export class Engine {
     if (on === Boolean(this.mic)) return;
     if (!on) {
       this.voice.stop();
+      this.cancelFlow();
       for (const track of this.mic?.getTracks() ?? []) track.stop();
       this.mic = null;
       this.report({ voice: 'off' });

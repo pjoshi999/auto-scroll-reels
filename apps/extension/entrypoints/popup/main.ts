@@ -10,7 +10,7 @@ const eyes = createEyes();
 byId('logo').append(eyes.element);
 eyes.set({ gaze: 0.6, closed: 0 });
 
-const switches = ['enabled', 'eyes', 'head', 'voice'] as const;
+const switches = ['enabled', 'autoNext', 'eyes', 'head', 'voice', 'social'] as const;
 const main = document.querySelector('main')!;
 const statusLine = byId('status');
 const setup = byId<HTMLButtonElement>('setup');
@@ -24,6 +24,7 @@ const allowed = async (name: 'camera' | 'microphone') =>
 async function render(): Promise<void> {
   for (const key of switches) byId<HTMLInputElement>(key).checked = settings[key];
   byId<HTMLInputElement>('sensitivity').value = String(settings.sensitivity);
+  byId<HTMLInputElement>('social').checked = settings.voice && settings.social;
   main.inert = !settings.enabled;
 
   const stored = await chrome.storage.session.get('status');
@@ -43,8 +44,14 @@ for (const key of switches) {
   byId<HTMLInputElement>(key).addEventListener('change', async (event) => {
     const { checked } = event.target as HTMLInputElement;
     // Chrome does not show permission questions in a popup, so the setup page asks.
-    if (key === 'voice' && checked && !(await allowed('microphone'))) return openSetup('#voice');
-    settings = await saveSettings({ [key]: checked });
+    const needsMic = (key === 'voice' || key === 'social') && checked;
+    const change = { [key]: checked, ...(key === 'social' && checked ? { voice: true } : {}) };
+    if (needsMic && !(await allowed('microphone'))) {
+      // Voice itself waits for the microphone. Remember only the wish for the rest.
+      if (key === 'social') await saveSettings({ social: true });
+      return openSetup('#voice');
+    }
+    settings = await saveSettings(change);
     await render();
   });
 }

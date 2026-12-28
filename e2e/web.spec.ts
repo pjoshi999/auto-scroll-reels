@@ -5,7 +5,7 @@ test('the website demo follows the eyes and asks no other server', async ({ base
   const camera = await renderClip({
     name: 'web',
     seconds: 4,
-    moves: [{ at: 2, for: 0.9, gaze: 1 }],
+    moves: [{ at: 2, for: 0.9, gaze: -1 }],
   });
   const browser = await chromium.launch({
     channel: 'chromium',

@@ -21,14 +21,23 @@ words if you let it, and moves the Reels feed for you. The camera picture never 
 
 ## Controls
 
-|                    | Eyes                      | Head     | Voice              |
-| ------------------ | ------------------------- | -------- | ------------------ |
-| **Next reel**      | Look down at the keyboard | Nod down | "next", "skip"     |
-| **Previous reel**  | Look above the screen     | Nod up   | "back", "previous" |
-| **Stop and start** |                           |          | "pause", "play"    |
-| **Sound**          |                           |          | "mute", "unmute"   |
+|                    | Eyes                      | Head                 | Voice                                 |
+| ------------------ | ------------------------- | -------------------- | ------------------------------------- |
+| **Next reel**      | Look up, above the screen | Tip it up and back   | "next", "skip"                        |
+| **Previous reel**  | Look down at the keyboard | Tip it down and back | "back", "previous"                    |
+| **Stop and start** |                           |                      | "pause", "play"                       |
+| **Sound**          |                           |                      | "mute", "unmute"                      |
+| **Like**           |                           |                      | "like", "unlike"                      |
+| **Repost**         |                           |                      | "repost", then "confirm"              |
+| **Comment**        |                           |                      | "comment", your words, then "confirm" |
+| **Send**           |                           |                      | "share", a number, then "confirm"     |
 
-Eyes, head and voice each have their own switch. `Alt+Shift+R` turns everything on or off.
+Up is next and down is back, like a swipe. When a reel ends, the next one comes by itself.
+
+Like, repost, comment and send have a switch of their own, which is off at first. Reelax asks before
+anything others can see, and "cancel" stops it. They need Instagram in English.
+
+Auto-scroll, eyes, head and voice each have their own switch. `Alt+Shift+R` turns everything on or off.
 
 ## Install
 
@@ -72,7 +81,7 @@ explains the parts that were not obvious.
 
 ## Limits
 
-- It needs light on your face, and glare on glasses can hide your eyes. Nods and voice still work.
+- It needs light on your face, and glare on glasses can hide your eyes. Your head and voice still work.
 - Voice commands are in English.
 - Instagram changes its page now and then. Reelax avoids class names and labels where it can, but an
   update may still be needed.

@@ -9,7 +9,7 @@ const ACTIONS: Record<Action, string> = {
   unmute: 'Sound on',
 };
 
-const SOURCES: Record<Source, string> = { eyes: 'eyes', head: 'nod', voice: 'voice' };
+const SOURCES: Record<Source, string> = { eyes: 'eyes', head: 'head', voice: 'voice' };
 
 export const describeAction = (action: Action, source: Source) =>
   `${ACTIONS[action]} (${SOURCES[source]})`;
@@ -22,12 +22,19 @@ export interface StatusLine {
 }
 
 /** One line that says what Reelax is doing, worst news first. */
-export function describeStatus(settings: Settings, status: EngineStatus): StatusLine {
+export function describeStatus(
+  settings: Settings,
+  status: EngineStatus,
+  /** Whether Reels is on screen, so everything is about to start. */
+  onReels = false,
+): StatusLine {
   if (!settings.enabled) return { text: 'Reelax is off', tone: 'off' };
   const { camera, voice, face } = status;
   const usesCamera = settings.eyes || settings.head;
   if (!usesCamera && !settings.voice) {
-    return { text: 'Turn on eyes, head or voice', tone: 'off' };
+    return settings.autoNext
+      ? { text: 'Auto-scroll is on', tone: 'on' }
+      : { text: 'Turn on eyes, head or voice', tone: 'off' };
   }
   if (usesCamera) {
     if (camera === 'blocked')
@@ -51,5 +58,6 @@ export function describeStatus(settings: Settings, status: EngineStatus): Status
   if (seeing && hearing) return { text: 'Watching and listening', tone: 'on' };
   if (seeing) return { text: 'Watching', tone: 'on' };
   if (hearing) return { text: 'Listening', tone: 'on' };
+  if (onReels) return { text: 'Starting', tone: 'wait' };
   return { text: 'Ready. Open Instagram Reels', tone: 'off' };
 }

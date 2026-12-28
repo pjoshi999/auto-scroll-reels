@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -140,7 +141,9 @@ function poseAt(moves: Move[], t: number): Required<Pose> {
 
 /** Writes the clip as motion JPEG, the format Chrome's fake camera plays in a loop. */
 export async function renderClip(clip: Clip): Promise<string> {
-  const file = join(OUT, `${clip.name}.mjpeg`);
+  // Named after what it shows, so a changed clip is never played from the old file.
+  const id = createHash('sha1').update(JSON.stringify(clip)).digest('hex').slice(0, 8);
+  const file = join(OUT, `${clip.name}-${id}.mjpeg`);
   if (existsSync(file)) return file;
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();

@@ -1,3 +1,4 @@
+import type { SocialUi } from './social';
 import type { StatusLine } from './words';
 
 const STYLE = `
@@ -9,6 +10,15 @@ const STYLE = `
   background: #17171c; color: #fff; box-shadow: 0 0 0 1px #ffffff2e;
   font: 500 13px/1.3 system-ui, sans-serif;
   opacity: .62; transition: opacity 160ms, background-color 160ms, color 160ms;
+}
+.pill[data-ask] { opacity: 1; max-width: 420px; border-radius: 18px; padding: 12px 12px 12px 16px; font-size: 15px; }
+.pill[data-ask] .dot { display: none; }
+.pill[data-ask] button { padding: 7px 12px; white-space: nowrap; }
+.pill[data-ask] .yes { background: #ffc933; color: #17171c; }
+.number {
+  position: fixed; z-index: 2147483000; display: grid; place-content: center;
+  width: 30px; height: 30px; border-radius: 50%; background: #ffc933; color: #17171c;
+  font: 700 17px/1 system-ui, sans-serif; box-shadow: 0 0 0 2px #17171c; pointer-events: none;
 }
 .pill:hover, .pill:focus-within, .pill[data-tone=problem], .pill[data-tone=wait], .pill[data-flash] { opacity: 1; }
 .pill[hidden] { display: none; }
@@ -27,9 +37,9 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 button[hidden] { display: none; }
 `;
 
-export interface Hud {
+export interface Hud extends SocialUi {
   show(line: StatusLine | null): void;
-  flash(text: string): void;
+  flash(text: string, ms?: number): void;
   remove(): void;
 }
 
@@ -57,11 +67,22 @@ export function createHud(handlers: { onOff(): void; onSetup(): void }): Hud {
   const setup = button('Fix it', handlers.onSetup);
   const off = button('Turn off', handlers.onOff);
   pill.append(dot, text, setup, off);
-  root.append(style, pill);
+  const choices = document.createElement('span');
+  choices.style.cssText = 'display:flex;gap:6px';
+  const numbers = document.createElement('div');
+  pill.append(choices);
+  root.append(style, pill, numbers);
   document.documentElement.append(host);
 
   let line: StatusLine | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let asking = false;
+  const stopAsking = () => {
+    asking = false;
+    delete pill.dataset.ask;
+    choices.replaceChildren();
+    off.hidden = false;
+  };
   const render = () => {
     pill.hidden = line === null;
     if (!line) return;
@@ -73,16 +94,47 @@ export function createHud(handlers: { onOff(): void; onSetup(): void }): Hud {
   return {
     show(next) {
       line = next;
-      if (pill.dataset.flash === undefined || next === null) render();
+      if (asking || (pill.dataset.flash !== undefined && next !== null)) return;
+      render();
     },
-    flash(message) {
+    ask(message, options) {
+      clearTimeout(timer);
+      stopAsking();
+      delete pill.dataset.flash;
+      asking = true;
+      pill.hidden = false;
+      pill.dataset.ask = '';
+      text.textContent = message;
+      setup.hidden = true;
+      off.hidden = true;
+      choices.append(...options.map(({ label, onClick }) => button(label, onClick)));
+      if (options.length > 1) choices.firstElementChild?.classList.add('yes');
+    },
+    tell(message) {
+      stopAsking();
+      this.flash(message, 2600);
+    },
+    number(elements) {
+      numbers.replaceChildren(
+        ...elements.map((element, index) => {
+          const { left, top } = element.getBoundingClientRect();
+          const badge = document.createElement('span');
+          badge.className = 'number';
+          badge.textContent = String(index + 1);
+          badge.style.left = `${left + 6}px`;
+          badge.style.top = `${top + 4}px`;
+          return badge;
+        }),
+      );
+    },
+    flash(message, ms = 900) {
       clearTimeout(timer);
       pill.dataset.flash = '';
       text.textContent = message;
       timer = setTimeout(() => {
         delete pill.dataset.flash;
         render();
-      }, 900);
+      }, ms);
     },
     remove: () => host.remove(),
   };

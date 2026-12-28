@@ -19,7 +19,7 @@ const pauseButton = byId<HTMLButtonElement>('demo-pause');
 // The eyes in the table head show the gesture they stand for.
 for (const slot of document.querySelectorAll<HTMLElement>('[data-eyes]:not([data-eyes="voice"])')) {
   const small = createEyes('var(--ground)');
-  small.set({ gaze: slot.dataset.eyes === 'eyes' ? 1 : 0.1, closed: 0 });
+  small.set({ gaze: slot.dataset.eyes === 'eyes' ? -1 : 0.1, closed: 0 });
   slot.append(small.element);
 }
 
@@ -40,7 +40,8 @@ async function show(): Promise<void> {
     await wait(700);
     if (!playing || engine) continue;
     const direction = script[i % script.length]!;
-    eyes.set({ gaze: direction, closed: 0 });
+    // Like a finger on the feed: up brings the next one.
+    eyes.set({ gaze: -direction, closed: 0 });
     await wait(300);
     if (!engine) feed.step(direction);
     await wait(450);
@@ -95,10 +96,12 @@ function render(): void {
   else if (voice && status.voice === 'offline')
     say('Speech recognition can’t be reached right now.');
   else if (voice)
-    say('Look down, nod, or say “next”. Chrome may send your voice to Google to understand it.');
+    say(
+      'Look up, tip your head up, or say “next”. Chrome may send your voice to Google to understand it.',
+    );
   else
     say(
-      'Look at the phone, then down at your keyboard. Or nod. The picture stays on your computer.',
+      'Look at the phone, then up above your screen. Or tip your head up. The picture stays on your computer.',
     );
 }
 
@@ -139,7 +142,7 @@ tryButton.addEventListener('click', async () => {
     onAction(action, source) {
       if (action === 'next' || action === 'previous') {
         feed.step(action === 'next' ? 1 : -1);
-        const how = { eyes: 'your eyes', head: 'your nod', voice: 'your voice' }[source];
+        const how = { eyes: 'your eyes', head: 'your head', voice: 'your voice' }[source];
         say(`${action === 'next' ? 'Next' : 'Back'}, from ${how}.`, 1400);
       } else if (action === 'pause' || action === 'play') {
         playing = action === 'play';
