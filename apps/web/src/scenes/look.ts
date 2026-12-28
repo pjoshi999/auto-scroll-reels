@@ -262,7 +262,6 @@ export function startLook(section: HTMLElement, eyes: Eyes, reels: Reels): void 
     front.style.visibility = at >= HOLD ? 'hidden' : '';
     return inside ? 'dark' : 'light';
   });
-  document.getElementById('controls')?.style.setProperty('--at', String(REST));
 }
 
 /** The height of a reel on the spiral. */

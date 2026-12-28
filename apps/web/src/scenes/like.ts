@@ -5,8 +5,11 @@ import { fill, type Letter, Row } from '../show/type';
 /** LIKE: hearts rain down, pile up on the letters and can be shoved about with the mouse. */
 
 const HOLD = 3.1;
-/** The screen turns pale while the scene before is still there. */
+/** The scene before turns the screen pale from the middle, and is done by now. */
 const SHOWN = 0.86;
+/** When each letter falls: the ones in the middle first, onto the first pale stripes. */
+const FALLS = [0.56, 0.42, 0.48, 0.62] as const;
+const LANDED = 1.1;
 
 interface Ball {
   x: number;
@@ -86,7 +89,8 @@ export function startLike(section: HTMLElement): void {
   const row = new Row([word], 'LIKE');
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
-  front.prepend(canvas);
+  // The letters are above the stripes of the scene before, the hearts above the letters.
+  front.prepend(word, canvas);
   const context = canvas.getContext('2d')!;
   const stamps = pictures();
   const balls: Ball[] = [];
@@ -205,24 +209,24 @@ export function startLike(section: HTMLElement): void {
 
   stage.pin(section, { hold: HOLD, stops: [2], over: true }, ({ at, leave }, frame) => {
     const { width, height, dt, x, y, near } = frame;
-    const shown = at >= SHOWN;
-    back.style.visibility = front.style.visibility = shown ? 'visible' : 'hidden';
+    back.style.visibility = at >= SHOWN ? 'visible' : 'hidden';
+    front.style.visibility = at >= FALLS[1] ? 'visible' : 'hidden';
     note.style.opacity = String(ease(at, 1.2, 1.5));
     note.inert = at < 1.2;
-    if (!shown) {
+    if (at < FALLS[1]) {
       balls.length = 0;
       return undefined;
     }
     row.lean(x, y, 45 * near, height * 0.35);
     row.letters.forEach((letter, i) => {
-      const landed = spring(part(at, SHOWN - 0.05 + i * 0.07, SHOWN + 0.45 + i * 0.07));
+      const landed = spring(part(at, FALLS[i]!, FALLS[i]! + 0.48));
       letter.dy = (landed - 1) * height;
     });
     row.apply();
 
     const most = width < 700 ? 70 : 170;
     if (stage.playing) {
-      owed += dt * (width < 700 ? 34 : 62);
+      if (at > LANDED) owed += dt * (width < 700 ? 34 : 62);
       while (owed >= 1) {
         owed--;
         if (balls.length < most) balls.push(drop({}, width, height));
@@ -253,6 +257,6 @@ export function startLike(section: HTMLElement): void {
       const size = ball.r * 2.3;
       context.drawImage(stamps[ball.picture]!, -size / 2, -size / 2, size, size);
     }
-    return 'light';
+    return at >= SHOWN ? 'light' : undefined;
   });
 }

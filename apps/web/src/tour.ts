@@ -83,10 +83,13 @@ export class Tour {
     const end = document.documentElement.scrollHeight - innerHeight;
     const spots = [...document.querySelectorAll<HTMLElement>('main > section')].flatMap(
       (section) => {
-        const stops = stage.stops.filter(({ element }) => element === section);
-        if (stops.length) return stops.map((stop) => stage.where(stop));
         const { top, height } = section.getBoundingClientRect();
         const spare = height - innerHeight;
+        // On a phone some sections are not held in place, so their stops do not count.
+        const stops = stage.stops.filter(
+          ({ element, at }) => element === section && at * innerHeight <= spare + 1,
+        );
+        if (stops.some(({ at }) => at > 0)) return stops.map((stop) => stage.where(stop));
         // A long one is read from its top to its end, a short one stands in the middle.
         return (spare > innerHeight * 0.35 ? [0, spare] : [spare / 2]).map(
           (offset) => scrollY + top + offset,

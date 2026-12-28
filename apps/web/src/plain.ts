@@ -46,21 +46,23 @@ export function startPlain(): void {
     });
     return undefined;
   });
+  addReels();
   stage.start();
-  void paint();
 }
 
-/** Puts a row of drawn reels under the text about reels. */
-async function paint(): Promise<void> {
-  const { paintReel } = await import('./show/art');
+/** Puts a row of reels under the text about them. They take up their room before they are drawn. */
+function addReels(): void {
   const strip = document.createElement('div');
   strip.className = 'strip';
   strip.setAttribute('aria-hidden', 'true');
-  for (const i of [2, 5, 9, 0, 6, 11]) {
+  const reels = [2, 5, 9, 0, 6, 11].map((picture) => {
     const canvas = document.createElement('canvas');
     [canvas.width, canvas.height] = [405, 720];
     strip.append(canvas);
-    await paintReel(canvas.getContext('2d')!, i);
-  }
+    return { canvas, picture };
+  });
   document.querySelector('.look .front')!.append(strip);
+  void import('./show/art').then(async ({ paintReel }) => {
+    for (const { canvas, picture } of reels) await paintReel(canvas.getContext('2d')!, picture);
+  });
 }

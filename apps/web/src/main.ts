@@ -2,6 +2,7 @@ import { startDemo } from './demo';
 import { startHeads } from './heads';
 import { startHover } from './hover';
 import { blink, openLids } from './lids';
+import { here, keepPlace } from './place';
 import { startPlain } from './plain';
 import { startChat } from './scenes/chat';
 import { startCommands } from './scenes/commands';
@@ -32,6 +33,7 @@ const typed = await loadType();
 const flat = matchMedia('(orientation: landscape) and (height < 480px)');
 const glass = calm || flat.matches || !typed ? null : Glass.create();
 if (glass || flat.matches) flat.addEventListener('change', () => location.reload());
+const before = here();
 if (glass) {
   document.documentElement.classList.add('show');
   document.body.append(glass.canvas);
@@ -56,6 +58,7 @@ if (glass) {
   stage.start();
   void reels.load();
 } else startPlain();
+keepPlace(before);
 
 /* The dock */
 

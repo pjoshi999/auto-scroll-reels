@@ -164,9 +164,34 @@ a {
   transform: translateY(-101%);
 }
 
-[data-bar="dark"] .bar,
-[data-bar="red"] .bar {
+/* On the way up it comes back as a pill, like the dock, so it can lie on anything. */
+.bar::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10px max(4px, var(--edge) - 20px);
+  border-radius: 99px;
+  background: var(--coal);
+  opacity: 0;
+  transition:
+    background 0.35s,
+    opacity 0.35s;
+  content: "";
+}
+
+.on-way .bar::before {
+  opacity: 1;
+}
+
+.on-way .bar {
   color: #fff;
+}
+
+.on-way[data-bar="dark"] .bar::before {
+  background: #fff;
+}
+
+.on-way[data-bar="dark"] .bar {
+  color: var(--coal);
 }
 
 .name {
@@ -325,8 +350,11 @@ a {
 
 /* A scene holds still while the page scrolls. The canvas sits between its two layers. */
 
-.show .scene {
+.scene {
   position: relative;
+}
+
+.show .scene {
   display: grid;
   height: calc((var(--hold) + 1) * 100lvh);
 }
@@ -359,7 +387,7 @@ a {
 
 .anchor {
   position: absolute;
-  top: calc(var(--at, 0) * 100lvh);
+  top: calc(var(--rest, 0) * 100lvh);
 }
 
 .glass {
@@ -925,6 +953,12 @@ html:not(.show) .deck li::before {
   transform: rotateY(180deg);
 }
 
+/* Where the five do not fit next to each other, nothing is held in place. */
+.show .install:not(.row),
+.show .install:not(.row) .front {
+  height: auto;
+}
+
 .row .deck {
   grid-template-columns: repeat(5, 1fr);
   position: absolute;
@@ -1281,6 +1315,11 @@ dd::after {
   display: none;
 }
 
+/* With the camera on, eyes and voice move the page. Their buttons take the room of the others. */
+.live :is(#auto, #try svg) {
+  display: none;
+}
+
 @media (width < 900px) {
   .bar nav a:not(:last-child) {
     display: none;
@@ -1314,6 +1353,12 @@ dd::after {
   .dock {
     right: 50%;
     max-width: calc(100vw - 20px);
+    translate: 50% 0;
+  }
+
+  .dock p {
+    right: 50%;
+    border-radius: 20px;
     translate: 50% 0;
   }
 
@@ -1389,7 +1434,8 @@ dd::after {
 }
 
 @media (width < 480px) {
-  .dock #try svg {
+  .dock #try svg,
+  .live .btn {
     display: none;
   }
 }
@@ -1452,6 +1498,11 @@ html:not(.show) {
 
   .look {
     padding: 0;
+  }
+
+  /* Between the first screen and the next */
+  .look .anchor {
+    position: static;
   }
 
   .look .word {

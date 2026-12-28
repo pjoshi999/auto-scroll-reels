@@ -154,5 +154,4 @@ export function startNowhere(section: HTMLElement, eyes: Eyes, mask: Mask, dust:
     }
     return 'dark';
   });
-  document.getElementById('privacy')?.style.setProperty('--at', '0.55');
 }

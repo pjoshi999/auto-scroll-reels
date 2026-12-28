@@ -104,7 +104,8 @@ class Stage {
     act: Act,
   ): void {
     element.style.setProperty('--hold', String(hold));
-    element.style.setProperty('--rest', String(stops[0] ?? 0));
+    // Where a link to this section leads: the first stop at which it has something to show.
+    element.style.setProperty('--rest', String(stops.find(Boolean) ?? 0));
     element.classList.toggle('over', over);
     for (const at of stops) this.stops.push({ element, at });
     this.add(element, act, over);

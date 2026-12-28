@@ -27,6 +27,8 @@ const LIFE = 1.15;
 export class Ink {
   private readonly drops: Drop[] = [];
   private readonly splash: Drop[] = [];
+  /** The newest drop, also after it has dried. A pointer at rest leaves no more ink. */
+  private last: Drop | undefined;
   private count = 0;
 
   /** The wet area as a clip path. `amount` thins it out. */
@@ -37,7 +39,7 @@ export class Ink {
       y: height * (0.5 + 0.34 * Math.sin(time * 0.91)),
     };
     const here = { x: mix(lone.x, x, near), y: mix(lone.y, y, near) };
-    const last = this.drops.at(-1);
+    const { last } = this;
     const far = last ? Math.hypot(here.x - last.x, here.y - last.y) : 99;
     if (life > 1.6 && amount > 0 && far > 3) {
       const steps = Math.min(12, Math.ceil(far / 22));
@@ -49,7 +51,8 @@ export class Ink {
         const n = this.count++;
         // The trail swells and thins like a loaded brush, and sheds drops when it is quick.
         const wet = size * (0.86 + 0.16 * Math.sin(n * 0.31) + 0.1 * Math.sin(n * 0.83));
-        this.drops.push({ x: px, y: py, born: life, size: last ? mix(last.size, wet, 0.3) : wet });
+        this.last = { x: px, y: py, born: life, size: last ? mix(last.size, wet, 0.3) : wet };
+        this.drops.push(this.last);
         if (!last || far < 46 || chance(n) < 0.62) continue;
         const side = (chance(n + 7) < 0.5 ? -1 : 1) * size * (1.15 + chance(n + 3) * 0.9);
         this.splash.push({

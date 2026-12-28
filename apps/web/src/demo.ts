@@ -17,44 +17,63 @@ export function startDemo(tour: Tour): void {
   let engine: Engine | null = null;
   let voice = false;
   let status: EngineStatus = { camera: 'off', face: false, voice: 'off' };
-  let messageUntil = 0;
+  /** What has been explained since the camera came on. Once is enough, as it covers the page. */
+  const explained = new Set<string>();
+  /** Runs while something is being said. */
+  let timer: ReturnType<typeof setTimeout> | undefined;
 
-  function say(text: string, ms = 0): void {
+  /** Says something for a while. Whatever else there is to say waits. */
+  function say(text: string, seconds: number): void {
+    hush();
     line.textContent = text;
-    if (!ms) return;
-    messageUntil = performance.now() + ms;
-    setTimeout(render, ms + 20);
+    timer = setTimeout(() => {
+      timer = undefined;
+      render();
+    }, seconds * 1000);
+  }
+
+  function hush(): void {
+    clearTimeout(timer);
+    timer = undefined;
+  }
+
+  function explain(): string {
+    if (status.camera === 'blocked')
+      return 'Your browser blocked the camera. Allow it in the address bar and try again.';
+    if (status.camera === 'missing') return 'No camera found, or another app is using it.';
+    if (status.camera === 'failed')
+      return 'Face tracking could not start in this browser. Desktop Chrome works best.';
+    if (!voice)
+      return 'Look at the page, then up above your screen. Or tip your head up. The picture stays on your computer.';
+    if (status.voice === 'mic-blocked') return 'Your browser blocked the microphone.';
+    if (status.voice === 'unsupported')
+      return 'This browser has no speech recognition. Chrome does.';
+    if (status.voice === 'offline') return 'Speech recognition can’t be reached right now.';
+    return 'Look up, tip your head up, or say “next”. Chrome may send your voice to Google to understand it.';
   }
 
   function render(): void {
-    const on = status.camera === 'on';
-    tryButton.disabled = status.camera === 'starting';
+    const { camera, face } = status;
+    const on = camera === 'on';
+    tryButton.closest('.dock')!.classList.toggle('live', on);
+    tryButton.disabled = camera === 'starting';
     whenOff.hidden = on;
     whenOn.hidden = !on;
     voiceButton.hidden = !on;
-    voiceButton.textContent = voice ? 'Turn my voice off' : 'Add my voice';
-    if (performance.now() < messageUntil) return;
-    if (status.camera === 'starting') say('Loading the face model. This takes a few seconds.');
-    else if (status.camera === 'blocked')
-      say('Your browser blocked the camera. Allow it in the address bar and try again.');
-    else if (status.camera === 'missing') say('No camera found, or another app is using it.');
-    else if (status.camera === 'failed')
-      say('Face tracking could not start in this browser. Desktop Chrome works best.');
-    else if (!on) say('');
-    else if (!status.face) say('I can’t see your face yet.');
-    else if (voice && status.voice === 'mic-blocked') say('Your browser blocked the microphone.');
-    else if (voice && status.voice === 'unsupported')
-      say('This browser has no speech recognition. Chrome does.');
-    else if (voice && status.voice === 'offline')
-      say('Speech recognition can’t be reached right now.');
-    else if (voice)
-      say(
-        'Look up, tip your head up, or say “next”. Chrome may send your voice to Google to understand it.',
-      );
-    else
-      say(
-        'Look at the page, then up above your screen. Or tip your head up. The picture stays on your computer.',
-      );
+    voiceButton.textContent = voice ? 'Stop voice' : 'Add my voice';
+    if (camera === 'off' || camera === 'starting') {
+      hush();
+      explained.clear();
+      line.textContent =
+        camera === 'off' ? '' : 'Loading the face model. This takes a few seconds.';
+      return;
+    }
+    if (timer) return;
+    line.textContent = on && !face ? 'I can’t see your face yet.' : '';
+    const text = explain();
+    if (line.textContent || explained.has(text)) return;
+    explained.add(text);
+    say(text, 8);
   }
 
   const inputs = () => ({ eyes: true, head: true, voice, sensitivity: 0.5, calibration: null });
@@ -87,7 +106,7 @@ export function startDemo(tour: Tour): void {
         if (action === 'next' || action === 'previous') {
           tour.go(action === 'next' ? 1 : -1);
           const how = { eyes: 'your eyes', head: 'your head', voice: 'your voice' }[source];
-          say(`${action === 'next' ? 'Next' : 'Back'}, from ${how}.`, 1400);
+          say(`${action === 'next' ? 'Next' : 'Back'}, from ${how}.`, 1.4);
         } else if (action === 'pause' || action === 'play') stage.play(action === 'play');
       },
       onFrame(sample, state) {
@@ -108,6 +127,7 @@ export function startDemo(tour: Tour): void {
   voiceButton.addEventListener('click', () => {
     voice = !voice;
     void engine?.update(inputs());
+    hush();
     render();
   });
 }

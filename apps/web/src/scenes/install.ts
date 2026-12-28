@@ -4,6 +4,8 @@ import { stage } from '../show/stage';
 /** The five steps are dealt out like cards, and tilt towards the pointer. */
 
 const HOLD = 2.1;
+/** By now all five cards lie open. */
+const REST = 1.6;
 
 export function startInstall(section: HTMLElement): void {
   const deck = section.querySelector<HTMLElement>('.deck')!;
@@ -43,6 +45,7 @@ export function startInstall(section: HTMLElement): void {
     section.classList.toggle('row', row);
     section.style.setProperty('--card-height', `${Math.min(free, height * 0.42, 380)}px`);
     section.style.setProperty('--hold', String(row ? HOLD : 0));
+    section.style.setProperty('--rest', String(row ? REST : 0));
     const home = { x: width * 0.76, y: (height - foot) * 0.33 };
     for (const one of cards) {
       const box = one.item.getBoundingClientRect();
@@ -53,7 +56,7 @@ export function startInstall(section: HTMLElement): void {
     }
   });
 
-  stage.pin(section, { hold: HOLD, stops: [1.6] }, ({ at, enter, top }, { dt, height, time }) => {
+  stage.pin(section, { hold: HOLD, stops: [REST] }, ({ at, enter, top }, { dt, height, time }) => {
     panel.style.transform = row ? `translateY(${(1 - ease(enter, 0.2, 1)) * 90}px)` : '';
     cards.forEach(({ card, tilt, x, y, top: place }, i) => {
       const from = 0.12 + i * 0.2;
@@ -80,5 +83,4 @@ export function startInstall(section: HTMLElement): void {
     void top;
     return 'light';
   });
-  document.getElementById('install')?.style.setProperty('--at', row ? '1.6' : '0');
 }
