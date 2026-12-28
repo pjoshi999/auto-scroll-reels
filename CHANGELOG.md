@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The website has a new look. It acts out every way to scroll, and moves with your scrolling, your pointer
+  and, if you turn it on, your camera.
+
 ## [0.4.0] - 2026-12-28
 
 ### Changed

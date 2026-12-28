@@ -13,7 +13,7 @@
     <a href="docs/how-it-works.md">How it works</a> ·
     <a href="CONTRIBUTING.md">Contribute</a>
   </p>
-  <img src="docs/demo.gif" width="720" alt="A pair of drawn eyes looks up and the reel next to them moves to the next one">
+  <img src="docs/demo.webp" width="720" alt="The website acts out each way to scroll: eyes that look up, a head that nods, a word as a sound wave, and hearts raining on the word like">
 </div>
 
 Auto Scroll Reels is a Chrome extension. It watches your eyes and head through the webcam, listens for a few
