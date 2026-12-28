@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, type Settings } from '@reelax/core';
+import { DEFAULT_SETTINGS, type Settings } from '@instascroller/core';
 
 const KEY = 'settings';
 

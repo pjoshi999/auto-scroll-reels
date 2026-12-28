@@ -1,6 +1,6 @@
 # Third-party notices
 
-Reelax is MIT licensed. It ships with the work below, each under its own licence.
+Instascroller is MIT licensed. It ships with the work below, each under its own licence.
 
 | What                                                                                    | Where it comes from                                                   | Licence                   |
 | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------- |

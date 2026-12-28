@@ -1,4 +1,4 @@
-import type { EngineStatus, Settings } from '@reelax/core';
+import type { EngineStatus, Settings } from '@instascroller/core';
 import { IDLE, type Message } from '../lib/messages';
 import { isReelsUrl } from '../lib/reels';
 import { loadSettings, onSettings, saveSettings } from '../lib/settings';
@@ -69,7 +69,7 @@ export default defineBackground(() => {
   }
 
   const requestSync = () => {
-    queue = queue.then(sync).catch((error) => console.error('Reelax sync failed', error));
+    queue = queue.then(sync).catch((error) => console.error('Instascroller sync failed', error));
     return queue;
   };
 

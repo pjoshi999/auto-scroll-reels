@@ -6,8 +6,8 @@ import {
   type FaceSample,
   installLocalSpeech,
   localSpeech,
-} from '@reelax/core';
-import { createEyes } from '@reelax/ui/eyes';
+} from '@instascroller/core';
+import { createEyes } from '@instascroller/ui/eyes';
 import { faceAssets } from '../../lib/assets';
 import { loadSettings, saveSettings } from '../../lib/settings';
 import { describeAction, describeStatus } from '../../lib/words';
@@ -124,10 +124,10 @@ tuneButton.addEventListener('click', async () => {
   tuneButton.textContent = 'Tune again';
   if (result.ok) {
     settings = await saveSettings({ calibration: result.calibration, eyes: true });
-    tuneText.textContent = 'Done. Reelax now knows how far your eyes move.';
+    tuneText.textContent = 'Done. Instascroller now knows how far your eyes move.';
   } else if (result.reason === 'no-face') {
     tuneText.textContent =
-      'Reelax lost sight of your eyes. Face the camera, add some light and try again.';
+      'Instascroller lost sight of your eyes. Face the camera, add some light and try again.';
   } else {
     tuneText.textContent =
       'The camera could not see your eyes move enough. Sit closer or raise the screen, or use your head, which needs no tuning.';

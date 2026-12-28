@@ -1,6 +1,6 @@
 {
-  "name": "@reelax/web",
-  "version": "0.2.0",
+  "name": "@instascroller/web",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@reelax/core": "workspace:*",
-    "@reelax/ui": "workspace:*"
+    "@instascroller/core": "workspace:*",
+    "@instascroller/ui": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

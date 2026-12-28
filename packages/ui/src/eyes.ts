@@ -20,13 +20,13 @@ function el(name: string, attributes: Record<string, string | number>): SVGEleme
   return node;
 }
 
-/** The Reelax eyes. They copy whatever pose they are given. */
+/** The Instascroller eyes. They copy whatever pose they are given. */
 export function createEyes(lidColour = 'var(--sun)'): Eyes {
   const svg = el('svg', { viewBox: '0 0 200 104', class: 'eyes', 'aria-hidden': 'true' });
   const pupils: SVGElement[] = [];
   const lids: SVGElement[] = [];
   for (const x of [50, 150]) {
-    const clip = `reelax-eye-${ids++}`;
+    const clip = `instascroller-eye-${ids++}`;
     const shape = { cx: x, cy: 52, rx: 42, ry: 48 };
     const mask = el('clipPath', { id: clip });
     mask.append(el('ellipse', shape));

@@ -1,5 +1,5 @@
 name: Idea
-description: Something Reelax could do
+description: Something Instascroller could do
 labels: [enhancement]
 body:
   - type: textarea
@@ -11,4 +11,4 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: How could Reelax help?
+      label: How could Instascroller help?

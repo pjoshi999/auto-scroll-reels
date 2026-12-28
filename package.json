@@ -1,26 +1,26 @@
 {
-  "name": "reelax",
-  "version": "0.2.0",
+  "name": "instascroller",
+  "version": "0.3.0",
   "private": true,
   "description": "Scroll Instagram Reels on desktop with your eyes, your head or your voice.",
   "license": "MIT",
   "author": "Priyanshu Joshi (https://github.com/pjoshi999)",
-  "homepage": "https://reelax-beta.vercel.app",
+  "homepage": "https://instascroller.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pjoshi999/reelax.git"
+    "url": "git+https://github.com/pjoshi999/instascroller.git"
   },
-  "bugs": "https://github.com/pjoshi999/reelax/issues",
+  "bugs": "https://github.com/pjoshi999/instascroller/issues",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @reelax/extension dev",
-    "dev:web": "pnpm --filter @reelax/web dev",
-    "build": "pnpm --filter @reelax/extension build",
-    "build:web": "pnpm --filter @reelax/web build",
-    "zip": "pnpm --filter @reelax/extension zip",
+    "dev": "pnpm --filter @instascroller/extension dev",
+    "dev:web": "pnpm --filter @instascroller/web dev",
+    "build": "pnpm --filter @instascroller/extension build",
+    "build:web": "pnpm --filter @instascroller/web build",
+    "zip": "pnpm --filter @instascroller/extension zip",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "pnpm -r typecheck",

@@ -1,6 +1,6 @@
 {
-  "name": "@reelax/extension",
-  "version": "0.2.0",
+  "name": "@instascroller/extension",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "wxt prepare && vitest run"
   },
   "dependencies": {
-    "@reelax/core": "workspace:*",
-    "@reelax/ui": "workspace:*"
+    "@instascroller/core": "workspace:*",
+    "@instascroller/ui": "workspace:*"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

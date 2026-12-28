@@ -1,4 +1,4 @@
-## What changes for someone using Reelax?
+## What changes for someone using Instascroller?
 
 ## How did you check it?
 

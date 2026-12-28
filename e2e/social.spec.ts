@@ -26,7 +26,7 @@ async function open(clip: Parameters<typeof launch>[0]) {
     chrome.storage.local.set({ settings: { voice: true, social: true } }),
   );
   const page = await harness.openReels();
-  const pill = page.locator('reelax-hud .pill');
+  const pill = page.locator('instascroller-hud .pill');
   // A question only makes sense, and only stays open, while the microphone is on.
   await expect(pill).toContainText(/listening|Speech/i, { timeout: 20_000 });
   /** What the extension sends to the page once it has understood something. */
@@ -120,7 +120,7 @@ test('sends to the person with that number, after the second word', async () => 
   await hear({ do: 'ask', what: 'send' });
   await expect(pill).toContainText('Say a number');
   // Only people who can be seen in full get a number.
-  await expect(page.locator('reelax-hud .number')).toHaveCount(8);
+  await expect(page.locator('instascroller-hud .number')).toHaveCount(8);
   await hear({ do: 'pick', number: 3 });
   await expect(pill).toContainText('Send it to Cleo Example?');
   expect(await done(page)).toEqual([]);
