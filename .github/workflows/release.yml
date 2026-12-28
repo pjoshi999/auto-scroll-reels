@@ -31,5 +31,5 @@ jobs:
             /^\[/ { on = 0 }
             on
           ' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" apps/extension/.output/instascroller-chrome.zip \
-            --title "Instascroller ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" apps/extension/.output/auto-scroll-reels-chrome.zip \
+            --title "Auto Scroll Reels ${GITHUB_REF_NAME#v}" --notes-file notes.md

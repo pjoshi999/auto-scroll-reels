@@ -1,14 +1,14 @@
 <div align="center">
   <img src="docs/logo.svg" width="84" alt="">
-  <h1>Instascroller</h1>
+  <h1>Auto Scroll Reels</h1>
   <p><b>Scroll Instagram Reels on your computer with your eyes, your head or your voice.</b></p>
   <p>
-    <a href="https://github.com/pjoshi999/instascroller/actions/workflows/ci.yml"><img src="https://github.com/pjoshi999/instascroller/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="https://github.com/pjoshi999/instascroller/releases/latest"><img src="https://img.shields.io/github/v/release/pjoshi999/instascroller?color=ffc933&labelColor=17171c" alt="Latest release"></a>
+    <a href="https://github.com/pjoshi999/auto-scroll-reels/actions/workflows/ci.yml"><img src="https://github.com/pjoshi999/auto-scroll-reels/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/pjoshi999/auto-scroll-reels/releases/latest"><img src="https://img.shields.io/github/v/release/pjoshi999/auto-scroll-reels?color=ffc933&labelColor=17171c" alt="Latest release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-ffc933?labelColor=17171c" alt="MIT licence"></a>
   </p>
   <p>
-    <a href="https://instascroller.vercel.app"><b>Try it in your browser</b></a> ·
+    <a href="https://autoscrollreels.vercel.app"><b>Try it in your browser</b></a> ·
     <a href="#install">Install</a> ·
     <a href="docs/how-it-works.md">How it works</a> ·
     <a href="CONTRIBUTING.md">Contribute</a>
@@ -16,7 +16,7 @@
   <img src="docs/demo.gif" width="720" alt="A pair of drawn eyes looks up and the reel next to them moves to the next one">
 </div>
 
-Instascroller is a Chrome extension. It watches your eyes and head through the webcam, listens for a few
+Auto Scroll Reels is a Chrome extension. It watches your eyes and head through the webcam, listens for a few
 words if you let it, and moves the Reels feed for you. The camera picture never leaves your computer.
 
 ## Controls
@@ -34,16 +34,16 @@ words if you let it, and moves the Reels feed for you. The camera picture never 
 
 Up is next and down is back, like a swipe. When a reel ends, the next one comes by itself.
 
-Like, repost, comment and send have a switch of their own, which is off at first. Instascroller asks before
+Like, repost, comment and send have a switch of their own, which is off at first. Auto Scroll Reels asks before
 anything others can see, and "cancel" stops it. They need Instagram in English.
 
 Auto-scroll, eyes, head and voice each have their own switch. `Alt+Shift+R` turns everything on or off.
 
 ## Install
 
-Instascroller is not in the Chrome Web Store yet. You need Chrome 135 or newer on a computer.
+Auto Scroll Reels is not in the Chrome Web Store yet. You need Chrome 135 or newer on a computer.
 
-1. Download [`instascroller-chrome.zip`](https://github.com/pjoshi999/instascroller/releases/latest/download/instascroller-chrome.zip) and unzip it.
+1. Download [`auto-scroll-reels-chrome.zip`](https://github.com/pjoshi999/auto-scroll-reels/releases/latest/download/auto-scroll-reels-chrome.zip) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**, top right.
 3. Press **Load unpacked** and pick the unzipped folder.
 4. On the page that opens, allow the camera on every visit (not just this time) and tune it to your eyes.
@@ -59,7 +59,7 @@ Instascroller is not in the Chrome Web Store yet. You need Chrome 135 or newer o
 - **Both run only while Reels is on screen.** A label on the page shows it and can turn it off.
 - **No account, no analytics.**
 
-The full text is on the [privacy page](https://instascroller.vercel.app/privacy).
+The full text is on the [privacy page](https://autoscrollreels.vercel.app/privacy).
 
 ## How it works
 
@@ -83,7 +83,7 @@ explains the parts that were not obvious.
 
 - It needs light on your face, and glare on glasses can hide your eyes. Your head and voice still work.
 - Voice commands are in English.
-- Instagram changes its page now and then. Instascroller avoids class names and labels where it can, but an
+- Instagram changes its page now and then. Auto Scroll Reels avoids class names and labels where it can, but an
   update may still be needed.
 
 ## Development
@@ -101,7 +101,7 @@ pnpm dev:web    # the website and its demo
 | [`packages/core`](packages/core)   | Face tracking, gesture detection, voice commands. No extension code. |
 | [`packages/ui`](packages/ui)       | Colours, type and the eyes                                           |
 | [`apps/extension`](apps/extension) | The Chrome extension, built with [WXT](https://wxt.dev)              |
-| [`apps/web`](apps/web)             | [instascroller.vercel.app](https://instascroller.vercel.app)         |
+| [`apps/web`](apps/web)             | [autoscrollreels.vercel.app](https://autoscrollreels.vercel.app)     |
 | [`e2e`](e2e)                       | Browser tests that use a drawn face as the webcam                    |
 
 ```bash
@@ -110,10 +110,10 @@ pnpm build && pnpm test:e2e                # the real extension in a real browse
 ```
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the rest. Ideas and bug reports are welcome in
-[issues](https://github.com/pjoshi999/instascroller/issues).
+[issues](https://github.com/pjoshi999/auto-scroll-reels/issues).
 
 ## Licence
 
 [MIT](LICENSE). Bundled third-party work is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Instascroller is an independent project. It is not made by, or connected to, Instagram or Meta.
+Auto Scroll Reels is an independent project. It is not made by, or connected to, Instagram or Meta.

@@ -1,6 +1,6 @@
 {
-  "name": "@instascroller/extension",
-  "version": "0.3.0",
+  "name": "@auto-scroll-reels/extension",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "wxt prepare && vitest run"
   },
   "dependencies": {
-    "@instascroller/core": "workspace:*",
-    "@instascroller/ui": "workspace:*"
+    "@auto-scroll-reels/core": "workspace:*",
+    "@auto-scroll-reels/ui": "workspace:*"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

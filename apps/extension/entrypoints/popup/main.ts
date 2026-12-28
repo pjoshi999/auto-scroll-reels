@@ -1,5 +1,5 @@
-import type { EngineStatus, Settings } from '@instascroller/core';
-import { createEyes } from '@instascroller/ui/eyes';
+import type { EngineStatus, Settings } from '@auto-scroll-reels/core';
+import { createEyes } from '@auto-scroll-reels/ui/eyes';
 import { IDLE } from '../../lib/messages';
 import { loadSettings, saveSettings } from '../../lib/settings';
 import { describeStatus } from '../../lib/words';
@@ -32,7 +32,7 @@ async function render(): Promise<void> {
   const needsSetup = settings.enabled && (settings.eyes || settings.head) && !cameraAllowed;
   statusLine.textContent = needsSetup ? 'Allow the camera to get started' : line.text;
   statusLine.dataset.tone = needsSetup ? 'problem' : line.tone;
-  setup.textContent = needsSetup ? 'Set up Instascroller' : 'Tune it to your eyes';
+  setup.textContent = needsSetup ? 'Set up Auto Scroll Reels' : 'Tune it to your eyes';
 }
 
 function openSetup(section = ''): void {

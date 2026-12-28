@@ -1,5 +1,5 @@
 name: Idea
-description: Something Instascroller could do
+description: Something Auto Scroll Reels could do
 labels: [enhancement]
 body:
   - type: textarea
@@ -11,4 +11,4 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: How could Instascroller help?
+      label: How could Auto Scroll Reels help?

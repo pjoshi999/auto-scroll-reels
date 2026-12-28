@@ -10,18 +10,18 @@ const mediapipe = dirname(
 
 export default defineConfig({
   manifest: {
-    name: 'Instascroller: hands-free auto scroll for Instagram Reels',
-    short_name: 'Instascroller',
+    name: 'Auto Scroll Reels: hands-free with your eyes or voice',
+    short_name: 'Auto Scroll Reels',
     description:
       'Auto scroll Instagram Reels, or move with your eyes, head or voice. The camera picture never leaves your computer.',
     minimum_chrome_version: '135',
     permissions: ['offscreen', 'storage', 'scripting'],
     host_permissions: ['https://www.instagram.com/*'],
-    action: { default_title: 'Instascroller' },
+    action: { default_title: 'Auto Scroll Reels' },
     commands: {
       toggle: {
         suggested_key: { default: 'Alt+Shift+R' },
-        description: 'Turn Instascroller on or off',
+        description: 'Turn Auto Scroll Reels on or off',
       },
     },
     content_security_policy: {
@@ -32,7 +32,7 @@ export default defineConfig({
   },
   // The policy above refuses files written into the page as data: addresses.
   vite: () => ({ build: { assetsInlineLimit: 0 } }),
-  zip: { artifactTemplate: 'instascroller-{{browser}}.zip' },
+  zip: { artifactTemplate: 'auto-scroll-reels-{{browser}}.zip' },
   hooks: {
     'build:publicAssets': (_, files) => {
       files.push(

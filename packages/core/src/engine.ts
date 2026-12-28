@@ -157,7 +157,7 @@ export class Engine {
       this.stopTracking = trackFace(landmarker, video, (sample) => this.frame(sample));
       this.report({ camera: 'on' });
     } catch (error) {
-      console.error('Instascroller could not start face tracking', error);
+      console.error('Auto Scroll Reels could not start face tracking', error);
       this.landmarker = null;
       await this.setCamera(false);
       this.report({ camera: 'failed' });

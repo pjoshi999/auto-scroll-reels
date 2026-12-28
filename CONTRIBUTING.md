@@ -4,17 +4,17 @@ Thanks for helping. Bug reports, ideas and pull requests are all welcome.
 
 ## Report a problem
 
-Open [an issue](https://github.com/pjoshi999/instascroller/issues/new/choose). For scrolling at the wrong moment,
+Open [an issue](https://github.com/pjoshi999/auto-scroll-reels/issues/new/choose). For scrolling at the wrong moment,
 say which input did it (the label on the page names it), what you were doing, and whether you had tuned
-Instascroller to your eyes. Please do not attach pictures or videos of your face.
+Auto Scroll Reels to your eyes. Please do not attach pictures or videos of your face.
 
 ## Set up
 
 You need Node 22 or newer and pnpm 10.
 
 ```bash
-git clone https://github.com/pjoshi999/instascroller.git
-cd instascroller
+git clone https://github.com/pjoshi999/auto-scroll-reels.git
+cd auto-scroll-reels
 pnpm install
 pnpm dev
 ```
@@ -30,14 +30,14 @@ npx playwright install chromium   # the first time
 pnpm build && pnpm test:e2e
 ```
 
-- Keep a pull request to one change, and say what someone using Instascroller will notice.
+- Keep a pull request to one change, and say what someone using Auto Scroll Reels will notice.
 - A change to gesture or voice detection needs a test that plays the situation. Look at
   [`gestures.test.ts`](packages/core/test/gestures.test.ts) for how to write one.
 - Add a line to [CHANGELOG.md](CHANGELOG.md) under "Unreleased" if people will notice the change.
 
 ## Rules that do not bend
 
-- Camera frames and sound are never saved, and Instascroller never sends them anywhere. The one exception is
+- Camera frames and sound are never saved, and Auto Scroll Reels never sends them anywhere. The one exception is
   Chrome's own speech recognition, which people are told about before they turn it on.
 - No analytics, in any form.
 - Nothing that acts on someone's account, such as liking, following or commenting.

@@ -45,7 +45,7 @@ export interface Hud extends SocialUi {
 
 /** The small pill on Instagram that says the camera is on and what was just understood. */
 export function createHud(handlers: { onOff(): void; onSetup(): void }): Hud {
-  const host = document.createElement('instascroller-hud');
+  const host = document.createElement('auto-scroll-reels-hud');
   const root = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
   style.textContent = STYLE;
