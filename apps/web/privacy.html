@@ -2,75 +2,121 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Privacy: Auto Scroll Reels</title>
     <meta name="description" content="What the Auto Scroll Reels extension and website do with your camera, microphone and data." />
     <link rel="canonical" href="https://autoscrollreels.vercel.app/privacy" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#d3d1d0" />
+    <meta name="theme-color" content="#d6d4d3" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }</style>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <header class="top top--plain">
-      <div class="wrap">
-        <a class="name" href="/">Auto Scroll Reels</a>
-        <nav aria-label="Main">
-          <a href="/#controls">Controls</a>
-          <a href="/#install">Install</a>
-          <a href="https://github.com/pjoshi999/auto-scroll-reels">GitHub</a>
-        </nav>
-      </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="name" href="/">Auto Scroll Reels</a>
+      <nav aria-label="Main">
+        <a href="/#controls">Controls</a>
+        <a href="/#install">Install</a>
+        <a href="https://github.com/pjoshi999/auto-scroll-reels">GitHub</a>
+      </nav>
     </header>
-    <main class="wrap prose">
+    <main class="policy" id="main">
       <h1>Privacy</h1>
       <p>Last changed on 28 December 2026. This covers the Auto Scroll Reels extension and this website.</p>
-      <h2>Camera</h2>
-      <p>
-        Auto Scroll Reels looks at camera frames to work out where your eyes point and how your head is tilted.
-        That happens on your computer, with a face model that comes with the extension. Frames are
-        kept in memory for a moment and then dropped. They are never saved and never sent.
-      </p>
-      <p>
-        The extension’s security policy only lets its pages connect to themselves, so Chrome would
-        block them from sending a picture anywhere.
-      </p>
-      <h2>Microphone</h2>
-      <p>
-        Voice is off until you turn it on. Auto Scroll Reels uses the speech recognition built into Chrome.
-        Unless Chrome’s on-device speech is installed, Chrome sends the sound to Google to turn it
-        into text, under Google’s privacy policy. Setup offers the on-device version when your
-        Chrome has it. Auto Scroll Reels compares the text with its short list of commands and forgets it. A comment you dictate goes
-        into Instagram’s comment box.
-      </p>
-      <h2>What is stored</h2>
-      <p>
-        Your switches, the sensitivity, and three numbers from tuning about how your eyes move.
-        They stay in Chrome’s storage on your computer and go away when you remove the extension.
-      </p>
-      <h2>Instagram</h2>
-      <p>
-        On instagram.com, Auto Scroll Reels finds the reel on screen and scrolls, pauses or mutes it. If you
-        switch on “Like and share by voice”, it also presses Instagram’s own like, repost, comment
-        and share buttons for you. It asks again before it reposts, comments or sends. To let you
-        pick a person by number it looks at the names in Instagram’s share window. Those names and
-        your comment are never stored and only go to Instagram. Auto Scroll Reels does not read your messages
-        and does nothing on other websites.
-      </p>
-      <h2>This website</h2>
-      <p>
-        No analytics and no cookies. The demo runs in your browser the same way the extension does.
-        The site is hosted by Vercel, which keeps ordinary server logs.
-      </p>
-      <h2>Chrome Web Store</h2>
-      <p>
-        The use of information received from Google APIs will adhere to the
-        <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>,
-        including the Limited Use requirements. Nothing Auto Scroll Reels reads is sold, used for ads or passed on.
-      </p>
-      <h2>Questions</h2>
-      <p>
-        <a href="https://github.com/pjoshi999/auto-scroll-reels/issues">Open an issue on GitHub</a>.
-      </p>
+      <section>
+        <h2>Camera</h2>
+        <div>
+          <p>
+            Auto Scroll Reels looks at camera frames to work out where your eyes point and how
+            your head is tilted. That happens on your computer, with a face model that comes
+            with the extension. Frames are kept in memory for a moment and then dropped. They
+            are never saved and never sent.
+          </p>
+          <p>
+            The extension’s security policy only lets its pages connect to themselves, so Chrome
+            would block them from sending a picture anywhere.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>Microphone</h2>
+        <div>
+          <p>
+            Voice is off until you turn it on. Auto Scroll Reels uses the speech recognition
+            built into Chrome. Unless Chrome’s on-device speech is installed, Chrome sends the
+            sound to Google to turn it into text, under Google’s privacy policy. Setup offers
+            the on-device version when your Chrome has it. Auto Scroll Reels compares the text
+            with its short list of commands and forgets it. A comment you dictate goes into
+            Instagram’s comment box.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>What is stored</h2>
+        <div>
+          <p>
+            Your switches, the sensitivity, and three numbers from tuning about how your eyes
+            move. They stay in Chrome’s storage on your computer and go away when you remove the
+            extension.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>Instagram</h2>
+        <div>
+          <p>
+            On instagram.com, Auto Scroll Reels finds the reel on screen and scrolls, pauses or
+            mutes it. If you switch on “Like and share by voice”, it also presses Instagram’s
+            own like, repost, comment and share buttons for you. It asks again before it
+            reposts, comments or sends. To let you pick a person by number it looks at the names
+            in Instagram’s share window. Those names and your comment are never stored and only
+            go to Instagram. Auto Scroll Reels does not read your messages and does nothing on
+            other websites.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>This website</h2>
+        <div>
+          <p>
+            No analytics and no cookies. The demo runs in your browser the same way the
+            extension does. The site is hosted by Vercel, which keeps ordinary server logs.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>Chrome Web Store</h2>
+        <div>
+          <p>
+            The use of information received from Google APIs will adhere to the <a
+            href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome
+            Web Store User Data Policy</a>, including the Limited Use requirements. Nothing Auto
+            Scroll Reels reads is sold, used for ads or passed on.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>Questions</h2>
+        <div>
+          <p>
+            <a href="https://github.com/pjoshi999/auto-scroll-reels/issues">Open an issue on
+            GitHub</a>.
+          </p>
+        </div>
+      </section>
     </main>
+    <footer class="bottom">
+      <p>
+        Open source under the MIT licence. Auto Scroll Reels is not made by, or connected to, Instagram or
+        Meta.
+      </p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/pjoshi999/auto-scroll-reels">Code on GitHub</a>
+        <a href="https://github.com/pjoshi999/auto-scroll-reels/issues/new/choose">Report a problem</a>
+        <a href="/">Home</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/privacy.ts"></script>
   </body>
 </html>

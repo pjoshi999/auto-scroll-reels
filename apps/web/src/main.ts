@@ -1,185 +1,88 @@
-import type { Engine, EngineStatus } from '@auto-scroll-reels/core';
-import { createBackdrop } from './backdrop';
-import { Feed } from './feed';
-import { calm } from './gl';
-import { createOrbs } from './orbs';
-import { startCards, startEnd, startNav, startStory } from './page';
+import { startDemo } from './demo';
+import { startHeads } from './heads';
+import { startHover } from './hover';
+import { blink, openLids } from './lids';
+import { startPlain } from './plain';
+import { startChat } from './scenes/chat';
+import { startCommands } from './scenes/commands';
+import { startHands } from './scenes/hands';
+import { startInstall } from './scenes/install';
+import { startLike } from './scenes/like';
+import { startLook } from './scenes/look';
+import { startNod } from './scenes/nod';
+import { startNowhere } from './scenes/nowhere';
+import { startSay, WORDS } from './scenes/say';
+import { startWall } from './scenes/wall';
+import { Dust } from './show/dust';
+import { Eyes } from './show/eyes';
+import { Glass } from './show/gl';
+import { Mask } from './show/mask';
+import { Reels } from './show/reels';
+import { calm, stage } from './show/stage';
+import { Tiles } from './show/tiles';
+import { loadType } from './show/type';
+import { Voice } from './show/voice';
+import { Tour } from './tour';
 
-const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
-const feedElement = byId('feed');
-const backdrop = createBackdrop(
-  document.querySelector<HTMLElement>('.hero')!,
-  document.querySelector<HTMLElement>('.arch')!,
-);
-const feed = new Feed(feedElement, (scene) => backdrop.tint(scene.tint));
-const eyes = createOrbs(byId('demo-eyes'));
+startHover();
+const typed = await loadType();
+/** A phone held sideways has no room for the show. */
+const flat = matchMedia('(orientation: landscape) and (height < 480px)');
+const glass = calm || flat.matches || !typed ? null : Glass.create();
+if (glass || flat.matches) flat.addEventListener('change', () => location.reload());
+if (glass) {
+  document.documentElement.classList.add('show');
+  document.body.append(glass.canvas);
+  stage.glass = glass;
+  const eyes = new Eyes(glass);
+  const reels = new Reels(glass);
+  const tiles = new Tiles(glass);
+  const mask = new Mask(glass);
+  startLook(find('.look'), eyes, reels);
+  startWall(find('.wall'), eyes, tiles);
+  startNod(find('.nod'), eyes, tiles, mask);
+  startSay(find('.say'), tiles, new Voice(glass, WORDS));
+  startLike(find('.like'));
+  startCommands(find('.commands'));
+  startNowhere(find('.nowhere'), eyes, mask, new Dust(glass));
+  startInstall(find('.install'));
+  startChat(find('.chat'));
+  startHands(find('.hands'), eyes);
+  startHeads([...document.querySelectorAll<HTMLElement>('main h2')]);
+  stage.watch(find('.facts'), () => 'dark');
+  stage.watch(find('.bottom'), () => 'red');
+  stage.start();
+  void reels.load();
+} else startPlain();
 
-const statusLine = byId('demo-status');
-const tryButton = byId<HTMLButtonElement>('try');
-const voiceButton = byId<HTMLButtonElement>('demo-voice');
-const pauseButton = byId<HTMLButtonElement>('demo-pause');
-const previewsButton = byId<HTMLButtonElement>('previews-pause');
+/* The dock */
 
-/* The show that runs by itself until someone turns on their camera. */
+const auto = find('#auto');
+const still = find('#still');
+const tour = new Tour(() => auto.setAttribute('aria-pressed', String(tour.playing)));
+auto.addEventListener('click', () => (tour.playing ? tour.stop() : tour.play()));
+still.addEventListener('click', () => stage.play(!stage.playing));
+stage.onPlay(() => {
+  still.setAttribute('aria-label', stage.playing ? 'Pause animations' : 'Play animations');
+  still.classList.toggle('paused', !stage.playing);
+});
+startDemo(tour);
 
-let playing = !calm.matches;
-let engine: Engine | null = null;
-/** Set from the first press, while the camera is still starting. */
-let live = false;
+/* Links to another place on the page */
 
-startNav();
-startCards(() => playing);
-startStory();
-const endEyes = startEnd();
-
-async function show(): Promise<void> {
-  const script = [1, 1, -1, 1] as const;
-  for (let i = 0; !engine; i++) {
-    await wait(1900);
-    if (!playing || document.hidden || engine) continue;
-    eyes.set({ gaze: 0, closed: 1 });
-    await wait(130);
-    eyes.set({ gaze: 0, closed: 0 });
-    await wait(700);
-    if (!playing || engine) continue;
-    const direction = script[i % script.length]!;
-    // Like a finger on the feed: up brings the next one.
-    eyes.set({ gaze: -direction, closed: 0 });
-    await wait(300);
-    if (!engine) feed.step(direction);
-    await wait(450);
-    if (!engine) eyes.set({ gaze: 0, closed: 0 });
-  }
-}
-
-function renderPause(): void {
-  pauseButton.textContent = playing ? 'Pause' : 'Play';
-  previewsButton.textContent = playing ? 'Pause previews' : 'Play previews';
-  feedElement.toggleAttribute('data-paused', !playing);
-  // While the camera is on, face tracking gets the whole computer.
-  backdrop.hold(live || !playing);
-  eyes.hold(!playing);
-  endEyes.hold(live || !playing);
-}
-
-for (const button of [pauseButton, previewsButton])
-  button.addEventListener('click', () => {
-    playing = !playing;
-    renderPause();
+if (!calm)
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    tour.stop();
+    void blink(() => {
+      if (location.hash === link.hash) document.querySelector(link.hash)?.scrollIntoView();
+      else location.hash = link.hash;
+      stage.snap();
+    });
   });
-renderPause();
-void show();
 
-/* The real thing, with the same engine as the extension. */
-
-let voice = false;
-let status: EngineStatus = { camera: 'off', face: false, voice: 'off' };
-let messageUntil = 0;
-
-function say(text: string, ms = 0): void {
-  statusLine.textContent = text;
-  if (ms) {
-    messageUntil = performance.now() + ms;
-    setTimeout(render, ms + 20);
-  }
-}
-
-function render(): void {
-  const on = status.camera === 'on';
-  tryButton.disabled = status.camera === 'starting';
-  tryButton.textContent = on ? 'Turn my camera off' : 'Try it with my camera';
-  voiceButton.hidden = !on;
-  voiceButton.textContent = voice ? 'Turn my voice off' : 'Add my voice';
-  if (performance.now() < messageUntil) return;
-  if (status.camera === 'starting') say('Loading the face model. This takes a few seconds.');
-  else if (status.camera === 'blocked')
-    say('Your browser blocked the camera. Allow it in the address bar and try again.');
-  else if (status.camera === 'missing') say('No camera found, or another app is using it.');
-  else if (status.camera === 'failed')
-    say('Face tracking could not start in this browser. Desktop Chrome works best.');
-  else if (!on) say('');
-  else if (!status.face) say('I can’t see your face yet.');
-  else if (voice && status.voice === 'mic-blocked') say('Your browser blocked the microphone.');
-  else if (voice && status.voice === 'unsupported')
-    say('This browser has no speech recognition. Chrome does.');
-  else if (voice && status.voice === 'offline')
-    say('Speech recognition can’t be reached right now.');
-  else if (voice)
-    say(
-      'Look up, tip your head up, or say “next”. Chrome may send your voice to Google to understand it.',
-    );
-  else
-    say(
-      'Look at the reel, then up above your screen. Or tip your head up. The picture stays on your computer.',
-    );
-}
-
-const inputs = () => ({
-  eyes: true,
-  head: true,
-  voice,
-  sensitivity: 0.5,
-  calibration: null,
-});
-
-tryButton.addEventListener('click', async () => {
-  if (engine) {
-    const running = engine;
-    voice = false;
-    await running.stop();
-    engine = null;
-    live = false;
-    renderPause();
-    eyes.set({ gaze: 0, closed: 0 });
-    void show();
-    return;
-  }
-  playing = true;
-  live = true;
-  renderPause();
-  const { Engine } = await import('@auto-scroll-reels/core');
-  const video = document.createElement('video');
-  video.playsInline = true;
-  engine = new Engine({
-    video,
-    assets: {
-      wasmLoaderPath: '/mediapipe/vision_wasm_internal.js',
-      wasmBinaryPath: '/mediapipe/vision_wasm_internal.wasm',
-      modelPath: '/mediapipe/face_landmarker.task',
-    },
-    onStatus(next) {
-      status = next;
-      render();
-    },
-    onAction(action, source) {
-      if (action === 'next' || action === 'previous') {
-        feed.step(action === 'next' ? 1 : -1);
-        const how = { eyes: 'your eyes', head: 'your head', voice: 'your voice' }[source];
-        say(`${action === 'next' ? 'Next' : 'Back'}, from ${how}.`, 1400);
-      } else if (action === 'pause' || action === 'play') {
-        playing = action === 'play';
-        renderPause();
-      }
-    },
-    onFrame(sample, state) {
-      if (!sample) return eyes.set({ gaze: 0, closed: 1 });
-      const tilt = Math.abs(state.pitch) > Math.abs(state.gaze) ? state.pitch : state.gaze;
-      eyes.set({ gaze: tilt, closed: sample.closed > 0.6 ? 1 : 0 });
-    },
-  });
-  await engine.update(inputs());
-  if (status.camera !== 'on') {
-    engine = null;
-    live = false;
-    renderPause();
-    void show();
-  }
-});
-
-voiceButton.addEventListener('click', () => {
-  voice = !voice;
-  void engine?.update(inputs());
-  render();
-});
+void openLids();

@@ -6,9 +6,10 @@ Auto Scroll Reels is MIT licensed. It ships with the work below, each under its 
 | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------- |
 | MediaPipe Tasks Vision 0.10.35 (JavaScript and WebAssembly)                             | https://github.com/google-ai-edge/mediapipe                           | Apache 2.0                |
 | MediaPipe Face Landmarker model (`face_landmarker.task`, float16, version 1), unchanged | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                |
+| The face mesh inside that model, as JSON without its eyes and mouth (website only)      | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                |
 | Gabarito typeface                                                                       | https://github.com/naipefoundry/gabarito                              | SIL Open Font License 1.1 |
 | Instrument Sans typeface                                                                | https://github.com/Instrument/instrument-sans                         | SIL Open Font License 1.1 |
-| Newsreader typeface (website only)                                                      | https://github.com/productiontype/Newsreader                          | SIL Open Font License 1.1 |
+| Anybody typeface (website only)                                                         | https://github.com/Etcetera-Type-Co/Anybody                           | SIL Open Font License 1.1 |
 
 ## Apache License 2.0
 
@@ -431,14 +432,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ```
 
-## Newsreader
+## Anybody
 
 ```
-Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------

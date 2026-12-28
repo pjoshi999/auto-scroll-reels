@@ -54,9 +54,9 @@ importers:
       '@auto-scroll-reels/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@fontsource-variable/newsreader':
-        specifier: ^6.0.2
-        version: 6.0.2
+      '@fontsource-variable/anybody':
+        specifier: ^6.0.1
+        version: 6.0.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -198,14 +198,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/anybody@6.0.1':
+    resolution: {integrity: sha512-scdRls8XY/6aOLPvilX/T//qBEEU3ZE/jdxefJkBSgpzLv2TuZCRKiy2q+iGlTyxRmr5IzpcGTqCkT/eQX/BrQ==}
+
   '@fontsource-variable/gabarito@6.0.0':
     resolution: {integrity: sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA==}
 
   '@fontsource-variable/instrument-sans@6.0.0':
     resolution: {integrity: sha512-UJWJYFz3JCywONO20dGkJZKIUUgQqQ0RmjMrI57pbz+YbujPUWU1bwyvLo+/mNy/e0Hi6H7qJwVdtkD0zrQn2A==}
-
-  '@fontsource-variable/newsreader@6.0.2':
-    resolution: {integrity: sha512-J/tEijqr59CT1pYd9BJm9T4//7VwRXf9xJWiJGX+6UNB4NFwPFhygn+LNa39tUslAWvBQKbL4AELk/3fY1NL5w==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1273,11 +1273,11 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.12':
     optional: true
 
+  '@fontsource-variable/anybody@6.0.1': {}
+
   '@fontsource-variable/gabarito@6.0.0': {}
 
   '@fontsource-variable/instrument-sans@6.0.0': {}
-
-  '@fontsource-variable/newsreader@6.0.2': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

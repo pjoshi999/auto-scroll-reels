@@ -13,261 +13,244 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://autoscrollreels.vercel.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#d3d1d0" />
+    <meta name="theme-color" content="#d6d4d3" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }</style>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <div class="lids" aria-hidden="true"><i></i><i></i></div>
+    <noscript><style>.lids, .dock { display: none }</style></noscript>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <div class="wrap">
-        <a class="name" href="/">Auto Scroll Reels</a>
-        <nav aria-label="Main">
-          <a href="#controls">Controls</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#questions">Questions</a>
-          <a href="https://github.com/pjoshi999/auto-scroll-reels">GitHub</a>
-        </nav>
-        <a class="btn btn--dark btn--small" href="#install">Install</a>
-      </div>
+    <header class="bar">
+      <a class="name" href="/">Auto Scroll Reels</a>
+      <nav aria-label="Main">
+        <a href="#controls">Controls</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#questions">Questions</a>
+        <a href="https://github.com/pjoshi999/auto-scroll-reels">GitHub</a>
+      </nav>
     </header>
 
-    <svg class="parts" aria-hidden="true" width="0" height="0">
-      <symbol id="body" viewBox="40 320 320 180">
-        <path d="M40 500c8-92 70-124 160-124s152 32 160 124z" fill="#4a4647"/>
-        <path d="M164 330h72v66q-36 32-72 0z" fill="#a19b99"/>
-      </symbol>
-      <symbol id="head" viewBox="84 56 232 316">
-        <ellipse cx="200" cy="228" rx="104" ry="132" fill="#c9c4c2"/>
-        <path d="M92 224C80 110 132 66 204 66s124 48 104 158c-10-52-34-78-70-90-46 20-100 14-122 24-14 12-20 34-24 66z" fill="#211e1f"/>
-        <path d="M200 232v44q-2 12-16 12" fill="none" stroke="#8d8785" stroke-width="5" stroke-linecap="round"/>
-        <path d="M168 318q32 18 64 0" fill="none" stroke="#6d6665" stroke-width="6" stroke-linecap="round"/>
-        <path d="M132 192q22-12 44 0M224 192q22-12 44 0" fill="none" stroke="#211e1f" stroke-width="7" stroke-linecap="round"/>
-      </symbol>
-    </svg>
-
     <main id="main">
-      <section class="hero">
-        <div class="wrap">
-          <div class="pitch">
-            <h1>Scroll Instagram Reels without your <em>hands</em></h1>
-            <div class="words">
-              <p class="intro">
-                Auto Scroll Reels is a free Chrome extension. Look up, tip your head or say “next”, and the next reel
-                plays. All it needs is the webcam in your laptop.
+      <section class="scene look">
+        <span class="anchor" id="controls"></span>
+        <div class="back">
+          <div class="sheet">
+            <div class="word" aria-hidden="true">L<i class="eye"></i><i class="eye"></i>K UP</div>
+            <div class="pitch">
+              <h1>Scroll Instagram Reels without your hands</h1>
+              <p>
+                Auto Scroll Reels is a free Chrome extension. Look up, tip your head or say “next”, and the
+                next reel plays. All it needs is the webcam in your laptop.
               </p>
-              <p id="demo-status" class="status" role="status"></p>
-            </div>
-            <div class="buttons">
               <a class="btn btn--red" href="#install">Install it free</a>
-              <button class="btn" type="button" id="demo-voice" hidden>Add my voice</button>
-              <button class="btn" type="button" id="try">Try it with my camera</button>
             </div>
           </div>
-
-          <div class="stage">
-            <div class="arch">
-              <section id="feed" aria-label="Sample reels"></section>
-              <button type="button" id="demo-pause" class="pause">Pause</button>
-            </div>
-            <div id="demo-eyes"></div>
+          <div class="nothing word" aria-hidden="true">DO NOTHING</div>
+        </div>
+        <div class="front">
+          <p class="fly">No mouse</p>
+          <p class="fly">No trackpad</p>
+          <p class="fly">No hands</p>
+          <div class="note">
+            <h2>Do nothing</h2>
+            <p>When a reel ends, the next one comes by itself.</p>
           </div>
         </div>
       </section>
 
-      <section id="controls">
-        <div class="wrap">
-          <div class="head">
-            <h2>Pick how you scroll</h2>
-            <p class="lead">Up is next, down is back. Use one way or all of them.</p>
-            <button class="btn btn--small" type="button" id="previews-pause">Pause previews</button>
+      <section class="scene wall">
+        <div class="back" aria-hidden="true">
+          <div class="word"><i class="eye"></i><i class="eye"></i><i class="eye"></i><i class="eye"></i></div>
+        </div>
+        <div class="front">
+          <div class="note">
+            <h2>Move your eyes</h2>
+            <p>Look above the screen for next, or down at the keyboard to go back.</p>
           </div>
-          <ul class="cards">
-            <li data-card="auto">
-              <div class="view" aria-hidden="true"><div class="mini"></div><i class="bar"></i></div>
-              <h3>Do nothing</h3>
-              <p>When a reel ends, the next one comes by itself.</p>
-            </li>
-            <li data-card="eyes">
-              <div class="view" aria-hidden="true"><span data-eyes="eyes"></span><div class="mini"></div></div>
-              <h3>Move your eyes</h3>
-              <p>Look above the screen for next, or down at the keyboard to go back.</p>
-            </li>
-            <li data-card="head">
-              <div class="view" aria-hidden="true"><div class="bust">
-                  <svg aria-hidden="true" viewBox="40 320 320 180"><use href="#body" x="40" y="320" width="320" height="180"/></svg>
-                  <div class="face">
-                    <svg aria-hidden="true" viewBox="84 56 232 316"><use href="#head" x="84" y="56" width="232" height="316"/></svg>
-                    <span data-eyes="head"></span>
-                  </div>
-                </div><div class="mini"></div></div>
-              <h3>Tip your head</h3>
-              <p>Up and back for the next reel. Down and back for the one before.</p>
-            </li>
-            <li data-card="voice">
-              <div class="view" aria-hidden="true"><div class="voice"><b class="say">next</b><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="mini"></div></div>
-              <h3>Say it</h3>
-              <p>“Next”, “back”, “pause”, “mute”. Only a command said on its own counts.</p>
-            </li>
-            <li data-card="like">
-              <div class="view" aria-hidden="true"><div class="voice"><b class="say">like</b><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="mini"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.5 3.8 12.6a5.2 5.2 0 0 1 0-7.4 5.2 5.2 0 0 1 7.4 0l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.4z"/></svg>
-                  <svg class="again" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 2.5 20.5 6 17 9.500M3.500 11V9a3 3 0 0 1 3-3h14M7 21.500 3.500 18 7 14.500M20.500 13v2a3 3 0 0 1-3 3h-14"/></svg></div></div>
-              <h3>Like and share by voice</h3>
-              <p>Off at first. Reposts, comments and sends wait until you say “confirm”.</p>
-            </li>
-            <li data-card="switches">
-              <div class="view" aria-hidden="true"><div class="switches"><span>Auto-scroll<i></i></span><span>Eyes<i></i></span><span>Head<i></i></span><span>Voice<i></i></span></div></div>
-              <h3>Switch any of it off</h3>
-              <p>Each way has its own switch. Alt+Shift+R turns everything on or off.</p>
-            </li>
-          </ul>
         </div>
       </section>
 
-      <section id="commands">
-        <div class="wrap split">
-          <div class="head">
-            <h2>Every command</h2>
-            <p class="lead">
-              Blinks, glances at the caption and slowly sinking into the sofa are ignored.
-            </p>
+      <section class="scene nod">
+        <div class="back" aria-hidden="true"><div class="word">NOD</div></div>
+        <div class="front">
+          <div class="note">
+            <h2>Tip your head</h2>
+            <p>Up and back for the next reel. Down and back for the one before.</p>
           </div>
-          <table>
-            <thead>
-              <tr><td></td><th scope="col">Eyes</th><th scope="col">Head</th><th scope="col">Voice</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Next reel</th><td>Look up</td><td>Tip up</td><td>“next” or “skip”</td></tr>
-              <tr><th scope="row">Previous reel</th><td>Look down</td><td>Tip down</td><td>“back” or “previous”</td></tr>
-              <tr><th scope="row">Stop and start</th><td></td><td></td><td>“pause” and “play”</td></tr>
-              <tr><th scope="row">Sound</th><td></td><td></td><td>“mute” and “unmute”</td></tr>
-              <tr><th scope="row">Like</th><td></td><td></td><td>“like” and “unlike”</td></tr>
-              <tr><th scope="row">Repost, comment, send</th><td></td><td></td><td>“repost”, “comment” or “share”, then “confirm”</td></tr>
-            </tbody>
-          </table>
         </div>
       </section>
 
-      <section id="privacy" class="dark">
-        <div class="story" data-step="1">
-          <div class="wrap">
-            <div>
-              <h2>Your camera picture goes <em>nowhere</em></h2>
-              <ol class="steps">
-                <li><b>Your webcam sees your face.</b> Only while Instagram Reels is on screen.</li>
-                <li><b>Your computer works out three numbers.</b> Where your eyes point, how your head is tilted and how closed your eyes are.</li>
-                <li><b>The picture is dropped.</b> Nothing is saved or sent. Chrome does not let the extension connect to any server.</li>
-              </ol>
-            </div>
-            <div class="frame" aria-hidden="true">
-              <svg class="person" aria-hidden="true" viewBox="0 0 400 500">
-                <use href="#body" x="40" y="320" width="320" height="180"/>
-                <use href="#head" x="84" y="56" width="232" height="316"/>
-              </svg>
-              <span data-eyes="person"></span>
-              <svg class="mesh" aria-hidden="true" viewBox="0 0 400 500"></svg>
-              <dl class="numbers">
-                <div><dt>Eyes up</dt><dd>0.42</dd></div>
-                <div><dt>Head</dt><dd>1.8°</dd></div>
-                <div><dt>Closed</dt><dd>0.06</dd></div>
-              </dl>
-              <b class="result">Next reel</b>
-            </div>
+      <section class="scene say">
+        <div class="back" aria-hidden="true"><div class="word">NEXT</div></div>
+        <div class="front">
+          <div class="note">
+            <h2>Say it</h2>
+            <p>“Next”, “back”, “pause”, “mute”. Only a command said on its own counts.</p>
           </div>
-        </div>
-        <div class="wrap facts">
-          <p>
-            <b>Voice is off until you turn it on.</b> Chrome does the listening and may send the sound to
-            Google. If your Chrome can do it on the computer, setup offers that.
-          </p>
-          <p>
-            <b>You can always see it.</b> A label on the page shows when the camera is on, with a button to
-            turn it off.
-          </p>
-          <p>
-            <b>No account and no tracking,</b> on this site either. Read the <a href="/privacy">privacy page</a>
-            or the <a href="https://github.com/pjoshi999/auto-scroll-reels">code</a>.
-          </p>
         </div>
       </section>
 
-      <section id="install">
-        <div class="wrap">
-          <div class="panel">
-            <div>
-              <h2>Install it in about a minute</h2>
-              <p class="lead">
-                Auto Scroll Reels is not in the Chrome Web Store yet, so Chrome needs to be told to accept it.
-                You need Chrome 135 or newer on a computer.
-              </p>
-              <a class="btn btn--light" href="https://github.com/pjoshi999/auto-scroll-reels/releases/latest/download/auto-scroll-reels-chrome.zip">Download the zip</a>
-            </div>
-            <ol class="numbered">
-              <li><b>Unzip the download.</b> Keep the folder somewhere it can stay.</li>
-              <li><b>Open <code>chrome://extensions</code></b> and turn on Developer mode, top right.</li>
-              <li><b>Press “Load unpacked”</b> and pick the folder you unzipped.</li>
-              <li><b>Allow the camera</b> on the page that opens, and tune it to your eyes.</li>
-              <li><b>Open Instagram Reels</b> and lean back.</li>
+      <section class="scene like">
+        <div class="back" aria-hidden="true"><div class="word">LIKE</div></div>
+        <div class="front">
+          <div class="note">
+            <h2>Like and share by voice</h2>
+            <p>Off at first. Reposts, comments and sends wait until you say “confirm”.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="commands">
+        <h2>Every command</h2>
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">Eyes</th><th scope="col">Head</th><th scope="col">Voice</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Next reel</th><td data-by="Eyes">Look up</td><td data-by="Head">Tip up</td><td data-by="Voice">“next” or “skip”</td></tr>
+            <tr><th scope="row">Previous reel</th><td data-by="Eyes">Look down</td><td data-by="Head">Tip down</td><td data-by="Voice">“back” or “previous”</td></tr>
+            <tr><th scope="row">Stop and start</th><td data-by="Eyes"></td><td data-by="Head"></td><td data-by="Voice">“pause” and “play”</td></tr>
+            <tr><th scope="row">Sound</th><td data-by="Eyes"></td><td data-by="Head"></td><td data-by="Voice">“mute” and “unmute”</td></tr>
+            <tr><th scope="row">Like</th><td data-by="Eyes"></td><td data-by="Head"></td><td data-by="Voice">“like” and “unlike”</td></tr>
+            <tr><th scope="row">Repost, comment, send</th><td data-by="Eyes"></td><td data-by="Head"></td><td data-by="Voice">“repost”, “comment” or “share”, then “confirm”</td></tr>
+          </tbody>
+        </table>
+        <p>Blinks, glances at the caption and slowly sinking into the sofa are ignored.</p>
+      </section>
+
+      <section class="scene nowhere">
+        <span class="anchor" id="privacy"></span>
+        <div class="back" aria-hidden="true">
+          <div class="word">NOWHERE</div>
+          <div class="word word--lit"></div>
+        </div>
+        <div class="front">
+          <div class="finder" aria-hidden="true"></div>
+          <div class="scan" aria-hidden="true"></div>
+          <div class="labels" aria-hidden="true"><span>Eyes up</span><span>Head</span><span>Closed</span></div>
+          <div class="text">
+            <h2>Your camera picture goes nowhere</h2>
+            <ol class="steps">
+              <li><b>Your webcam sees your face.</b> Only while Instagram Reels is on screen.</li>
+              <li><b>Your computer works out three numbers.</b> Where your eyes point, how your head is tilted and how closed your eyes are.</li>
+              <li><b>The picture is dropped.</b> Nothing is saved or sent. Chrome does not let the extension connect to any server.</li>
             </ol>
           </div>
         </div>
       </section>
 
-      <section id="questions">
-        <div class="wrap split">
-          <div>
-            <h2>What it can and can’t do</h2>
-            <a class="btn btn--red" href="#install">Install it free</a>
+      <section class="facts">
+        <p>
+          <b>Voice is off until you turn it on.</b> Chrome does the listening and may send the sound to
+          Google. If your Chrome can do it on the computer, setup offers that.
+        </p>
+        <p>
+          <b>You can always see it.</b> A label on the page shows when the camera is on, with a button to
+          turn it off.
+        </p>
+        <p>
+          <b>No account and no tracking,</b> on this site either. Read the <a href="/privacy">privacy page</a>
+          or the <a href="https://github.com/pjoshi999/auto-scroll-reels">code</a>.
+        </p>
+      </section>
+
+      <section class="scene install">
+        <span class="anchor" id="install"></span>
+        <div class="front">
+          <div class="panel">
+            <h2>Install it in about a minute</h2>
+            <p>
+              Auto Scroll Reels is not in the Chrome Web Store yet, so Chrome needs to be told to accept it.
+              You need Chrome 135 or newer on a computer.
+            </p>
+            <a class="btn btn--red" href="https://github.com/pjoshi999/auto-scroll-reels/releases/latest/download/auto-scroll-reels-chrome.zip">Download the zip</a>
           </div>
-          <div class="faq">
-            <details open>
-              <summary>Does it work in the dark?</summary>
-              <p>Your eyes and head need some light on your face. In a dark room, use your voice.</p>
-            </details>
-            <details>
-              <summary>Does it work with glasses?</summary>
-              <p>Thick frames or glare can hide your eyes. Your head still works.</p>
-            </details>
-            <details>
-              <summary>Will the reel’s own sound set it off?</summary>
-              <p>
-                A reel that says “you won’t believe what happened next” is ignored, because only a command
-                said on its own counts.
-              </p>
-            </details>
-            <details>
-              <summary>Which languages does it understand?</summary>
-              <p>
-                Voice commands are in English for now. Like, repost, comment and send also need Instagram in
-                English.
-              </p>
-            </details>
-            <details>
-              <summary>Does it work on my phone?</summary>
-              <p>No. It works in Chrome on a computer, and phones don’t run Chrome extensions.</p>
-            </details>
-            <details>
-              <summary>What if Instagram changes its page?</summary>
-              <p>Scrolling can break until Auto Scroll Reels is updated.</p>
-            </details>
-          </div>
-          <div id="end-eyes"></div>
+          <ol class="deck">
+            <li><b>Unzip the download.</b> Keep the folder somewhere it can stay.</li>
+            <li><b>Open <code>chrome://<wbr />extensions</code></b> and turn on Developer mode, top right.</li>
+            <li><b>Press “Load unpacked”</b> and pick the folder you unzipped.</li>
+            <li><b>Allow the camera</b> on the page that opens, and tune it to your eyes.</li>
+            <li><b>Open Instagram Reels</b> and lean back.</li>
+          </ol>
         </div>
+      </section>
+
+      <section class="chat" id="questions">
+        <h2>What it can and can’t do</h2>
+        <dl>
+          <div>
+            <dt>Does it work in the dark?</dt>
+            <dd>Your eyes and head need some light on your face. In a dark room, use your voice.</dd>
+          </div>
+          <div>
+            <dt>Does it work with glasses?</dt>
+            <dd>Thick frames or glare can hide your eyes. Your head still works.</dd>
+          </div>
+          <div>
+            <dt>Will the reel’s own sound set it off?</dt>
+            <dd>
+              A reel that says “you won’t believe what happened next” is ignored, because only a command
+              said on its own counts.
+            </dd>
+          </div>
+          <div>
+            <dt>Which languages does it understand?</dt>
+            <dd>
+              Voice commands are in English for now. Like, repost, comment and send also need Instagram in
+              English.
+            </dd>
+          </div>
+          <div>
+            <dt>Does it work on my phone?</dt>
+            <dd>No. It works in Chrome on a computer, and phones don’t run Chrome extensions.</dd>
+          </div>
+          <div>
+            <dt>What if Instagram changes its page?</dt>
+            <dd>Scrolling can break until Auto Scroll Reels is updated.</dd>
+          </div>
+          <div>
+            <dt>Can I switch parts of it off?</dt>
+            <dd>Each way has its own switch. Alt+Shift+R turns everything on or off.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="hands">
+        <div class="word" aria-hidden="true">HANDS<br /><i class="eye"></i>FF</div>
+        <a class="btn btn--dark" href="#install">Install it free</a>
       </section>
     </main>
 
     <footer class="bottom">
-      <div class="wrap">
-        <p>
-          Open source under the MIT licence. Auto Scroll Reels is not made by, or connected to, Instagram or
-          Meta.
-        </p>
-        <nav aria-label="Footer">
-          <a href="https://github.com/pjoshi999/auto-scroll-reels">Code on GitHub</a>
-          <a href="https://github.com/pjoshi999/auto-scroll-reels/issues/new/choose">Report a problem</a>
-          <a href="/privacy">Privacy</a>
-        </nav>
-      </div>
+      <p>
+        Open source under the MIT licence. Auto Scroll Reels is not made by, or connected to, Instagram or
+        Meta.
+      </p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/pjoshi999/auto-scroll-reels">Code on GitHub</a>
+        <a href="https://github.com/pjoshi999/auto-scroll-reels/issues/new/choose">Report a problem</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
     </footer>
+
+    <fieldset class="dock" aria-label="Demo">
+      <p id="demo-status" role="status"></p>
+      <button type="button" id="try">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1.500 12S5 4.500 12 4.500 22.500 12 22.500 12 19 19.500 12 19.500 1.500 12 1.500 12z"/><circle cx="12" cy="12" r="3.600"/></svg>
+        <span id="try-off"><span class="long">Try it with </span>my camera</span>
+        <span id="try-on" hidden>Turn my camera off</span>
+      </button>
+      <button type="button" id="demo-voice" hidden>Add my voice</button>
+      <button type="button" id="auto" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 7 6 7-6M5 13l7 6 7-6"/></svg>
+        <span>Auto-scroll</span>
+      </button>
+      <button type="button" id="still" aria-label="Pause animations">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="stop" d="M8 4.500v15M16 4.500v15"/><path class="go" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <a class="btn btn--red" href="#install">Install</a>
+    </fieldset>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

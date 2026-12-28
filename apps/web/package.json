@@ -13,7 +13,7 @@
   "dependencies": {
     "@auto-scroll-reels/core": "workspace:*",
     "@auto-scroll-reels/ui": "workspace:*",
-    "@fontsource-variable/newsreader": "^6.0.2"
+    "@fontsource-variable/anybody": "^6.0.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
