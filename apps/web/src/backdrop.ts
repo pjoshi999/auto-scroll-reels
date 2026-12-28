@@ -99,7 +99,8 @@ export function createBackdrop(hero: HTMLElement, arch: HTMLElement): Backdrop {
     paint();
   };
   const paint = () => {
-    for (let i = 0; i < 3; i++) now[i]! += (goal[i]! - now[i]!) * (slow || calm.matches ? 1 : 0.12);
+    for (let i = 0; i < 3; i++)
+      now[i]! += (goal[i]! - now[i]!) * (held || slow || calm.matches ? 1 : 0.12);
     picture.set('uTint', now[0]!, now[1]!, now[2]!);
     picture.set('uTime', calm.matches ? 4 : performance.now() / 1000);
     picture.draw();
