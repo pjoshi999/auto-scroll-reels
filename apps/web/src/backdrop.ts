@@ -57,7 +57,8 @@ void main(){
     c+=vec3(.75,.72,.71)*pow(max(0.,o+.5),7.)*.30*(1.-k);
     c*=.72+.28*smoothstep(0.,5.,D);
   }
-  c+=(hash(p)-.5)*.018;
+  // Fine grain, so the soft light shows no bands
+  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;
   gl_FragColor=vec4(c,1.);
 }`;
 
