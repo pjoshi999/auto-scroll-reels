@@ -1,4 +1,4 @@
-import { Engine } from '@reelax/core';
+import { Engine } from '@instascroller/core';
 import { faceAssets } from '../../lib/assets';
 import type { Message } from '../../lib/messages';
 

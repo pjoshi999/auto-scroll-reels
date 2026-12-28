@@ -10,18 +10,18 @@ const mediapipe = dirname(
 
 export default defineConfig({
   manifest: {
-    name: 'Reelax: hands-free scroller',
-    short_name: 'Reelax',
+    name: 'Instascroller: hands-free auto scroll for Instagram Reels',
+    short_name: 'Instascroller',
     description:
-      'Look up, tip your head or say “next” to scroll Instagram Reels. The camera picture never leaves your computer.',
+      'Auto scroll Instagram Reels, or move with your eyes, head or voice. The camera picture never leaves your computer.',
     minimum_chrome_version: '135',
     permissions: ['offscreen', 'storage', 'scripting'],
     host_permissions: ['https://www.instagram.com/*'],
-    action: { default_title: 'Reelax' },
+    action: { default_title: 'Instascroller' },
     commands: {
       toggle: {
         suggested_key: { default: 'Alt+Shift+R' },
-        description: 'Turn Reelax on or off',
+        description: 'Turn Instascroller on or off',
       },
     },
     content_security_policy: {
@@ -32,7 +32,7 @@ export default defineConfig({
   },
   // The policy above refuses files written into the page as data: addresses.
   vite: () => ({ build: { assetsInlineLimit: 0 } }),
-  zip: { artifactTemplate: 'reelax-{{browser}}.zip' },
+  zip: { artifactTemplate: 'instascroller-{{browser}}.zip' },
   hooks: {
     'build:publicAssets': (_, files) => {
       files.push(

@@ -1,13 +1,13 @@
 # Chrome Web Store listing
 
 What goes in each field of the [developer dashboard](https://chrome.google.com/webstore/devconsole).
-Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi999/reelax/releases/latest).
+Upload `instascroller-chrome.zip` from the [latest release](https://github.com/pjoshi999/instascroller/releases/latest).
 
 ## Store listing
 
 **Description**
 
-> Scroll Instagram Reels on your computer without touching anything.
+> Instascroller is an auto scroller for Instagram Reels on your computer. It works hands-free, with your eyes, your head or your voice.
 >
 > Look up and the next reel plays. Look down to go back. Or tip your head. Or say "next". When a reel ends, the next one comes by itself.
 >
@@ -16,7 +16,7 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 > • Eyes: look up for the next reel, down for the previous one
 > • Head: tip it up for next, down for previous
 > • Voice: "next", "back", "pause", "play", "mute", "unmute"
-> • Like and share by voice (off at first): "like", "repost", "comment", "share". Reelax asks before it reposts, comments or sends
+> • Like and share by voice (off at first): "like", "repost", "comment", "share". Instascroller asks before it reposts, comments or sends
 > Each has its own switch. Alt+Shift+R turns everything on or off.
 >
 > YOUR CAMERA STAYS YOURS
@@ -28,9 +28,9 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 > GOOD TO KNOW
 > • You need a webcam and some light on your face.
 > • Voice commands are in English.
-> • Setup takes a minute and tunes Reelax to your own eyes.
+> • Setup takes a minute and tunes Instascroller to your own eyes.
 >
-> Reelax is free and open source: https://github.com/pjoshi999/reelax
+> Instascroller is free and open source: https://github.com/pjoshi999/instascroller
 > It is an independent project, not made by or connected to Instagram or Meta.
 
 | Field            | Value                                                                                 |
@@ -40,8 +40,8 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
 | Store icon       | `apps/extension/public/icon/128.png`                                                  |
 | Screenshots      | `store/1-controls.png`, `store/2-label.png`, `store/3-setup.png`, `store/4-popup.png` |
 | Small promo tile | `store/promo-440x280.png`                                                             |
-| Homepage         | https://reelax-beta.vercel.app                                                        |
-| Support          | https://github.com/pjoshi999/reelax/issues                                            |
+| Homepage         | https://instascroller.vercel.app                                                      |
+| Support          | https://github.com/pjoshi999/instascroller/issues                                     |
 
 ## Privacy practices
 
@@ -69,7 +69,7 @@ Upload `reelax-chrome.zip` from the [latest release](https://github.com/pjoshi99
   stored or sent anywhere but Instagram.
 - Certify all three statements: no sale of data, no use outside the single purpose, no use for credit decisions.
 
-**Privacy policy:** https://reelax-beta.vercel.app/privacy
+**Privacy policy:** https://instascroller.vercel.app/privacy
 
 ## Test instructions
 

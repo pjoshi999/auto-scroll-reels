@@ -26,10 +26,10 @@ importers:
 
   apps/extension:
     dependencies:
-      '@reelax/core':
+      '@instascroller/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@reelax/ui':
+      '@instascroller/ui':
         specifier: workspace:*
         version: link:../../packages/ui
     devDependencies:
@@ -48,10 +48,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@reelax/core':
+      '@instascroller/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@reelax/ui':
+      '@instascroller/ui':
         specifier: workspace:*
         version: link:../../packages/ui
     devDependencies:

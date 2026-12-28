@@ -1,4 +1,4 @@
-import type { FaceAssets } from '@reelax/core';
+import type { FaceAssets } from '@instascroller/core';
 
 const file = (name: string) =>
   chrome.runtime.getURL(`mediapipe/${name}` as Parameters<typeof chrome.runtime.getURL>[0]);

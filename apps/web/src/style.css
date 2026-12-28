@@ -1,4 +1,4 @@
-@import "@reelax/ui/tokens.css";
+@import "@instascroller/ui/tokens.css";
 
 html {
   scroll-behavior: smooth;

@@ -1,4 +1,4 @@
-import type { Action } from '@reelax/core';
+import type { Action } from '@instascroller/core';
 
 /** instagram.com/reels/ and the address of each reel in that feed. */
 export function isReelsUrl(url: string | undefined): boolean {

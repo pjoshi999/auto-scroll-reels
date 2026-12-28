@@ -1,4 +1,4 @@
-import type { SocialKind, SocialStep } from '@reelax/core';
+import type { SocialKind, SocialStep } from '@instascroller/core';
 import { currentVideo } from './reels';
 
 export interface Choice {
@@ -17,7 +17,7 @@ interface Flow {
   what: SocialKind;
   path: string;
   video: HTMLVideoElement;
-  /** Whether Reelax stopped the reel and owes it a restart. */
+  /** Whether Instascroller stopped the reel and owes it a restart. */
   resume: boolean;
   /** True once everything is in place and only the last word is missing. */
   ready: boolean;
@@ -163,7 +163,7 @@ export class Social {
     this.queue = this.queue
       .then(() => this.run(step))
       .catch((error) => {
-        console.error('Reelax could not finish', error);
+        console.error('Instascroller could not finish', error);
         return this.end('Something went wrong. Nothing more was pressed');
       });
     return this.queue;
@@ -305,7 +305,7 @@ export class Social {
     this.ui.number([]);
     tile.click();
     if (!(await until(() => textButton(shareWindow(), 'Send'), 3000))) {
-      return this.end('Reelax found no send button. Check the share window yourself', false);
+      return this.end('Instascroller found no send button. Check the share window yourself', false);
     }
     flow.ready = true;
     this.prompt(`Send it to ${flow.person}? Say “confirm” or “cancel”`, 'Confirm');
@@ -323,7 +323,7 @@ export class Social {
     const box = commentBox();
     const button = textButton(box?.closest<HTMLElement>('[role="dialog"]'), 'Post');
     if (textIn(box) !== flow.draft) return this.end('The comment changed, so it was not posted');
-    if (!button) return this.end('Reelax found no post button. Nothing was posted');
+    if (!button) return this.end('Instascroller found no post button. Nothing was posted');
     button.click();
     const gone = await until(() => commentBox() && !textIn(commentBox()), 6000);
     if (gone) return this.end('Comment posted');
@@ -342,7 +342,7 @@ export class Social {
   private async cancel(flow: Flow): Promise<void> {
     if (flow.what === 'comment') {
       const box = commentBox();
-      // Instagram keeps drafts. Remove Reelax's own, never one the person changed.
+      // Instagram keeps drafts. Remove Instascroller's own, never one the person changed.
       if (box && flow.draft && textIn(box) === flow.draft) await empty(box);
     }
     this.end('Cancelled');

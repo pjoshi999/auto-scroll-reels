@@ -1,4 +1,4 @@
-import type { Action, EngineStatus, Settings, SocialStep, Source } from '@reelax/core';
+import type { Action, EngineStatus, Settings, SocialStep, Source } from '@instascroller/core';
 
 /** Everything the parts of the extension say to each other. */
 export type Message =

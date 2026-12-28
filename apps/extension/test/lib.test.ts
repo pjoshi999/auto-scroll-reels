@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS } from '@reelax/core';
+import { DEFAULT_SETTINGS } from '@instascroller/core';
 import { describe, expect, it } from 'vitest';
 import { IDLE } from '../lib/messages';
 import { isReelsUrl } from '../lib/reels';

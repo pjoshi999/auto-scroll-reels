@@ -1,4 +1,4 @@
-import type { Action, EngineStatus, Settings, Source } from '@reelax/core';
+import type { Action, EngineStatus, Settings, Source } from '@instascroller/core';
 
 const ACTIONS: Record<Action, string> = {
   next: 'Next reel',
@@ -21,14 +21,14 @@ export interface StatusLine {
   setup?: true;
 }
 
-/** One line that says what Reelax is doing, worst news first. */
+/** One line that says what Instascroller is doing, worst news first. */
 export function describeStatus(
   settings: Settings,
   status: EngineStatus,
   /** Whether Reels is on screen, so everything is about to start. */
   onReels = false,
 ): StatusLine {
-  if (!settings.enabled) return { text: 'Reelax is off', tone: 'off' };
+  if (!settings.enabled) return { text: 'Instascroller is off', tone: 'off' };
   const { camera, voice, face } = status;
   const usesCamera = settings.eyes || settings.head;
   if (!usesCamera && !settings.voice) {

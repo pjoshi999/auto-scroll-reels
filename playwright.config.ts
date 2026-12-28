@@ -10,7 +10,8 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   use: { baseURL: 'http://localhost:4173' },
   webServer: {
-    command: 'pnpm --filter @reelax/web build && pnpm --filter @reelax/web preview --port 4173',
+    command:
+      'pnpm --filter @instascroller/web build && pnpm --filter @instascroller/web preview --port 4173',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
   },
