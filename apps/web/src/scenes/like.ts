@@ -8,8 +8,8 @@ const HOLD = 3.1;
 /** The scene before turns the screen pale from the middle, and is done by now. */
 const SHOWN = 0.86;
 /** When each letter falls: the ones in the middle first, onto the first pale stripes. */
-const FALLS = [0.56, 0.42, 0.48, 0.62] as const;
-const LANDED = 1.1;
+const FALLS = [0.48, 0.34, 0.4, 0.54] as const;
+const LANDED = 1;
 
 interface Ball {
   x: number;

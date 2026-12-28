@@ -731,17 +731,21 @@ td:last-child {
   opacity: 0;
   transform: translateY(50px);
   transition:
-    opacity 0.35s,
-    transform 0.6s var(--glide);
+    opacity 0.14s,
+    transform 0.14s ease-in;
 }
 
 .show .steps .past {
   transform: translateY(-50px);
 }
 
+/* The old text is gone before the new one comes. */
 .show .steps .now {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 0.3s 0.14s,
+    transform 0.6s 0.14s var(--glide);
 }
 
 .finder,

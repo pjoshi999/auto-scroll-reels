@@ -10,7 +10,7 @@ export const WORDS = ['NEXT', 'BACK', 'PAUSE', 'MUTE'];
 const HOLD = 6;
 /** When each word comes, in screens of scrolling, and when the last one has gone quiet. */
 const COMES = [0.35, 1.75, 2.75, 3.75, 4.75] as const;
-const FLOOD = [5, 5.85] as const;
+const FLOOD = [4.84, 5.65] as const;
 
 const PALE: Rgb = [0.922, 0.863, 0.847];
 const GREY: Rgb = [0.56, 0.54, 0.54];
@@ -61,7 +61,7 @@ export function startSay(section: HTMLElement, tiles: Tiles, voice: Voice): void
         height: box.height * small,
         y: box.y + (i ? (1 - come) * side * height * 0.9 : 0) + (i === 3 ? 0 : go * after * height),
       };
-      const mute = i === 3 ? ease(at, from + 0.4, from + 0.72) : 0;
+      const mute = i === 3 ? ease(at, from + 0.62, from + 0.92) : 0;
       const loud =
         (0.34 + 0.24 * Math.sin(clock * 3.1) ** 2 + frame.speed * 0.05) * (1 - mute) * small;
       const tall = i === 3 ? mix(1, 0.012, mute) * (1 - go) + 0.012 * go : 1;

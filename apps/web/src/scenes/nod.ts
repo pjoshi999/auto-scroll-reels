@@ -9,8 +9,9 @@ import { fill, HOLE, Row } from '../show/type';
 /** NOD: a face is the O. When it tips its head the letters roll on, then it swallows the page. */
 
 const HOLD = 4.4;
-/** When things happen, in screens of scrolling. */
-const ENTER = [0.8, 1.45] as const;
+/** When things happen, in screens of scrolling. The face rises while the last eyes of the wall shut. */
+const FACE = [0.26, 1.05] as const;
+const LETTERS = [0.59, 1.25] as const;
 const TIP_UP = [1.65, 2.05] as const;
 const TIP_DOWN = [2.3, 2.7] as const;
 const MOUTH = [2.95, 3.35] as const;
@@ -66,14 +67,14 @@ export function startNod(section: HTMLElement, eyes: Eyes, tiles: Tiles, mask: M
 
   stage.pin(section, { hold: HOLD, stops: [1.5], over: true }, ({ at }, frame) => {
     const { width, height, dt, time, near, you } = frame;
-    const shown = at >= 0.76;
+    const shown = at >= LETTERS[0];
     const fly = part(at, ...FLY);
     const inside = fly >= 1;
     back.style.visibility = shown && at < HOLD ? 'visible' : 'hidden';
     back.classList.toggle('dark', inside);
-    note.style.opacity = String(ease(at, 1.15, 1.45) * (1 - ease(at, MOUTH[0], MOUTH[1])));
-    note.inert = at < 1.2 || at > MOUTH[1];
-    if (!shown) return undefined;
+    note.style.opacity = String(ease(at, 1, 1.3) * (1 - ease(at, MOUTH[0], MOUTH[1])));
+    note.inert = at < 1.1 || at > MOUTH[1];
+    if (at < FACE[0]) return undefined;
 
     /* The letters roll like reels do. */
     const tip = ease(at, ...TIP_UP) * (1 - ease(at, TIP_UP[1] + 0.05, TIP_DOWN[0] + 0.1));
@@ -86,8 +87,10 @@ export function startNod(section: HTMLElement, eyes: Eyes, tiles: Tiles, mask: M
     const middle = { x: width / 2, y: seat.y };
     rows.forEach((row, i) => {
       row.letters.forEach((letter, j) => {
-        const landed = spring(part(at, ENTER[0] + j * 0.08, ENTER[1] + j * 0.08));
-        letter.dy = (i - rolled) * height * 1.05 + (landed - 1) * height * (j % 2 ? -1 : 1);
+        const landed = spring(part(at, LETTERS[0] + j * 0.08, LETTERS[1] + j * 0.08));
+        // The red row waits below the screen until the head is tipped.
+        const fall = i ? 0 : (landed - 1) * height * (j % 2 ? -1 : 1);
+        letter.dy = (i - rolled) * height * 1.05 + fall;
         letter.tall = 1 + Math.min(0.35, Math.abs(speed) * 0.05);
       });
       if (at < FLY[0] + 0.6) row.lean(frame.x, frame.y, 45 * frame.near, height * 0.35);
@@ -111,7 +114,7 @@ export function startNod(section: HTMLElement, eyes: Eyes, tiles: Tiles, mask: M
     gaze.x = mix(gaze.x, you ? 0 : clamp(to.x * 1.1, -1, 1), quick);
     gaze.y = mix(gaze.y, you ? you.gaze : clamp(to.y * 1.2 - tip * 0.9 + down * 0.9, -1, 1), quick);
 
-    const landed = spring(part(at, ENTER[0], ENTER[1] + 0.1));
+    const landed = spring(part(at, ...FACE));
     const open = ease(at, ...MOUTH);
     const chatter = open * (1 - fly) * 0.06 * Math.sin(time * 22);
     const pose: MaskPose = {
@@ -169,6 +172,6 @@ export function startNod(section: HTMLElement, eyes: Eyes, tiles: Tiles, mask: M
         { words: 0, iris: 0.74 },
       );
     mask.draw(pose, { wire: 0.1 + 0.9 * Math.max(tip, down) });
-    return 'light';
+    return shown ? 'light' : undefined;
   });
 }

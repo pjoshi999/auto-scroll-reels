@@ -11,7 +11,8 @@ const HOLD = 4;
 const TILES = [0, 0.85] as const;
 const OPEN = [0.7, 1.35] as const;
 const UP = [2.1, 2.55] as const;
-const SHUT = [2.95, 3.75] as const;
+/** From the first row to the last. The next scene stands behind it by then. */
+const SHUT = [2.95, 3.6] as const;
 
 const SKIN: Rgb = [0.66, 0.02, 0];
 const GREY: Rgb = [0.52, 0.5, 0.5];
@@ -49,7 +50,7 @@ export function startWall(section: HTMLElement, eyes: Eyes, tiles: Tiles): void 
     const blocks: Tile[] = [];
     const poses: EyePose[] = [];
     const covered = at >= TILES[1];
-    back.style.visibility = covered && at < HOLD ? 'visible' : 'hidden';
+    back.style.visibility = covered && at < SHUT[1] ? 'visible' : 'hidden';
     note.style.opacity = String(ease(at, 0.85, 1.2) * (1 - ease(at, SHUT[0], SHUT[0] + 0.3)));
     note.inert = at < 1 || at > SHUT[0];
 
@@ -91,7 +92,7 @@ export function startWall(section: HTMLElement, eyes: Eyes, tiles: Tiles): void 
               colour: RED,
             });
         }
-        const down = cy / height;
+        const down = Math.min(1, cy / height);
         const shut = ease(at, SHUT[0] + down * 0.35, SHUT[0] + down * 0.35 + 0.28);
         if (shut > 0)
           blocks.push({
@@ -143,10 +144,10 @@ export function startWall(section: HTMLElement, eyes: Eyes, tiles: Tiles): void 
       }
     // The largest ones on top
     poses.sort((a, b) => a.rx - b.rx);
-    if (at < HOLD) {
+    if (at < SHUT[1]) {
       tiles.draw(blocks);
       eyes.draw(poses, time, { words: 0 });
     }
-    return covered ? (at > SHUT[1] ? 'light' : 'red') : undefined;
+    return covered ? (at > SHUT[1] - 0.1 ? 'light' : 'red') : undefined;
   });
 }
