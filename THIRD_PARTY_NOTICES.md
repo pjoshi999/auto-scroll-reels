@@ -2,13 +2,17 @@
 
 Auto Scroll Reels is MIT licensed. It ships with the work below, each under its own licence.
 
-| What                                                                                    | Where it comes from                                                   | Licence                   |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------- |
-| MediaPipe Tasks Vision 0.10.35 (JavaScript and WebAssembly)                             | https://github.com/google-ai-edge/mediapipe                           | Apache 2.0                |
-| MediaPipe Face Landmarker model (`face_landmarker.task`, float16, version 1), unchanged | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                |
-| The face mesh inside that model, as JSON without its eyes and mouth (website only)      | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                |
-| Instrument Sans typeface                                                                | https://github.com/Instrument/instrument-sans                         | SIL Open Font License 1.1 |
-| Anybody typeface                                                                        | https://github.com/Etcetera-Type-Co/Anybody                           | SIL Open Font License 1.1 |
+| What                                                                                    | Where it comes from                                                   | Licence                         |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------- |
+| MediaPipe Tasks Vision 0.10.35 (JavaScript and WebAssembly)                             | https://github.com/google-ai-edge/mediapipe                           | Apache 2.0                      |
+| MediaPipe Face Landmarker model (`face_landmarker.task`, float16, version 1), unchanged | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                      |
+| The face mesh inside that model, as JSON without its eyes and mouth (website only)      | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                      |
+| Instrument Sans typeface                                                                | https://github.com/Instrument/instrument-sans                         | SIL Open Font License 1.1       |
+| Anybody typeface                                                                        | https://github.com/Etcetera-Type-Co/Anybody                           | SIL Open Font License 1.1       |
+| Stills from stock video clips (pictures in `store/` only)                               | https://mixkit.co/free-stock-video/                                   | Mixkit Stock Video Free License |
+
+The [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree) covers the stills in the store
+pictures, not the MIT licence of this project.
 
 ## Apache License 2.0
 
