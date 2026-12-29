@@ -2,6 +2,7 @@ import type { EyePose, Eyes } from '../show/eyes';
 import { pupilOf } from '../show/eyes';
 import { INK, RED } from '../show/gl';
 import { chance, clamp, ease, follow, mix, out, part, spring, wrap } from '../show/maths';
+import { COUNT } from '../show/post';
 import { type Plate, plate, type Reels } from '../show/reels';
 import { type Frame, stage } from '../show/stage';
 import { EYE, fill, HOLE, Row, WIDE } from '../show/type';
@@ -20,7 +21,6 @@ const NOTHING = 4.35;
 export const REST = 5.5;
 const HOLD = 7;
 
-const COUNT = 44;
 /** Seconds a sample reel plays for. */
 const LENGTH = 2.6;
 
@@ -60,7 +60,7 @@ export function startLook(section: HTMLElement, eyes: Eyes, reels: Reels): void 
     ring: 0.13,
     iris: RED,
   }));
-  const plates = Array.from({ length: COUNT }, (_, i) => plate(i % 12));
+  const plates = Array.from({ length: COUNT }, (_, i) => plate(i));
 
   stage.onSize(() => {
     const { width, height, foot } = stage.frame;
@@ -98,10 +98,11 @@ export function startLook(section: HTMLElement, eyes: Eyes, reels: Reels): void 
     words.forEach((row, i) => {
       row.hole = wide ? width * (i ? 0.47 : 0.38) : 0;
     });
+    const tall = spiral(width, height);
+    // The text ends where the spiral begins.
+    note.style.maxWidth = wide ? `${width / 2 - tall * 0.76 - edge}px` : '';
     const box = { x: edge, y: bar, width: width - edge * 2 };
-    seat = wide
-      ? height / 2
-      : Math.min(height * 0.6, note.offsetTop - 12 - spiral(width, height) * 0.56);
+    seat = wide ? height / 2 : Math.min(height * 0.6, note.offsetTop - 12 - tall * 0.56);
     fill(words, { ...box, height: wide ? note.offsetTop - bar - 14 : height * 0.34 }, gap);
   });
 
@@ -218,21 +219,18 @@ export function startLook(section: HTMLElement, eyes: Eyes, reels: Reels): void 
       pitch: (-(frame.y - middle.y) / height) * 0.16 * tilt,
     };
 
+    // Not at the very top, so the film costs nothing until somebody scrolls.
+    reels.play(stage.playing && at > 0 && at < HOLD);
     if (at < HOLD) {
       if (!inside) eyes.draw(near ? poses : [target], time, { shine: 1 - ease(zoom, 2, 9) });
       const y = mix(middle.y, seat, ease(gathered, 0, 1));
-      if (inside)
-        reels.draw(plates, { ...lens, x: middle.x, y, zoom: 1, radius: corner * 2 }, time);
+      if (inside) reels.draw(plates, { ...lens, x: middle.x, y, zoom: 1, radius: corner * 2 });
       else
         for (const pose of near ? poses : [target]) {
           if (pose.lid > 0.7) continue;
           const pupil = pupilOf(pose);
           const zoomed = Math.min(1, pupil.radius / corner);
-          reels.draw(
-            plates,
-            { ...lens, ...pupil, zoom: zoomed, radius: pupil.radius * 0.97 },
-            time,
-          );
+          reels.draw(plates, { ...lens, ...pupil, zoom: zoomed, radius: pupil.radius * 0.97 });
         }
     }
 
@@ -281,7 +279,7 @@ interface Moment {
 function arrange(plates: Plate[], { frame, at, gathered, turned, playing }: Moment): void {
   const { width, height, time } = frame;
   const far = height * 1.15;
-  const depth = far * 5.2;
+  const depth = far * 4.2;
   const flight = at * far * 1.5 + time * far * 0.16;
   const wide = width > 900 && width > height;
   const tall = spiral(width, height);
@@ -316,13 +314,13 @@ function arrange(plates: Plate[], { frame, at, gathered, turned, playing }: Mome
     one.bend = clamp(frame.speed, -2.5, 2.5) * tall * 0.05 * k;
     one.light = mix(
       ease(z, far - depth, -far * 0.6),
-      mix(0.16, 1, ((Math.cos(spin) + 1) / 2) ** 1.6),
+      mix(0.36, 1, ((Math.cos(spin) + 1) / 2) ** 1.6),
       k,
     );
     // On a narrow screen there is text above and below the spiral, so it fades out in time.
     const over = wide
       ? 1
-      : ease(one.y, -tall * 0.8, -tall * 0.35) * (1 - ease(one.y, tall * 0.2, tall * 0.5));
+      : ease(one.y, -tall * 0.5, -tall * 0.34) * (1 - ease(one.y, tall * 0.2, tall * 0.34));
     one.alpha = mix(1 - ease(z, far * 0.62, far * 0.9), over, k);
     one.played = first > 0.9 && k >= 1 ? playing : -1;
   });

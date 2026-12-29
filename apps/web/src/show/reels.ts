@@ -1,5 +1,6 @@
-import { paintReel, REELS } from './art';
+import { COLUMNS, Film } from './film';
 import { Brush, canvas2d, type Glass, Picture, quad } from './gl';
+import { COUNT, paintPost } from './post';
 
 /** One reel in space. Pixels, with the screen at z = 0 and nearer things above it. */
 export interface Plate {
@@ -72,8 +73,10 @@ void main(){
 
 const FRAGMENT = `
 in vec2 vAt; flat in vec4 vLook; flat in float vSize;
-uniform mediump sampler2DArray uReels; uniform vec2 uView; uniform float uScale, uTime; uniform vec3 uHole;
+uniform sampler2D uFilm; uniform mediump sampler2DArray uPosts;
+uniform vec2 uView; uniform float uScale; uniform vec3 uHole;
 out vec4 colour;
+const vec2 GRID=vec2(${COLUMNS},${Math.ceil(COUNT / COLUMNS)});
 void main(){
   vec2 size=vec2(.5625,1), p=vAt*size;
   float d=length(max(abs(p)-size*.5+.05,0.))-.05;
@@ -81,17 +84,19 @@ void main(){
   vec2 here=vec2(gl_FragCoord.x,uView.y*uScale-gl_FragCoord.y)/uScale;
   a*=clamp(uHole.z-distance(here,uHole.xy)+.5,0.,1.);
   if(a<=0.)discard;
-  // Every picture drifts a little, so none of them looks frozen.
-  float t=uTime*.35+vLook.x*2.1;
-  vec2 uv=vAt/(1.07+.05*sin(t))+vec2(.02*cos(t*.8),.018*sin(t*1.1))+.5;
-  vec3 c=texture(uReels,vec3(uv,vLook.x)).rgb;
+  vec2 q=vAt+.5;
+  float row=floor((vLook.x+.5)/GRID.x);
+  // A little inside its own part of the film, so nothing of the reel next to it shows.
+  vec3 c=texture(uFilm,(vec2(vLook.x-row*GRID.x,row)+clamp(q,.005,.995))/GRID).rgb;
+  // What lies on top only covers the lower half.
+  vec4 post=texture(uPosts,vec3(q.x,q.y*2.-1.,vLook.x));
+  // The page counts down, the graphics card up, so front and back are swapped.
+  if(gl_FrontFacing)c*=.5;
+  else c=c*(1.-post.a)+post.rgb;
   if(vLook.z>=0.){
-    vec2 q=vAt+.5;
     float line=smoothstep(.976,.978,q.y)*step(.04,q.x)*step(q.x,.96)*step(q.y,.986);
     c=mix(c,mix(vec3(1)*.45,vec3(1),step(q.x,mix(.04,.96,vLook.z))),line);
   }
-  // The page counts down, the graphics card up, so front and back are swapped.
-  if(gl_FrontFacing)c=c*.2+.03;
   c=mix(vec3(.106,.098,.098),c,vLook.y);
   colour=vec4(c*a,a);
 }`;
@@ -101,7 +106,8 @@ const FLOATS = 12;
 /** Draws reels in 3D, furthest first. */
 export class Reels {
   private readonly brush: Brush;
-  private readonly pictures: Picture;
+  private readonly film: Film;
+  private readonly posts: Picture;
   private readonly data = new Float32Array(FLOATS * 200);
 
   constructor(private readonly glass: Glass) {
@@ -112,20 +118,33 @@ export class Reels {
       { points: quad(10), attributes: [{ name: 'at', size: 2 }] },
       ['iPos', 'iTurn', 'iLook'].map((name) => ({ name, size: 4 })),
     );
-    this.pictures = new Picture(glass, 540, 960, REELS.length);
+    this.film = new Film(glass);
+    this.posts = new Picture(glass, 432, 384, COUNT);
   }
 
-  /** Paints the pictures one at a time, so the page never stops for them. */
   async load(): Promise<void> {
-    const context = canvas2d(540, 960);
-    for (let i = 0; i < REELS.length; i++) {
-      await paintReel(context, i);
-      this.pictures.put(context.canvas, i);
+    const picture = await this.film.load();
+    const width = picture.width / COLUMNS;
+    const height = picture.height / Math.ceil(COUNT / COLUMNS);
+    const context = canvas2d(432, 384);
+    for (let i = 0; i < COUNT; i++) {
+      context.reset();
+      context.setTransform(1.6, 0, 0, 1.6, 0, -384);
+      const [x, y] = [(i % COLUMNS) * width, Math.floor(i / COLUMNS) * height];
+      await paintPost(context, i, { picture, x, y, width, height });
+      this.posts.put(context.canvas, i);
+      // One at a time, so the page never stops for them.
+      await new Promise(requestAnimationFrame);
     }
-    this.pictures.finish();
+    this.posts.finish();
   }
 
-  draw(plates: readonly Plate[], lens: Lens, time: number): void {
+  /** Lets them move, or holds them still. */
+  play(on: boolean): void {
+    this.film.play(on);
+  }
+
+  draw(plates: readonly Plate[], lens: Lens): void {
     const { width, height } = this.glass;
     [...plates]
       .sort((a, b) => a.z - b.z)
@@ -149,12 +168,13 @@ export class Reels {
         );
       });
     this.brush.use({
-      uTime: time,
       uLens: [lens.x, lens.y, lens.zoom, lens.far],
       uTilt: [lens.yaw ?? 0, lens.pitch ?? 0],
       uHole: [lens.x, lens.y, Math.min(lens.radius, width + height)],
     });
-    this.pictures.bind();
+    this.posts.bind(1);
+    this.brush.slot('uPosts', 1);
+    this.film.bind();
     this.brush.draw(this.data, plates.length);
   }
 }

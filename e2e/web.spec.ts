@@ -60,8 +60,12 @@ test('the show runs from top to bottom, and pause holds it still', async ({ base
     ['Questions', 'What it can and can’t do'],
   ]) {
     await page.getByRole('link', { name: link, exact: true }).first().click();
-    await expect(page.getByRole('heading', { name: heading })).toBeInViewport({ timeout: 15_000 });
+    // The page blinks on the way. It is there when the eye is open again.
+    await expect(page.locator('.lids')).toBeHidden({ timeout: 15_000 });
+    expect(await page.evaluate(() => scrollY / innerHeight)).toBeGreaterThan(1);
+    await expect(page.getByRole('heading', { name: heading })).toBeInViewport();
     await page.keyboard.press('Home');
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   }
 
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -81,6 +85,41 @@ test('the show runs from top to bottom, and pause holds it still', async ({ base
     await page.waitForTimeout(1_000);
     expect((await page.locator('.glass').screenshot()).equals(before)).toBe(true);
   }).toPass({ timeout: 30_000 });
+  expect(problems).toEqual([]);
+  await browser.close();
+});
+
+test('the reels play while they are on screen, and pause with everything else', async ({
+  baseURL,
+}) => {
+  test.slow();
+  const { browser, page } = await openShow();
+  const problems = watchForProblems(page);
+  // The film is not part of the page, so this catches it when it starts.
+  await page.addInitScript(() => {
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      Object.assign(window, { film: this });
+      return play.call(this);
+    };
+  });
+  const time = () =>
+    page.evaluate(() => (window as { film?: HTMLMediaElement }).film?.currentTime ?? 0);
+  const moves = async () => {
+    const before = await time();
+    await page.waitForTimeout(500);
+    return (await time()) !== before;
+  };
+  await page.goto(`${baseURL}/#controls`);
+  await expect(page.locator('.lids')).toBeHidden({ timeout: 15_000 });
+  await expect.poll(moves, { timeout: 30_000 }).toBe(true);
+  await page.getByRole('button', { name: 'Pause animations' }).click();
+  await expect.poll(moves).toBe(false);
+  await page.getByRole('button', { name: 'Play animations' }).click();
+  await expect.poll(moves).toBe(true);
+  await page.getByRole('link', { name: 'Install', exact: true }).click();
+  await expect(page.locator('.install h2')).toBeInViewport({ timeout: 15_000 });
+  await expect.poll(moves).toBe(false);
   expect(problems).toEqual([]);
   await browser.close();
 });

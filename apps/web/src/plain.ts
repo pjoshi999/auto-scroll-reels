@@ -1,5 +1,13 @@
 import { clamp, follow, mix } from './show/maths';
+import { paintPost } from './show/post';
 import { calm, stage, type Tone } from './show/stage';
+
+/** The address of each still, by its file name. */
+const STILLS = import.meta.glob<string>('./reels/still-*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
 
 /**
  * The page without 3D graphics, and for everyone who asked for less motion: still posters, with
@@ -55,14 +63,21 @@ function addReels(): void {
   const strip = document.createElement('div');
   strip.className = 'strip';
   strip.setAttribute('aria-hidden', 'true');
-  const reels = [2, 5, 9, 0, 6, 11].map((picture) => {
+  for (const [file, address] of Object.entries(STILLS)) {
     const canvas = document.createElement('canvas');
     [canvas.width, canvas.height] = [405, 720];
     strip.append(canvas);
-    return { canvas, picture };
-  });
+    void paint(canvas.getContext('2d')!, Number(file.match(/\d+/)), address);
+  }
   document.querySelector('.look .front')!.append(strip);
-  void import('./show/art').then(async ({ paintReel }) => {
-    for (const { canvas, picture } of reels) await paintReel(canvas.getContext('2d')!, picture);
-  });
+}
+
+async function paint(context: CanvasRenderingContext2D, reel: number, address: string) {
+  const picture = new Image();
+  picture.src = address;
+  await picture.decode();
+  const { width, height } = picture;
+  context.drawImage(picture, 0, 0, context.canvas.width, context.canvas.height);
+  context.scale(1.5, 1.5);
+  await paintPost(context, reel, { picture, x: 0, y: 0, width, height });
 }
