@@ -172,7 +172,11 @@ test('the popup fits its window, and its eyes shut when it is off', async () => 
   const eyes = page.locator('.eyes');
   await expect(eyes).toBeVisible();
   await expect(eyes).not.toHaveClass(/shut/);
-  // Chrome cuts a popup off at 600 pixels.
+  // Chrome cuts a popup off at 600 pixels, so even the longest status has to stay on one line.
+  await harness.worker.evaluate(() =>
+    chrome.storage.session.set({ status: { camera: 'missing', face: false, voice: 'off' } }),
+  );
+  await expect(page.locator('#status')).toContainText('No camera found, or another app');
   expect((await page.locator('body').boundingBox())!.height).toBeLessThanOrEqual(600);
   await page.getByLabel('Auto Scroll Reels on or off').uncheck();
   await expect(eyes).toHaveClass(/shut/);
