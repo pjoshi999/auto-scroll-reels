@@ -877,6 +877,7 @@ td:last-child {
 }
 
 .show .card {
+  height: 100%;
   transform-style: preserve-3d;
 }
 
@@ -928,10 +929,6 @@ html:not(.show) .deck li::before {
   line-height: 1.2;
 }
 
-.side code {
-  overflow-wrap: anywhere;
-}
-
 .deck li:nth-child(2),
 .deck li:nth-child(4) {
   --card: var(--coal);
@@ -958,14 +955,21 @@ html:not(.show) .deck li::before {
   transform: rotateY(180deg);
 }
 
-/* Where the five do not fit next to each other, nothing is held in place. */
+/* Where the cards do not fit next to each other, nothing is held in place. */
 .show .install:not(.row),
 .show .install:not(.row) .front {
   height: auto;
 }
 
+@media (width >= 900px) {
+  .show .install:not(.row) .deck {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
 .row .deck {
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   position: absolute;
   right: 0;
   bottom: calc(var(--foot) + 92px);
@@ -977,6 +981,7 @@ html:not(.show) .deck li::before {
   justify-content: flex-end;
   height: var(--card-height);
   padding: 20px;
+  font-size: clamp(17px, min(1.45vw, var(--card-height) * 0.085), 24px);
 }
 
 .row .side::before {
