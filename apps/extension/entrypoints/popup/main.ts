@@ -7,8 +7,9 @@ import { describeStatus } from '../../lib/words';
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const eyes = createEyes();
-byId('logo').append(eyes.element);
-eyes.set({ gaze: 0.6, closed: 0 });
+byId('eyes-here').append(eyes.element);
+const look = { gaze: 0.5, side: 0 };
+const drawEyes = () => eyes.set({ ...look, closed: settings.enabled ? 0 : 1 });
 
 const switches = ['enabled', 'autoNext', 'eyes', 'head', 'voice', 'social'] as const;
 const main = document.querySelector('main')!;
@@ -26,6 +27,7 @@ async function render(): Promise<void> {
   byId<HTMLInputElement>('sensitivity').value = String(settings.sensitivity);
   byId<HTMLInputElement>('social').checked = settings.voice && settings.social;
   main.inert = !settings.enabled;
+  drawEyes();
 
   const stored = await chrome.storage.session.get('status');
   const line = describeStatus(settings, (stored.status as EngineStatus | undefined) ?? IDLE);
@@ -33,6 +35,7 @@ async function render(): Promise<void> {
   statusLine.textContent = needsSetup ? 'Allow the camera to get started' : line.text;
   statusLine.dataset.tone = needsSetup ? 'problem' : line.tone;
   setup.textContent = needsSetup ? 'Set up Auto Scroll Reels' : 'Tune it to your eyes';
+  setup.classList.toggle('btn--red', needsSetup);
 }
 
 function openSetup(section = ''): void {
@@ -62,6 +65,12 @@ byId<HTMLInputElement>('sensitivity').addEventListener('change', async (event) =
 });
 
 setup.addEventListener('click', () => openSetup());
+document.addEventListener('pointermove', ({ clientX, clientY }) => {
+  const { left, top, width, height } = eyes.element.getBoundingClientRect();
+  look.side = (clientX - left - width / 2) / 150;
+  look.gaze = (clientY - top - height / 2) / 220;
+  drawEyes();
+});
 chrome.storage.session.onChanged.addListener(() => void render());
 
 cameraAllowed = await allowed('camera');

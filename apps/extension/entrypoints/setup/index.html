@@ -8,9 +8,9 @@
   </head>
   <body>
     <main>
-      <section class="stage" aria-label="Camera preview">
+      <section class="stage" id="stage" aria-label="Camera preview">
         <div id="eyes"></div>
-        <p id="live" role="status">Your eyes show up here once the camera is on.</p>
+        <p class="big" id="live" role="status">Your eyes show up here once the camera is on.</p>
         <video id="camera" muted playsinline hidden></video>
       </section>
 
@@ -23,7 +23,7 @@
             Auto Scroll Reels reads your eyes and head from the camera. The picture is checked on this computer
             and is never saved or sent anywhere. When Chrome asks, choose to allow it on every visit. A one-time yes does not reach Instagram.
           </p>
-          <button class="btn btn--main" type="button" id="allow-camera">Turn on the camera</button>
+          <button class="btn btn--red" type="button" id="allow-camera">Turn on the camera</button>
         </section>
 
         <section id="tune-step" inert>
@@ -53,7 +53,7 @@
             The camera runs only while Instagram Reels is on screen. A small label in the corner of
             the page tells you when it is on.
           </p>
-          <a class="btn btn--main" href="https://www.instagram.com/reels/" target="_blank" rel="noopener">Open Instagram Reels</a>
+          <a class="btn btn--red" href="https://www.instagram.com/reels/" target="_blank" rel="noopener">Open Instagram Reels</a>
         </section>
       </div>
     </main>

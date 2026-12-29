@@ -1,40 +1,57 @@
 import type { SocialUi } from './social';
 import type { StatusLine } from './words';
 
+// Painted without a web font: Chrome would have to open the font file to every page.
 const STYLE = `
 :host { all: initial; }
 .pill {
   position: fixed; top: 16px; right: 16px; z-index: 2147483000;
   display: flex; align-items: center; gap: 9px;
-  padding: 7px 8px 7px 13px; border-radius: 999px;
-  background: #17171c; color: #fff; box-shadow: 0 0 0 1px #ffffff2e;
-  font: 500 13px/1.3 system-ui, sans-serif;
-  opacity: .62; transition: opacity 160ms, background-color 160ms, color 160ms;
+  padding: 7px 8px 7px 10px; border-radius: 999px;
+  background: #1b1919; color: #fff; box-shadow: 0 0 0 1px #ffffff2e;
+  font: 600 13px/1.3 system-ui, sans-serif;
+  opacity: .72; transition: opacity 160ms, background-color 160ms;
 }
-.pill[data-ask] { opacity: 1; max-width: 420px; border-radius: 18px; padding: 12px 12px 12px 16px; font-size: 15px; }
-.pill[data-ask] .dot { display: none; }
-.pill[data-ask] button { padding: 7px 12px; white-space: nowrap; }
-.pill[data-ask] .yes { background: #ffc933; color: #17171c; }
+.pill:hover, .pill:focus-within, .pill[data-tone=problem], .pill[data-tone=wait], .pill[data-flash], .pill[data-ask] { opacity: 1; }
+.pill[hidden] { display: none; }
+
+/* An eye: open when it works, shut while it waits, and a mark when something is wrong. */
+.eye {
+  flex: none; box-sizing: border-box; width: 20px; height: 20px; border-radius: 44%;
+  background: radial-gradient(circle at 50% 42%, #1b1919 2.4px, #e10600 3px 6px, #fff 6.6px);
+}
+[data-tone=wait] .eye, [data-tone=off] .eye { height: 3px; border-radius: 2px; background: #a39c9a; }
+[data-tone=problem] .eye { border-radius: 50%; background: #e10600; font-weight: 800; line-height: 20px; text-align: center; }
+[data-tone=problem] .eye::before { content: "!" / ""; }
+
+.pill[data-flash] { background: #e10600; }
+.pill[data-flash] .eye {
+  height: 20px; border-radius: 44%;
+  background: radial-gradient(circle at 50% 42%, #1b1919 4.6px, #fff 5.2px);
+}
+.pill[data-flash] .eye::before { content: none; }
+
+.pill[data-ask] { max-width: 420px; padding: 12px 12px 12px 16px; border-radius: 22px; font-size: 15px; }
+.pill[data-ask] .eye { display: none; }
+
+.choices { display: flex; gap: 6px; }
+.choices:empty { display: none; }
+button {
+  padding: 4px 10px; border: 0; border-radius: 999px;
+  background: #ffffff24; color: inherit; font: inherit; white-space: nowrap; cursor: pointer;
+}
+.pill[data-ask] button { padding: 7px 13px; }
+button:hover { background: #ffffff3d; }
+.pill .main { background: #e10600; }
+.pill .main:hover { background: #ff2a1a; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button[hidden] { display: none; }
+
 .number {
   position: fixed; z-index: 2147483000; display: grid; place-content: center;
-  width: 30px; height: 30px; border-radius: 50%; background: #ffc933; color: #17171c;
-  font: 700 17px/1 system-ui, sans-serif; box-shadow: 0 0 0 2px #17171c; pointer-events: none;
+  width: 30px; height: 30px; border-radius: 50%; background: #e10600; color: #fff;
+  font: 700 17px/1 system-ui, sans-serif; box-shadow: 0 0 0 2px #fff; pointer-events: none;
 }
-.pill:hover, .pill:focus-within, .pill[data-tone=problem], .pill[data-tone=wait], .pill[data-flash] { opacity: 1; }
-.pill[hidden] { display: none; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #8a8a92; }
-[data-tone=on] .dot { background: #ffc933; }
-[data-tone=problem] .dot { background: #ff7b6e; }
-.pill[data-flash] { background: #ffc933; color: #17171c; }
-.pill[data-flash] .dot { background: #17171c; }
-button {
-  font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 999px;
-  padding: 4px 9px; background: #ffffff24;
-}
-.pill[data-flash] button { background: #17171c1f; }
-button:hover { background: #ffffff3d; }
-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-button[hidden] { display: none; }
 `;
 
 export interface Hud extends SocialUi {
@@ -54,8 +71,8 @@ export function createHud(handlers: { onOff(): void; onSetup(): void }): Hud {
   pill.className = 'pill';
   pill.setAttribute('role', 'status');
   pill.hidden = true;
-  const dot = document.createElement('span');
-  dot.className = 'dot';
+  const eye = document.createElement('span');
+  eye.className = 'eye';
   const text = document.createElement('span');
   const button = (label: string, onClick: () => void) => {
     const node = document.createElement('button');
@@ -65,10 +82,11 @@ export function createHud(handlers: { onOff(): void; onSetup(): void }): Hud {
     return node;
   };
   const setup = button('Fix it', handlers.onSetup);
+  setup.className = 'main';
   const off = button('Turn off', handlers.onOff);
-  pill.append(dot, text, setup, off);
+  pill.append(eye, text, setup, off);
   const choices = document.createElement('span');
-  choices.style.cssText = 'display:flex;gap:6px';
+  choices.className = 'choices';
   const numbers = document.createElement('div');
   pill.append(choices);
   root.append(style, pill, numbers);
@@ -108,7 +126,7 @@ export function createHud(handlers: { onOff(): void; onSetup(): void }): Hud {
       setup.hidden = true;
       off.hidden = true;
       choices.append(...options.map(({ label, onClick }) => button(label, onClick)));
-      if (options.length > 1) choices.firstElementChild?.classList.add('yes');
+      if (options.length > 1) choices.firstElementChild?.classList.add('main');
     },
     tell(message) {
       stopAsking();

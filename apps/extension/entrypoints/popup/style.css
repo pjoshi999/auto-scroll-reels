@@ -1,95 +1,117 @@
 @import "@auto-scroll-reels/ui/tokens.css";
 
 body {
-  width: 320px;
-  padding: 18px;
-  font-size: 14px;
-  line-height: 1.4;
+  width: 356px;
+  padding-bottom: 18px;
+  font-size: 13.5px;
+  line-height: 1.35;
 }
 
 header {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 10px;
+  padding: 13px 20px 14px;
+  background: var(--coal);
+  color: #fff;
 }
 
-header h1 {
-  margin-right: auto;
-  font-size: 22px;
+#eyes-here {
+  width: 120px;
+  margin-left: -4px;
 }
 
-#logo {
-  width: 46px;
-  padding: 7px 6px;
-  border-radius: 10px;
-  background: var(--sun);
+/* On the dark ground the open eye needs its white. */
+#enabled:checked {
+  background: #fff;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  font-size: 33px;
 }
 
 #status {
-  margin-top: 12px;
-  color: var(--ink-2);
-}
-
-#status[data-tone="on"] {
-  color: var(--good);
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--ground);
+  font-size: 14px;
 }
 
 #status[data-tone="problem"] {
-  color: var(--bad);
+  color: #fff;
+  font-weight: 600;
+}
+
+#status[data-tone="problem"]::before {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--red);
+  content: "!" / "";
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
 }
 
 main {
-  margin: 12px 0 18px;
+  padding: 2px 20px 0;
+  transition: opacity 0.2s;
 }
 
 main[inert] {
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.row span {
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgb(42 42 42 / 0.22);
   color: var(--ink-2);
+  cursor: pointer;
 }
 
 b {
   display: block;
   color: var(--ink);
-  font-weight: 600;
-  font-size: 15px;
+  font-size: 15.5px;
+  font-weight: 700;
 }
 
 .slider {
   display: block;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  padding: 8px 0 12px;
 }
 
 .slider input {
+  display: block;
   width: 100%;
-  margin: 8px 0 2px;
-  accent-color: var(--ink);
+  margin: 8px 0 4px;
+  accent-color: var(--red);
 }
 
 .slider span {
   display: flex;
   justify-content: space-between;
   color: var(--ink-2);
-  font-size: 13px;
 }
 
 .slider i {
   font-style: normal;
 }
 
-.btn {
-  width: 100%;
+#setup {
+  display: flex;
+  width: calc(100% - 40px);
+  min-height: 46px;
+  margin: 0 20px;
+  font-size: 16px;
 }

@@ -131,8 +131,8 @@ export default defineBackground(() => {
   });
 
   chrome.runtime.onInstalled.addListener(async ({ reason }) => {
-    await chrome.action.setBadgeBackgroundColor({ color: '#ffc933' });
-    await chrome.action.setBadgeTextColor({ color: '#17171c' });
+    await chrome.action.setBadgeBackgroundColor({ color: '#e10600' });
+    await chrome.action.setBadgeTextColor({ color: '#ffffff' });
     // Tabs that were already open do not get the content script by themselves.
     for (const tab of await chrome.tabs.query({ url: INSTAGRAM })) {
       if (tab.id === undefined) continue;
