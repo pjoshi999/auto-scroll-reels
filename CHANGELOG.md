@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Install from the Chrome Web Store.
+
 ### Changed
 
 - The website has a new look, and the reels in it are real videos. It acts out every way to scroll, and moves

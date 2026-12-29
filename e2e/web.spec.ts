@@ -117,8 +117,8 @@ test('the reels play while they are on screen, and pause with everything else', 
   await expect.poll(moves).toBe(false);
   await page.getByRole('button', { name: 'Play animations' }).click();
   await expect.poll(moves).toBe(true);
-  await page.getByRole('link', { name: 'Install', exact: true }).click();
-  await expect(page.locator('.install h2')).toBeInViewport({ timeout: 15_000 });
+  // On to the wall of eyes, where no reel is in sight.
+  await page.evaluate(() => scrollTo(0, innerHeight * 9));
   await expect.poll(moves).toBe(false);
   expect(problems).toEqual([]);
   await browser.close();
@@ -140,12 +140,16 @@ for (const version of ['show', 'still'] as const)
       await page.goto(`${baseURL}/#${part}`);
       await expect(page.locator('.lids')).toBeHidden({ timeout: 15_000 });
       await expect(page.getByRole('heading', { name: heading })).toBeInViewport({ ratio: 1 });
+      // The heading of a scene that stays in place would also count at the very top.
+      expect(await page.evaluate(() => scrollY / innerHeight)).toBeGreaterThan(0.5);
     }
     // The same link works again after scrolling away.
-    await page.evaluate(() => scrollTo(0, innerHeight * 5));
-    await page.waitForTimeout(1_000);
-    await page.getByRole('link', { name: 'Install', exact: true }).click();
-    await expect(page.locator('.install h2')).toBeInViewport({ ratio: 1 });
+    for (let i = 0; i < 2; i++) {
+      await page.keyboard.press('Home');
+      await page.waitForTimeout(1_000);
+      await page.getByRole('link', { name: 'Questions' }).click();
+      await expect(page.getByRole('heading', { name: 'What it can' })).toBeInViewport({ ratio: 1 });
+    }
     await expect(page.locator('html.show')).toHaveCount(version === 'show' ? 1 : 0);
     // On a phone the steps are one below the other, longer than the screen.
     await page.setViewportSize({ width: 390, height: 844 });
