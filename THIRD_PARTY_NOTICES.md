@@ -9,10 +9,44 @@ Auto Scroll Reels is MIT licensed. It ships with the work below, each under its 
 | The face mesh inside that model, as JSON without its eyes and mouth (website only)      | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker | Apache 2.0                      |
 | Instrument Sans typeface                                                                | https://github.com/Instrument/instrument-sans                         | SIL Open Font License 1.1       |
 | Anybody typeface                                                                        | https://github.com/Etcetera-Type-Co/Anybody                           | SIL Open Font License 1.1       |
-| Stills from stock video clips (pictures in `store/` only)                               | https://mixkit.co/free-stock-video/                                   | Mixkit Stock Video Free License |
+| 30 video clips, cut into one film (website), and stills from them (store pictures)      | https://mixkit.co/free-stock-video/                                   | Mixkit Stock Video Free License |
 
-The [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree) covers the stills in the store
-pictures, not the MIT licence of this project.
+## Video clips
+
+The reels on the website and in the store pictures are parts of these clips. The [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)
+covers them, not the MIT licence of this project. Its [terms](https://mixkit.co/terms/) do not allow anyone to
+offer the clips as stock footage or to sell them unchanged.
+
+- [Inflatable pool ring floating in a pool](https://mixkit.co/free-stock-video/a-1260/)
+- [Aerial tracking of a man on a motorcycle in the desert](https://mixkit.co/free-stock-video/a-43115/)
+- [Northern Lights in the night sky](https://mixkit.co/free-stock-video/a-4037/)
+- [Texture of many colorful gummy pandas](https://mixkit.co/free-stock-video/a-40812/)
+- [Trombone player in silhouette](https://mixkit.co/free-stock-video/a-43756/)
+- [Pink flowers wave in the breeze](https://mixkit.co/free-stock-video/a-1168/)
+- [Sea turtle feeding on the seabed](https://mixkit.co/free-stock-video/a-4465/)
+- [Stage of an electronic music festival](https://mixkit.co/free-stock-video/a-4188/)
+- [Aerial view of the beautiful turquoise waves crashing on the sand beach with white umbrellas](https://mixkit.co/free-stock-video/a-51500/)
+- [A ceramic artist modeling pottery](https://mixkit.co/free-stock-video/a-1973/)
+- [Lime and orange slices are beautifully arranged over a yellow background](https://mixkit.co/free-stock-video/a-50799/)
+- [Parrots on a branch in a nature reserve](https://mixkit.co/free-stock-video/a-4649/)
+- [Lion Dance Performance](https://mixkit.co/free-stock-video/a-100511/)
+- [Matterhorn Mountain Landscape](https://mixkit.co/free-stock-video/a-4281/)
+- [Strawberry ice cream cone with chocolate syrup on a blue background](https://mixkit.co/free-stock-video/a-10378/)
+- [Fireworks illuminating the beach sky](https://mixkit.co/free-stock-video/a-4157/)
+- [Sprinkles Falling onto Freshly Baked Donuts](https://mixkit.co/free-stock-video/a-100276/)
+- [White cat lying among the grasses seen up close](https://mixkit.co/free-stock-video/a-22732/)
+- [Silhouette of a dancer in a performance on a colorful background](https://mixkit.co/free-stock-video/a-51283/)
+- [Serving a sparkling cappuccino in a cup](https://mixkit.co/free-stock-video/a-41859/)
+- [Green vailed chameleon seen from one side](https://mixkit.co/free-stock-video/a-1489/)
+- [Woman squeezing green plasticine into ice cream shape](https://mixkit.co/free-stock-video/a-47331/)
+- [Orange paint on a mural](https://mixkit.co/free-stock-video/a-906/)
+- [Strawberries and blackberries falling on a purple background](https://mixkit.co/free-stock-video/a-10437/)
+- [Smiling dog](https://mixkit.co/free-stock-video/a-1552/)
+- [Traffic in an underground tunnel](https://mixkit.co/free-stock-video/a-4067/)
+- [Vertical video of a vibrant yellow substance injected from top to bottom into a black liquid creating a mesmerizing fluid show](https://mixkit.co/free-stock-video/a-100017/)
+- [Orange hot air balloon flying](https://mixkit.co/free-stock-video/a-4056/)
+- [Vibrant Picnic Spread](https://mixkit.co/free-stock-video/a-100977/)
+- [Palm tree in front of the sun](https://mixkit.co/free-stock-video/a-1191/)
 
 ## Apache License 2.0
 

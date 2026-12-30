@@ -163,6 +163,12 @@ export class Brush {
     else gl.uniform4fv(place, value as number[]);
   }
 
+  /** Says which slot a second picture is in. The first one is in slot 0. */
+  slot(name: string, slot: number): void {
+    const { gl } = this.glass;
+    gl.uniform1i(gl.getUniformLocation(this.program, name), slot);
+  }
+
   /** Draws the shape once, or once per copy when copies are given. */
   draw(copies?: Float32Array, count = 0): void {
     const { gl } = this.glass;
@@ -194,6 +200,18 @@ export function quad(rows = 1): Float32Array {
   return new Float32Array(points);
 }
 
+/** An empty texture that stays smooth when it is drawn small or seen from the side. */
+export function texture(gl: WebGL2RenderingContext, target: number): WebGLTexture {
+  const made = gl.createTexture();
+  gl.bindTexture(target, made);
+  gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(target, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
+  if (sharp) gl.texParameterf(target, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+  return made;
+}
+
 /** A picture, or a stack of pictures of one size. */
 export class Picture {
   private readonly texture: WebGLTexture;
@@ -206,18 +224,12 @@ export class Picture {
     layers = 0,
   ) {
     const { gl } = glass;
-    this.texture = gl.createTexture();
     this.target = layers ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_2D;
-    gl.bindTexture(this.target, this.texture);
+    this.texture = texture(gl, this.target);
     const levels = Math.floor(Math.log2(Math.max(width, height))) + 1;
     if (layers) gl.texStorage3D(this.target, levels, gl.RGBA8, width, height, layers);
     else gl.texStorage2D(this.target, levels, gl.RGBA8, width, height);
-    gl.texParameteri(this.target, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(this.target, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(this.target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     if (layers) gl.texParameteri(this.target, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
-    if (sharp) gl.texParameterf(this.target, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 4);
   }
 
   put(source: HTMLCanvasElement, layer = 0): void {
@@ -248,8 +260,8 @@ export class Picture {
     this.glass.gl.generateMipmap(this.target);
   }
 
-  bind(): void {
-    this.glass.gl.activeTexture(this.glass.gl.TEXTURE0);
+  bind(slot = 0): void {
+    this.glass.gl.activeTexture(this.glass.gl.TEXTURE0 + slot);
     this.glass.gl.bindTexture(this.target, this.texture);
   }
 }

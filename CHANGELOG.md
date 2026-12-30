@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-29
+## [0.5.0] - 2026-12-30
 
 ### Added
 
@@ -14,8 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- The website has a new look. It acts out every way to scroll, and moves with your scrolling, your pointer
-  and, if you turn it on, your camera.
+- The website has a new look, and the reels in it are real videos. It acts out every way to scroll, and moves
+  with your scrolling, your pointer and, if you turn it on, your camera.
 - The extension has the same look: a new icon, popup, setup page and label. An open eye in the label means
   that the camera is on, a red label that a command was understood, and a red mark that something needs you.
 
