@@ -15,6 +15,7 @@ import { describeAction, describeStatus } from '../../lib/words';
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+const stage = byId('stage');
 const live = byId('live');
 const video = byId<HTMLVideoElement>('camera');
 const cameraButton = byId<HTMLButtonElement>('allow-camera');
@@ -36,6 +37,14 @@ let recording: FaceSample[] | null = null;
 let tuning = false;
 let flashUntil = 0;
 
+/** Says something for a moment. Red means it was a command. */
+function flash(text: string, ms: number, understood: boolean): void {
+  live.textContent = text;
+  stage.toggleAttribute('data-flash', understood);
+  flashUntil = performance.now() + ms;
+  setTimeout(render, ms + 50);
+}
+
 const engine = new Engine({
   assets: faceAssets(),
   video,
@@ -45,15 +54,11 @@ const engine = new Engine({
   },
   onAction(action, source) {
     if (tuning) return;
-    live.textContent = describeAction(action, source);
-    flashUntil = performance.now() + 1200;
-    setTimeout(render, 1250);
+    flash(describeAction(action, source), 1200, true);
   },
   onHeard(transcript) {
     if (tuning) return;
-    live.textContent = `Heard “${transcript.slice(-60)}”. That is no command.`;
-    flashUntil = performance.now() + 1800;
-    setTimeout(render, 1850);
+    flash(`Heard “${transcript.slice(-60)}”. That is no command.`, 1800, false);
   },
   onFrame(sample: FaceSample | null, state: DetectorState) {
     if (!sample) return eyes.set({ gaze: 0, closed: 1 });
@@ -69,10 +74,15 @@ function render(): void {
   tuneStep.inert = !cameraOn;
   cameraButton.disabled = cameraOn || status.camera === 'starting';
   cameraButton.textContent = cameraOn ? 'The camera is on' : 'Turn on the camera';
+  // Red is the next thing to do.
+  cameraButton.classList.toggle('btn--red', !cameraOn);
+  tuneButton.classList.toggle('btn--red', cameraOn && !settings.calibration);
   voiceButton.textContent = settings.voice ? 'Turn off voice' : 'Turn on voice';
   socialSwitch.disabled = !settings.voice;
   socialSwitch.checked = settings.voice && settings.social;
-  if (tuning || performance.now() < flashUntil) return;
+  if (performance.now() < flashUntil && !tuning) return;
+  stage.removeAttribute('data-flash');
+  if (tuning) return;
   const line = describeStatus({ ...settings, enabled: true }, status);
   if (status.camera === 'off' && status.voice === 'off') {
     live.textContent = 'Your eyes show up here once the camera is on.';

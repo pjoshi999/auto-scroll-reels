@@ -6,28 +6,42 @@ main {
   min-height: 100vh;
 }
 
+/* A dark room. The eyes in it open when the camera does. */
 .stage {
+  --lid: var(--coal);
+
   position: sticky;
   top: 0;
-  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
+  gap: 36px;
+  height: 100vh;
   padding: 32px;
-  background: var(--sun);
+  background: var(--lid);
+  color: #fff;
   text-align: center;
+  transition: background-color 0.25s;
+}
+
+.stage[data-flash] {
+  --lid: var(--red);
 }
 
 #eyes {
-  width: min(300px, 80%);
+  width: min(420px, 84%);
+}
+
+#eyes path {
+  transition: fill 0.25s;
 }
 
 #live {
-  min-height: 2.4em;
-  max-width: 18em;
-  font: 600 22px / 1.2 var(--display);
+  min-height: 2em;
+  max-width: 13em;
+  font-size: clamp(30px, 2.9vw, 42px);
+  line-height: 1;
   text-wrap: balance;
 }
 
@@ -36,21 +50,24 @@ main {
   right: 20px;
   bottom: 20px;
   width: 132px;
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
+  filter: grayscale(1);
   transform: scaleX(-1);
 }
 
 .steps {
-  max-width: 660px;
-  padding: 64px clamp(24px, 6vw, 88px) 80px;
+  max-width: 800px;
+  padding: 56px clamp(24px, 6vw, 88px) 80px;
 }
 
 h1 {
-  font-size: 44px;
+  font-size: clamp(44px, 4.7vw, 64px);
 }
 
 .steps section {
-  margin-top: 40px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 2px solid;
 }
 
 .steps section[inert] {
@@ -58,19 +75,41 @@ h1 {
 }
 
 h2 {
-  font-size: 24px;
+  font-size: 30px;
 }
 
 .steps p {
-  margin: 8px 0 16px;
+  max-width: 58ch;
+  margin: 10px 0 18px;
   color: var(--ink-2);
-  max-width: 56ch;
+  text-wrap: pretty;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 58ch;
+  margin-top: 22px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.check b {
+  display: block;
+  color: var(--ink);
+}
+
+.check:has(:disabled) {
+  opacity: 0.5;
+  cursor: default;
 }
 
 @media (max-width: 800px) {
@@ -80,25 +119,12 @@ h2 {
 
   .stage {
     position: relative;
-    height: 340px;
+    gap: 24px;
+    height: auto;
+    min-height: 380px;
   }
-}
 
-.check {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 20px;
-  cursor: pointer;
-}
-.check b {
-  display: block;
-  color: var(--ink);
-}
-.check .switch {
-  flex: none;
-}
-.check:has(:disabled) {
-  opacity: 0.5;
-  cursor: default;
+  #camera {
+    position: static;
+  }
 }

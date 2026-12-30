@@ -153,3 +153,31 @@ test('setup turns the camera on, and tuning admits when it sees no movement', as
     timeout: 15_000,
   });
 });
+
+test('setup turns red for a moment when it understands a look', async () => {
+  harness = await launch(clips.eyes);
+  const page = await harness.context.newPage();
+  await page.goto(`chrome-extension://${harness.id}/setup.html`);
+  const stage = page.locator('#stage');
+  await expect(stage).toHaveAttribute('data-flash', { timeout: 20_000 });
+  await expect(page.locator('#live')).toContainText('reel (eyes)');
+  await expect(stage).not.toHaveAttribute('data-flash');
+  await expect(page.locator('#live')).toContainText('Try it');
+});
+
+test('the popup fits its window, and its eyes shut when it is off', async () => {
+  harness = await launch({ name: 'motionless', seconds: 2, moves: [] });
+  const page = await harness.context.newPage();
+  await page.goto(`chrome-extension://${harness.id}/popup.html`);
+  const eyes = page.locator('.eyes');
+  await expect(eyes).toBeVisible();
+  await expect(eyes).not.toHaveClass(/shut/);
+  // Chrome cuts a popup off at 600 pixels, so even the longest status has to stay on one line.
+  await harness.worker.evaluate(() =>
+    chrome.storage.session.set({ status: { camera: 'missing', face: false, voice: 'off' } }),
+  );
+  await expect(page.locator('#status')).toContainText('No camera found, or another app');
+  expect((await page.locator('body').boundingBox())!.height).toBeLessThanOrEqual(600);
+  await page.getByLabel('Auto Scroll Reels on or off').uncheck();
+  await expect(eyes).toHaveClass(/shut/);
+});

@@ -1,19 +1,8 @@
 @import "@auto-scroll-reels/ui/tokens.css";
-@import "@fontsource-variable/anybody/wdth.css";
 
 :root {
-  --ink: #2a2a2a;
-  --ink-2: #4b4646;
-  --ground: #d6d4d3;
-  --red: #e10600;
-  --coal: #1b1919;
-  --pale: #ebdcd8;
-  --display: "Anybody Variable", "Arial Black", system-ui, sans-serif;
   --edge: clamp(16px, 2.2vw, 36px);
   --foot: calc(100lvh - 100svh);
-  --bounce: cubic-bezier(0.3, 1.7, 0.4, 1);
-  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
-  color-scheme: light;
 }
 
 /* On both, or the browser takes the one on the body for the window and clips nothing. */
@@ -21,16 +10,6 @@
 html,
 body {
   overflow-x: clip;
-}
-
-h1,
-h2,
-.big {
-  font-family: var(--display);
-  font-stretch: 66%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
 }
 
 p,
@@ -42,11 +21,6 @@ dd {
 a {
   color: inherit;
   text-underline-offset: 3px;
-}
-
-:focus-visible {
-  outline: 3px solid currentcolor;
-  outline-offset: 3px;
 }
 
 .skip {
@@ -245,74 +219,9 @@ a {
   }
 }
 
-.btn {
-  --back: #fff;
-  --fore: var(--ink);
-
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 28px;
-  overflow: clip;
-  border: 0;
-  border-radius: 99px;
-  background: var(--back);
-  color: var(--fore);
-  font: 700 17px / 1 var(--body);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    color 0.3s,
-    scale 0.4s var(--bounce);
-}
-
-.btn > * {
-  position: relative;
-}
-
-/* Ink spreads from where the pointer came in. */
-.btn::before {
-  position: absolute;
-  inset: 0;
-  background: var(--fore);
-  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
-  content: "";
-  transition: clip-path 0.5s var(--glide);
-}
-
-@media (hover: hover) {
-  .btn:hover {
-    color: var(--back);
-    scale: 1.06;
-  }
-
-  .btn:hover::before {
-    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-  }
-}
-
-/* Two colours, so it shows on every ground. */
-.btn:focus-visible,
 .dock button:focus-visible {
   outline: 3px solid var(--coal);
   box-shadow: 0 0 0 3px #fff;
-}
-
-.btn:active {
-  scale: 0.96;
-}
-
-.btn--dark {
-  --back: var(--coal);
-  --fore: #fff;
-}
-
-.btn--red {
-  --back: var(--red);
-  --fore: #fff;
 }
 
 /* Headings are cut into letters, and a word never breaks. */

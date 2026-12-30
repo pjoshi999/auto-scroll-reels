@@ -5,14 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-30
+
 ### Added
 
 - Install from the Chrome Web Store.
+- The eyes in the popup look at your pointer, and shut when you turn Auto Scroll Reels off.
 
 ### Changed
 
 - The website has a new look, and the reels in it are real videos. It acts out every way to scroll, and moves
   with your scrolling, your pointer and, if you turn it on, your camera.
+- The extension has the same look: a new icon, popup, setup page and label. An open eye in the label means
+  that the camera is on, a red label that a command was understood, and a red mark that something needs you.
+
+### Fixed
+
+- The popup fits its window, so the button at the bottom no longer needs scrolling.
 
 ## [0.4.0] - 2026-12-28
 
@@ -75,7 +84,8 @@ First release.
 - Switches for each input, a sensitivity setting, and `Alt+Shift+R` to turn Reelax on or off.
 - A website where you can try it before installing.
 
-[Unreleased]: https://github.com/pjoshi999/auto-scroll-reels/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/pjoshi999/auto-scroll-reels/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/pjoshi999/auto-scroll-reels/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/pjoshi999/auto-scroll-reels/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/pjoshi999/auto-scroll-reels/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/pjoshi999/auto-scroll-reels/compare/v0.1.2...v0.2.0

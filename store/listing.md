@@ -35,15 +35,15 @@ Store page: https://chromewebstore.google.com/detail/glhkcapakeficbgfifohdniakco
 > Auto Scroll Reels is free and open source: https://github.com/pjoshi999/auto-scroll-reels
 > It is an independent project, not made by or connected to Instagram or Meta.
 
-| Field            | Value                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------- |
-| Category         | Accessibility                                                                         |
-| Language         | English                                                                               |
-| Store icon       | `apps/extension/public/icon/128.png`                                                  |
-| Screenshots      | `store/1-controls.png`, `store/2-label.png`, `store/3-setup.png`, `store/4-popup.png` |
-| Small promo tile | `store/promo-440x280.png`                                                             |
-| Homepage         | https://autoscrollreels.vercel.app                                                    |
-| Support          | https://github.com/pjoshi999/auto-scroll-reels/issues                                 |
+| Field                 | Value                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Category              | Accessibility                                                                              |
+| Language              | English                                                                                    |
+| Store icon            | `apps/extension/public/icon/128.png`                                                       |
+| Screenshots, in order | `store/1-look-up.png`, `2-auto-scroll.png`, `3-voice.png`, `4-switches.png`, `5-setup.png` |
+| Small promo tile      | `store/promo-440x280.png`                                                                  |
+| Homepage              | https://autoscrollreels.vercel.app                                                         |
+| Support               | https://github.com/pjoshi999/auto-scroll-reels/issues                                      |
 
 ## Privacy practices
 

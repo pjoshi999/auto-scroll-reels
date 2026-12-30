@@ -4,8 +4,8 @@
   <p><b>Scroll Instagram Reels on your computer with your eyes, your head or your voice.</b></p>
   <p>
     <a href="https://github.com/pjoshi999/auto-scroll-reels/actions/workflows/ci.yml"><img src="https://github.com/pjoshi999/auto-scroll-reels/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="https://github.com/pjoshi999/auto-scroll-reels/releases/latest"><img src="https://img.shields.io/github/v/release/pjoshi999/auto-scroll-reels?color=ffc933&labelColor=17171c" alt="Latest release"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-ffc933?labelColor=17171c" alt="MIT licence"></a>
+    <a href="https://github.com/pjoshi999/auto-scroll-reels/releases/latest"><img src="https://img.shields.io/github/v/release/pjoshi999/auto-scroll-reels?color=e10600&labelColor=1b1919" alt="Latest release"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-e10600?labelColor=1b1919" alt="MIT licence"></a>
   </p>
   <p>
     <a href="https://autoscrollreels.vercel.app"><b>Try it in your browser</b></a> ·

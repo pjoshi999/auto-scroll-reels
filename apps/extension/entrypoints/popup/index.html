@@ -7,11 +7,11 @@
   </head>
   <body>
     <header>
-      <span id="logo"></span>
-      <h1>Auto Scroll Reels</h1>
+      <div id="eyes-here"></div>
       <input class="switch" type="checkbox" id="enabled" aria-label="Auto Scroll Reels on or off" />
+      <h1>Auto Scroll Reels</h1>
+      <p id="status" role="status"></p>
     </header>
-    <p id="status" role="status"></p>
     <main>
       <label class="row">
         <span><b>Auto-scroll</b>Next reel when one ends</span>
@@ -39,7 +39,7 @@
         <span aria-hidden="true"><i>Big movements</i><i>Small movements</i></span>
       </label>
     </main>
-    <button class="btn btn--main" type="button" id="setup"></button>
+    <button class="btn" type="button" id="setup"></button>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
